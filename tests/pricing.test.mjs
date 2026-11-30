@@ -94,5 +94,5 @@ test('drone scopes (James, Oct 13 2026): $300 standalone, $275 added to a shoot,
   assert.equal(f['twilight-drone-package'].amount, 350); assert.match(f['twilight-drone-package'].name, /twilight package/);
   assert.equal(f['twilight-drone'].amount, 400, 'the separately listed $400 item is unchanged');
   assert.equal(P.vyeVerification.status, 'waived');
-  assert.equal(P.releaseApproved, false, 'still blocked on James\'s final public launch approval');
+  assert.equal(P.releaseApproved, true, 'James approved the public website launch on November 30, 2026');
 });
