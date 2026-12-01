@@ -391,7 +391,10 @@ test('GA4: existing stream in production; review previews only on ?ga_debug=1 as
   assert.equal(site.analytics.ga4MeasurementId, 'G-BT3BZQBFS5', 'existing Photografik stream (James, Oct 13)');
   assert.equal(ga4Tag({ analytics: { ga4MeasurementId: '' } }, false), '', 'no ID, no tag');
   const prod = ga4Tag(site, false);
-  assert.match(prod, /googletagmanager\.com\/gtag\/js\?id=G-BT3BZQBFS5"/);
+  assert.match(prod, /googletagmanager\.com\/gtag\/js\?id=G-BT3BZQBFS5'/);
+  assert.ok(!/<script async src=/.test(prod), 'production requests the gtag library after load, not in the critical path');
+  assert.match(prod, /addEventListener\('load'/, 'library is requested on the load event');
+  assert.ok(prod.indexOf("gtag('config','G-BT3BZQBFS5')") < prod.indexOf('createElement'), 'config is queued before the library loads');
   assert.match(prod, /gtag\('config','G-BT3BZQBFS5'\)/);
   assert.ok(!/debug_mode|traffic_type/.test(prod), 'production hits are normal traffic');
   const review = ga4Tag(site, true);

@@ -8,8 +8,11 @@ export function ga4Tag(site, reviewMode) {
   const id = site.analytics?.ga4MeasurementId || '';
   if (!id) return '';
   if (!GA4_ID.test(id)) throw new Error(`content/site.json analytics.ga4MeasurementId "${id}" is not a GA4 Measurement ID (G-XXXXXXXXXX)`);
-  if (!reviewMode) return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${id}');</script>`;
+  // Production: the queue and config are set up at once (so events pushed before the library arrives are kept), but the
+  // gtag library itself is requested after the page's load event. On Slow 4G its ~180 KB download otherwise competes with
+  // the hero image and was the measured cause of the mobile LCP gap (Claude, Dec 1 2026 PageSpeed investigation).
+  if (!reviewMode) return `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${id}');
+(function(){function l(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';document.head.appendChild(s)}if(document.readyState==='complete')setTimeout(l,0);else addEventListener('load',function(){setTimeout(l,0)},{once:true})})();</script>`;
   return `<script>(function(){try{if(/[?&]ga_debug=1(&|$)/.test(location.search))sessionStorage.setItem('pgk_ga_debug','1');if(sessionStorage.getItem('pgk_ga_debug')!=='1')return}catch(e){return}
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${id}',{debug_mode:true,traffic_type:'internal'});
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';document.head.appendChild(s)})();</script>`;
