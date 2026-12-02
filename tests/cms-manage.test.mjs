@@ -118,7 +118,9 @@ test('Page Media: a changed choice changes the built page; removing it again res
   await edit('home', v => { v.hero = { media: 'oct15-horizontal-41-niamogue-ln' }; });
   build();
   const chosenHero = await page('index.html');
-  assert.match(chosenHero, /src="\/v\/oct15-horizontal-41-niamogue-ln-loop\.mp4"/);
+  const deferredFilm = chosenHero.match(/<script type="application\/json" data-ambient-template>([\s\S]*?)<\/script>/);
+  assert.ok(deferredFilm, 'hero player is inert until the first phone paint');
+  assert.match(JSON.parse(deferredFilm[1]), /src="\/v\/oct15-horizontal-41-niamogue-ln-loop\.mp4"/);
   assert.match(chosenHero, /srcset="\/v\/oct15-horizontal-41-niamogue-ln\.webp"/);
   await cp(join(root, 'content/page-media/home.json'), join(dir, 'content/page-media/home.json'));
   build(); assert.equal(await page('index.html'), homeBefore, 'restoring selection restores exact Home output');

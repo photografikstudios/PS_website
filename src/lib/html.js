@@ -78,7 +78,7 @@ export function createContext({ site, reviewMode, onVercel, heroStills = {}, ima
   }
 
   /** Muted, looping video (hero, tiles, in-page examples). Poster shows when motion is reduced or before load.
-   *  Every loop starts preload="none"; site.js starts it on screen (on phones only after the page has loaded).
+   *  Every loop starts preload="none"; site.js starts it on screen (phone heroes wait for the visitor to press Play).
    *  Only the hero (eager) carries its poster up front; other posters load as they near the viewport.
    *  Decorative by default (aria-hidden); pass a label when the loop is an example the visitor should know about. */
   function ambient(id, { cls = '', eager = false, label = '' } = {}) {
@@ -87,8 +87,9 @@ export function createContext({ site, reviewMode, onVercel, heroStills = {}, ima
     // 640x720 centre crop (what object-fit: cover shows there anyway) rather than the full 1280x720 frame.
     // Prefer that optimized crop; a recent imported film can use its existing checked poster until a crop exists.
     const still = eager ? `<picture class="hero-still"><source media="${HERO_STILL_MEDIA}" srcset="${esc(heroStills[id] || heroPhoneStill(id))}" width="640" height="720"><img src="${poster}" alt="" width="1280" height="720" fetchpriority="high"></picture>` : '';
-    return `${still}<video class="ambient ${cls}" data-ambient muted loop playsinline preload="none" ${eager ? `data-still="${poster}"` : `data-poster="${poster}"`} ${label ? `aria-label="${esc(label)}"` : 'aria-hidden="true"'} tabindex="-1" disableremoteplayback>
+    const film = `<video class="ambient ${cls}" data-ambient muted loop playsinline preload="none" ${eager ? `data-still="${poster}"` : `data-poster="${poster}"`} ${label ? `aria-label="${esc(label)}"` : 'aria-hidden="true"'} tabindex="-1" disableremoteplayback>
     <source src="/v/${esc(id)}-loop.mp4" type="video/mp4"></video>`;
+    return `${still}${eager ? `<script type="application/json" data-ambient-template>${JSON.stringify(film).replace(/</g, '\\u003c')}</script>` : film}`;
   }
 
   return { mediaUrl, optimized, imageInfo, imageDimensions, img, needsApproval, videoPlayer, ambient, isLocal };

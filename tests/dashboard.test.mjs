@@ -399,9 +399,80 @@ test('GA4: existing stream in production; review previews only on ?ga_debug=1 as
   assert.match(review, /ga_debug=1/); assert.match(review, /debug_mode:true,traffic_type:'internal'/);
   assert.throws(() => ga4Tag({ analytics: { ga4MeasurementId: 'UA-1234-1' } }, false), /not a GA4 Measurement ID/);
   const js = readFileSync(join(root, 'src/assets/site.js'), 'utf8');
-  assert.match(js, /window\.gtag\('event', name, gaParams\(payload\)\)/, 'track() forwards allow-listed params to GA4');
+  assert.match(js, /const params = gaParams\(payload\);/, 'event properties are allow-listed');
+  assert.match(js, /window\.gtag\('event', name, params\)/, 'track() forwards allow-listed params to GA4');
 });
 
+
+test('GA4: native tag waits for the rendered hero, loads once, and has failure/exit fallbacks', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const { ga4Tag } = await import('../src/layout.js');
+  const tag = ga4Tag(site, false);
+  assert.match(tag, /rel="preload" as="script" fetchpriority="low"/);
+  const boot = tag.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const fixture = ({ waitPaint = false } = {}) => {
+    const appended = [], frames = [], events = {}, timers = new Map();
+    let fontsDone, imageDone, paintCallback;
+    const fonts = new Promise((resolve) => { fontsDone = resolve; });
+    const image = new Promise((resolve) => { imageDone = resolve; });
+    const sandbox = { Promise, Date, document: { readyState: 'loading', fonts: { ready: fonts }, querySelector: () => ({ decode: () => image }), createElement: () => ({}), head: { appendChild: (s) => appended.push(s) }, addEventListener: (n, fn) => { events[n] = fn; } }, addEventListener: (n, fn) => { events[n] = fn; }, requestAnimationFrame: (fn) => frames.push(fn), setTimeout: (fn) => { timers.set(1, fn); return 1; }, clearTimeout: (id) => timers.delete(id) };
+    if (waitPaint) { sandbox.performance = { getEntriesByType: () => [] }; sandbox.PerformanceObserver = class { static supportedEntryTypes = ['paint']; constructor(callback) { paintCallback = callback; } observe() {} disconnect() {} }; }
+    sandbox.window = sandbox; runInNewContext(boot, sandbox);
+    return { sandbox, appended, frames, events, timers, fontsDone, imageDone, firstPaint: () => paintCallback({ getEntries: () => [{ name: 'first-contentful-paint' }] }) };
+  };
+  const f = fixture();
+  assert.equal(f.sandbox.dataLayer.filter((a) => a[0] === 'config').length, 1, 'one landing configuration, queued immediately');
+  f.events.DOMContentLoaded();
+  assert.equal(f.appended.length, 0, 'no execution while the hero/font work is pending');
+  f.fontsDone(); f.imageDone(); await new Promise(setImmediate);
+  assert.equal(f.appended.length, 0);
+  f.frames.shift()(); assert.equal(f.appended.length, 0, 'first frame draws before the tag');
+  f.frames.shift()();
+  assert.equal(f.appended.length, 1); assert.equal(f.appended[0].async, true);
+  assert.equal(f.appended[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-BT3BZQBFS5');
+  f.events.pagehide(); assert.equal(f.appended.length, 1, 'exit cannot duplicate the loader');
+  assert.equal(f.timers.size, 0, 'watchdog cleared after normal start');
+  const held = fixture({ waitPaint: true }); held.events.DOMContentLoaded(); held.fontsDone(); held.imageDone();
+  await new Promise(setImmediate);
+  assert.equal(held.frames.length, 0, 'fonts/decoding alone cannot trigger Analytics before actual paint');
+  assert.equal(held.appended.length, 0);
+  held.firstPaint(); held.frames.shift()(); held.frames.shift()();
+  assert.equal(held.appended.length, 1, 'a real paint releases the loader');
+  for (const exit of ['pagehide', 'watchdog']) {
+    const g = fixture();
+    if (exit === 'pagehide') g.events.pagehide(); else g.timers.get(1)();
+    assert.equal(g.appended.length, 1, exit + ': stalled rendering cannot strand analytics');
+    g.events.DOMContentLoaded(); g.fontsDone(); g.imageDone(); await new Promise(setImmediate);
+    g.frames.shift()(); g.frames.shift()(); assert.equal(g.appended.length, 1, 'late readiness cannot load twice');
+  }
+});
+
+test('booking analytics handoff: fast clicks wait briefly; blocked tags and modified clicks retain navigation', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const source = readFileSync(join(root, 'src/assets/site.js'), 'utf8').split('// ---------- Mobile menu ----------')[0].replace(/export /g, '');
+  const fixture = ({ loaded = false, modifier = false, target = '', download = false } = {}) => {
+    const hits = [], destinations = [], timers = [], listeners = {}; let starts = 0;
+    const link = { href: 'https://photografikstudios.hd.pics/order', target, dataset: { track: 'book_click', trackLocation: 'hero' }, matches: () => true, hasAttribute: (a) => a === 'download' && download, getAttribute: () => link.href };
+    const click = { target: { closest: () => link }, defaultPrevented: false, button: 0, metaKey: modifier, preventDefault() { this.defaultPrevented = true; } };
+    const sandbox = { URL, Set, CustomEvent: class { constructor(name, init) { this.detail = init.detail; } }, location: { origin: 'https://www.photografikstudios.com', pathname: '/', assign: (url) => destinations.push(url) }, document: { addEventListener: (n, fn) => { listeners[n] = fn; } }, setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; }, clearTimeout: () => {}, pgkAnalyticsLoaded: loaded, pgkStartAnalytics: () => { starts++; }, gtag: (...args) => hits.push(args), dispatchEvent: () => {} };
+    sandbox.window = sandbox; runInNewContext(source, sandbox); listeners.click(click);
+    return { click, hits, destinations, timers, starts };
+  };
+  const fast = fixture();
+  assert.equal(fast.click.defaultPrevented, true); assert.equal(fast.starts, 1);
+  assert.equal(fast.destinations.length, 0, 'booking waits for the queued event while tag starts');
+  assert.equal(fast.timers[0].ms, 500, 'analytics cannot hold booking indefinitely');
+  assert.equal(fast.hits[0][1], 'book_click', 'a click is never called a completed booking');
+  fast.hits[0][2].event_callback(); fast.timers[0].fn();
+  assert.deepEqual(fast.destinations, ['https://photografikstudios.hd.pics/order'], 'callback and deadline navigate exactly once');
+  const blocked = fixture(); blocked.timers[0].fn();
+  assert.equal(blocked.destinations.length, 1, 'a blocked tracker still reaches booking');
+  for (const options of [{ loaded: true }, { modifier: true }, { target: '_blank' }, { download: true }]) {
+    const ordinary = fixture(options);
+    assert.equal(ordinary.click.defaultPrevented, false, 'ready/new-tab/download behavior stays native');
+    assert.equal(ordinary.timers.length, 0);
+  }
+});
 
 test('Vercel Web Analytics: public production pages track once; review previews stay silent', async () => {
   const { layout } = await import('../src/layout.js');

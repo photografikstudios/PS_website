@@ -3,7 +3,7 @@
 // ---------- Analytics ----------
 // Vendor-neutral: events go to window.dataLayer (GA4/GTM-ready) and a DOM event.
 // No personal data is sent. A click is never recorded as a completed booking.
-export function track(name, props = {}) {
+export function track(name, props = {}, onSent) {
   const payload = { event: name, ...props, page: location.pathname };
   (window.dataLayer = window.dataLayer || []).push(payload);
   window.dispatchEvent(new CustomEvent('pgk:track', { detail: payload }));
@@ -11,7 +11,11 @@ export function track(name, props = {}) {
   // email, phone, brief text) are never read here; anything that looks like an email or phone number is dropped, and
   // links are reduced to host + path. book_click is a click to the booking portal, not a completed booking;
   // inquiry_submit fires only when the server accepted the brief; inquiry_draft_prepared is the unsent fallback.
-  if (typeof window.gtag === 'function') window.gtag('event', name, gaParams(payload));
+  if (typeof window.gtag === 'function') {
+    const params = gaParams(payload);
+    if (typeof onSent === 'function') { params.event_callback = onSent; params.event_timeout = 450; }
+    window.gtag('event', name, params);
+  }
 }
 const GA_KEYS = new Set(['page', 'location', 'package', 'href', 'video', 'tab', 'where', 'filter', 'kind', 'category', 'type', 'pkg', 'seg', 'results', 'shown', 'view', 'options', 'form', 'field', 'item', 'delivery', 'over', 'intent', 'trigger', 'source']);
 export function gaParams(payload, origin = location.origin) {
@@ -32,7 +36,20 @@ window.pgkTrack = track;
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-track]');
   if (!el) return;
-  track(el.dataset.track, { location: el.dataset.trackLocation, package: el.dataset.trackPackage, href: el.getAttribute('href') });
+  let onSent;
+  // If Book is chosen before the native tag is ready, start it now and give the queued click a short handoff.
+  // Never hold modified/new-tab/download clicks or let a blocked tracker prevent booking.
+  if (el.matches('a[href][data-track="book_click"]') && window.pgkStartAnalytics && !window.pgkAnalyticsLoaded &&
+      !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey &&
+      !el.hasAttribute('download') && (!el.target || el.target === '_self') && /^https?:$/.test(new URL(el.href).protocol)) {
+    e.preventDefault();
+    let departed = false;
+    const go = () => { if (departed) return; departed = true; clearTimeout(timer); location.assign(el.href); };
+    const timer = setTimeout(go, 500);
+    onSent = go;
+    window.pgkStartAnalytics();
+  }
+  track(el.dataset.track, { location: el.dataset.trackLocation, package: el.dataset.trackPackage, href: el.getAttribute('href') }, onSent);
 });
 
 // ---------- Mobile menu ----------
@@ -225,27 +242,40 @@ initVideos();
 // ---------- Ambient background video (hero + home tiles) ----------
 // Muted loops that play only while on screen. Never autoplay when the visitor prefers reduced motion;
 // the poster frame shows instead. The hero toggle pauses every ambient video (WCAG 2.2.2).
+const phone = matchMedia('(max-width: 700px)');
+const heroTemplates = [...document.querySelectorAll('[data-ambient-template]')];
+function heroFragment(t) {
+  if (t.tagName === 'TEMPLATE') return t.content.cloneNode(true);
+  // This is the generator's escaped film markup, never arbitrary editor HTML.
+  const holder = document.createElement('template');
+  holder.innerHTML = JSON.parse(t.textContent);
+  return holder.content;
+}
+// Phones show the approved still until Play is tapped; desktops retain ambient autoplay.
+if (!phone.matches) heroTemplates.forEach((t) => t.replaceWith(heroFragment(t)));
 const ambients = [...document.querySelectorAll('video[data-ambient]')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-let motionOff = reduce.matches;
+let motionOff = reduce.matches || phone.matches;
 try { if (localStorage.getItem('pgk-motion') === 'off') motionOff = true; } catch { /* storage unavailable */ }
 // Every [data-motion-toggle] (the hero's, and one beside in-page loops on pages without a hero film) controls all
 // ambient video together.
 const toggleBtns = [...document.querySelectorAll('[data-motion-toggle]')];
 const inView = new WeakMap();
-// On phones, give the poster, text and fonts priority over ambient video downloads.
-const phone = matchMedia('(max-width: 700px)');
-let pageLoaded = document.readyState === 'complete';
-addEventListener('load', () => { pageLoaded = true; setTimeout(() => ambients.forEach(syncAmbient), 0); }, { once: true });
-// The load event can precede the first paint. Wait for both before starting a phone loop;
-// otherwise the video download and decoding can compete with the still frame that should appear first.
-let firstPainted = false;
-const afterFirstPaint = () => { if (firstPainted) return; firstPainted = true; setTimeout(() => ambients.forEach(syncAmbient), 0); };
-if (performance.getEntriesByType?.('paint').some((e) => e.name === 'first-contentful-paint')) firstPainted = true;
-else if (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes?.includes('paint')) {
-  const paintObs = new PerformanceObserver((list) => { if (list.getEntries().some((e) => e.name === 'first-contentful-paint')) { paintObs.disconnect(); afterFirstPaint(); } });
-  paintObs.observe({ type: 'paint', buffered: true });
-} else requestAnimationFrame(() => requestAnimationFrame(afterFirstPaint));
+// Hero players are created only when needed, so phones do not download or decode a background film on arrival.
+let ambientObserver = null;
+function mountHeroAmbients() {
+  heroTemplates.forEach((t) => {
+    if (!t.isConnected) return;
+    const fragment = heroFragment(t), videos = [...fragment.querySelectorAll('video[data-ambient]')];
+    t.replaceWith(fragment);
+    videos.forEach((v) => {
+      ambients.push(v);
+      const r = v.getBoundingClientRect();
+      inView.set(v, r.bottom > 0 && r.top < innerHeight);
+      if (ambientObserver) ambientObserver.observe(v);
+    });
+  });
+}
 const setToggles = (off, blocked) => { document.documentElement.classList.toggle('motion-off', off); toggleBtns.forEach((b) => {
   b.setAttribute('aria-pressed', String(off));
   b.querySelector('.motion-toggle__label').textContent = off ? 'Play video' : 'Pause video';
@@ -256,7 +286,6 @@ function syncAmbient(v) {
   // A loop with native controls (Creator Studios Space reel) that the visitor paused stays paused.
   if (v.dataset.userPaused) return;
   if (motionOff || !inView.get(v) || document.hidden) { if (!v.paused) { v._sysPause = true; v.pause(); } return; }
-  if ((!pageLoaded || !firstPainted) && phone.matches) return;
   if (v.preload === 'none') v.preload = 'auto';
   v.muted = true;
   const p = v.play();
@@ -270,6 +299,7 @@ function syncAmbient(v) {
 function setMotion(off, remember) {
   motionOff = off;
   setToggles(off, false);
+  if (!off) mountHeroAmbients();
   if (remember) { try { localStorage.setItem('pgk-motion', off ? 'off' : 'on'); } catch { /* ignore */ } }
   ambients.forEach(syncAmbient);
 }
@@ -277,9 +307,9 @@ ambients.filter((v) => v.controls).forEach((v) => {
   v.addEventListener('pause', () => { if (v._sysPause) v._sysPause = false; else v.dataset.userPaused = '1'; });
   v.addEventListener('play', () => { delete v.dataset.userPaused; });
 });
-if (ambients.length) {
+if (ambients.length || heroTemplates.some((t) => t.isConnected)) {
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
+    const io = ambientObserver = new IntersectionObserver((entries) => {
       for (const e of entries) { inView.set(e.target, e.isIntersecting); syncAmbient(e.target); }
     }, { rootMargin: '120px 0px', threshold: 0.01 });
     ambients.forEach((v) => io.observe(v));
@@ -289,7 +319,8 @@ if (ambients.length) {
     }, { rootMargin: '600px 0px' });
     ambients.filter((v) => v.dataset.poster).forEach((v) => posters.observe(v));
   } else ambients.forEach((v) => { if (v.dataset.poster) v.poster = v.dataset.poster; inView.set(v, true); syncAmbient(v); });
-  reduce.addEventListener?.('change', (m) => setMotion(m.matches, false));
+  reduce.addEventListener?.('change', (m) => setMotion(m.matches || phone.matches, false));
+  phone.addEventListener?.('change', (m) => { if (m.matches) setMotion(true, false); });
   document.addEventListener('visibilitychange', () => ambients.forEach(syncAmbient));
   toggleBtns.forEach((b) => b.addEventListener('click', () => {
     // After a blocked autoplay the click is a user gesture, so Play can start the footage.
