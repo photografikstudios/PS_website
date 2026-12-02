@@ -399,7 +399,8 @@ test('GA4: existing stream in production; review previews only on ?ga_debug=1 as
   assert.match(review, /ga_debug=1/); assert.match(review, /debug_mode:true,traffic_type:'internal'/);
   assert.throws(() => ga4Tag({ analytics: { ga4MeasurementId: 'UA-1234-1' } }, false), /not a GA4 Measurement ID/);
   const js = readFileSync(join(root, 'src/assets/site.js'), 'utf8');
-  assert.match(js, /window\.gtag\('event', name, gaParams\(payload\)\)/, 'track() forwards allow-listed params to GA4');
+  assert.match(js, /const params = gaParams\(payload\);/, 'event properties are allow-listed');
+  assert.match(js, /window\.gtag\('event', name, params\)/, 'track() forwards allow-listed params to GA4');
 });
 
 
@@ -436,6 +437,33 @@ test('GA4: native tag waits for the rendered hero, loads once, and has failure/e
     assert.equal(g.appended.length, 1, exit + ': stalled rendering cannot strand analytics');
     g.events.DOMContentLoaded(); g.fontsDone(); g.imageDone(); await new Promise(setImmediate);
     g.frames.shift()(); g.frames.shift()(); assert.equal(g.appended.length, 1, 'late readiness cannot load twice');
+  }
+});
+
+test('booking analytics handoff: fast clicks wait briefly; blocked tags and modified clicks retain navigation', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const source = readFileSync(join(root, 'src/assets/site.js'), 'utf8').split('// ---------- Mobile menu ----------')[0].replace(/export /g, '');
+  const fixture = ({ loaded = false, modifier = false, target = '', download = false } = {}) => {
+    const hits = [], destinations = [], timers = [], listeners = {}; let starts = 0;
+    const link = { href: 'https://photografikstudios.hd.pics/order', target, dataset: { track: 'book_click', trackLocation: 'hero' }, matches: () => true, hasAttribute: (a) => a === 'download' && download, getAttribute: () => link.href };
+    const click = { target: { closest: () => link }, defaultPrevented: false, button: 0, metaKey: modifier, preventDefault() { this.defaultPrevented = true; } };
+    const sandbox = { URL, Set, CustomEvent: class { constructor(name, init) { this.detail = init.detail; } }, location: { origin: 'https://www.photografikstudios.com', pathname: '/', assign: (url) => destinations.push(url) }, document: { addEventListener: (n, fn) => { listeners[n] = fn; } }, setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; }, clearTimeout: () => {}, pgkAnalyticsLoaded: loaded, pgkStartAnalytics: () => { starts++; }, gtag: (...args) => hits.push(args), dispatchEvent: () => {} };
+    sandbox.window = sandbox; runInNewContext(source, sandbox); listeners.click(click);
+    return { click, hits, destinations, timers, starts };
+  };
+  const fast = fixture();
+  assert.equal(fast.click.defaultPrevented, true); assert.equal(fast.starts, 1);
+  assert.equal(fast.destinations.length, 0, 'booking waits for the queued event while tag starts');
+  assert.equal(fast.timers[0].ms, 500, 'analytics cannot hold booking indefinitely');
+  assert.equal(fast.hits[0][1], 'book_click', 'a click is never called a completed booking');
+  fast.hits[0][2].event_callback(); fast.timers[0].fn();
+  assert.deepEqual(fast.destinations, ['https://photografikstudios.hd.pics/order'], 'callback and deadline navigate exactly once');
+  const blocked = fixture(); blocked.timers[0].fn();
+  assert.equal(blocked.destinations.length, 1, 'a blocked tracker still reaches booking');
+  for (const options of [{ loaded: true }, { modifier: true }, { target: '_blank' }, { download: true }]) {
+    const ordinary = fixture(options);
+    assert.equal(ordinary.click.defaultPrevented, false, 'ready/new-tab/download behavior stays native');
+    assert.equal(ordinary.timers.length, 0);
   }
 });
 

@@ -3,7 +3,7 @@
 // ---------- Analytics ----------
 // Vendor-neutral: events go to window.dataLayer (GA4/GTM-ready) and a DOM event.
 // No personal data is sent. A click is never recorded as a completed booking.
-export function track(name, props = {}) {
+export function track(name, props = {}, onSent) {
   const payload = { event: name, ...props, page: location.pathname };
   (window.dataLayer = window.dataLayer || []).push(payload);
   window.dispatchEvent(new CustomEvent('pgk:track', { detail: payload }));
@@ -11,7 +11,11 @@ export function track(name, props = {}) {
   // email, phone, brief text) are never read here; anything that looks like an email or phone number is dropped, and
   // links are reduced to host + path. book_click is a click to the booking portal, not a completed booking;
   // inquiry_submit fires only when the server accepted the brief; inquiry_draft_prepared is the unsent fallback.
-  if (typeof window.gtag === 'function') window.gtag('event', name, gaParams(payload));
+  if (typeof window.gtag === 'function') {
+    const params = gaParams(payload);
+    if (typeof onSent === 'function') { params.event_callback = onSent; params.event_timeout = 450; }
+    window.gtag('event', name, params);
+  }
 }
 const GA_KEYS = new Set(['page', 'location', 'package', 'href', 'video', 'tab', 'where', 'filter', 'kind', 'category', 'type', 'pkg', 'seg', 'results', 'shown', 'view', 'options', 'form', 'field', 'item', 'delivery', 'over', 'intent', 'trigger', 'source']);
 export function gaParams(payload, origin = location.origin) {
@@ -32,7 +36,20 @@ window.pgkTrack = track;
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-track]');
   if (!el) return;
-  track(el.dataset.track, { location: el.dataset.trackLocation, package: el.dataset.trackPackage, href: el.getAttribute('href') });
+  let onSent;
+  // If Book is chosen before the native tag is ready, start it now and give the queued click a short handoff.
+  // Never hold modified/new-tab/download clicks or let a blocked tracker prevent booking.
+  if (el.matches('a[href][data-track="book_click"]') && window.pgkStartAnalytics && !window.pgkAnalyticsLoaded &&
+      !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey &&
+      !el.hasAttribute('download') && (!el.target || el.target === '_self') && /^https?:$/.test(new URL(el.href).protocol)) {
+    e.preventDefault();
+    let departed = false;
+    const go = () => { if (departed) return; departed = true; clearTimeout(timer); location.assign(el.href); };
+    const timer = setTimeout(go, 500);
+    onSent = go;
+    window.pgkStartAnalytics();
+  }
+  track(el.dataset.track, { location: el.dataset.trackLocation, package: el.dataset.trackPackage, href: el.getAttribute('href') }, onSent);
 });
 
 // ---------- Mobile menu ----------
