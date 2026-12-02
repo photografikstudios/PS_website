@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node scripts/media-check.mjs && node src/build.mjs && node scripts/media.mjs",
+  "buildCommand": "node scripts/media-check.mjs && SITE_MODE=production CMS_BRANCH=preview/mobile-paint-audit-20261202 node src/build.mjs && SITE_MODE=production node scripts/media.mjs",
   "installCommand": "",
   "outputDirectory": "dist",
   "cleanUrls": true,
@@ -59,6 +59,15 @@
         {
           "key": "X-Frame-Options",
           "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }
