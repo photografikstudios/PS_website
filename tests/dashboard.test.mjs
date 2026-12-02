@@ -403,6 +403,42 @@ test('GA4: existing stream in production; review previews only on ?ga_debug=1 as
 });
 
 
+test('GA4: native tag waits for the rendered hero, loads once, and has failure/exit fallbacks', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const { ga4Tag } = await import('../src/layout.js');
+  const tag = ga4Tag(site, false);
+  assert.match(tag, /rel="preload" as="script" fetchpriority="low"/);
+  const boot = tag.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const fixture = () => {
+    const appended = [], frames = [], events = {}, timers = new Map();
+    let fontsDone, imageDone;
+    const fonts = new Promise((resolve) => { fontsDone = resolve; });
+    const image = new Promise((resolve) => { imageDone = resolve; });
+    const sandbox = { Promise, Date, document: { readyState: 'loading', fonts: { ready: fonts }, querySelector: () => ({ decode: () => image }), createElement: () => ({}), head: { appendChild: (s) => appended.push(s) }, addEventListener: (n, fn) => { events[n] = fn; } }, addEventListener: (n, fn) => { events[n] = fn; }, requestAnimationFrame: (fn) => frames.push(fn), setTimeout: (fn) => { timers.set(1, fn); return 1; }, clearTimeout: (id) => timers.delete(id) };
+    sandbox.window = sandbox; runInNewContext(boot, sandbox);
+    return { sandbox, appended, frames, events, timers, fontsDone, imageDone };
+  };
+  const f = fixture();
+  assert.equal(f.sandbox.dataLayer.filter((a) => a[0] === 'config').length, 1, 'one landing configuration, queued immediately');
+  f.events.DOMContentLoaded();
+  assert.equal(f.appended.length, 0, 'no execution while the hero/font work is pending');
+  f.fontsDone(); f.imageDone(); await new Promise(setImmediate);
+  assert.equal(f.appended.length, 0);
+  f.frames.shift()(); assert.equal(f.appended.length, 0, 'first frame draws before the tag');
+  f.frames.shift()();
+  assert.equal(f.appended.length, 1); assert.equal(f.appended[0].async, true);
+  assert.equal(f.appended[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-BT3BZQBFS5');
+  f.events.pagehide(); assert.equal(f.appended.length, 1, 'exit cannot duplicate the loader');
+  assert.equal(f.timers.size, 0, 'watchdog cleared after normal start');
+  for (const exit of ['pagehide', 'watchdog']) {
+    const g = fixture();
+    if (exit === 'pagehide') g.events.pagehide(); else g.timers.get(1)();
+    assert.equal(g.appended.length, 1, exit + ': stalled rendering cannot strand analytics');
+    g.events.DOMContentLoaded(); g.fontsDone(); g.imageDone(); await new Promise(setImmediate);
+    g.frames.shift()(); g.frames.shift()(); assert.equal(g.appended.length, 1, 'late readiness cannot load twice');
+  }
+});
+
 test('Vercel Web Analytics: public production pages track once; review previews stay silent', async () => {
   const { layout } = await import('../src/layout.js');
   const ctx = { site, version: 'analytics-test', pricing: { packages: [], services: [], fixed: [] }, mediaUrl: () => '/test.webp' };

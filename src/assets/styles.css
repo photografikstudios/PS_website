@@ -553,6 +553,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 .motion-toggle[aria-pressed="true"] .motion-toggle__icon { border: 0; width: 0; height: 0; border-left: 10px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 .motion-toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (min-width: 700px) { .motion-toggle__label { position: static; width: auto; height: auto; clip: auto; } }
+/* Phone hero films start on demand; keep the Play label visible beside the icon. */
+@media (max-width: 700px) { .hero .motion-toggle__label, .page-hero .motion-toggle__label { position: static; width: auto; height: auto; clip: auto; } }
 @media (max-width: 700px) { .hero--video .hero__meta { display: none; } }
 
 /* ---------- Quick links: book listing media or start a brand project ---------- */

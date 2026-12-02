@@ -1818,36 +1818,64 @@ await check('Home defers distant sections and restores them for scrolling and ke
   }
 });
 
-// Reproduce the load-before-paint ordering seen in the mobile PageSpeed trace. Hold only the paint signal;
-// media requests still use the usual local fixture and every other observer keeps its native behavior.
-await check('mobile ambient loading waits for first contentful paint even when load fires first', async () => {
-  const p = await newPage({ width: 390, height: 844 });
-  await p.addInitScript(() => {
-    window.__ambientPlays = 0;
-    const play = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function () { if (this.matches('[data-ambient]')) window.__ambientPlays++; return play.call(this); };
-    const entries = performance.getEntriesByType.bind(performance);
-    performance.getEntriesByType = (type) => type === 'paint' ? [] : entries(type);
-    const NativeObserver = PerformanceObserver, waiting = new Set();
-    window.PerformanceObserver = class extends NativeObserver {
-      constructor(callback) { super(callback); this.callback = callback; }
-      observe(options) { if (options?.type === 'paint') waiting.add(this); else super.observe(options); }
-      disconnect() { waiting.delete(this); super.disconnect(); }
-    };
-    window.__releaseFirstPaint = () => [...waiting].forEach((o) => o.callback({ getEntries: () => [{ name: 'first-contentful-paint' }] }));
-  });
-  try {
-    await p.goto(base + '/', { waitUntil: 'load' });
-    await p.waitForTimeout(300);
-    assert(await p.evaluate(() => document.readyState === 'complete' && window.__ambientPlays === 0 && document.querySelector('.hero__video').preload === 'none'), 'phone video must not load before the first paint signal');
-    await p.evaluate(() => window.__releaseFirstPaint());
-    await p.waitForFunction(() => window.__ambientPlays > 0 && document.querySelector('.hero__video').preload === 'auto');
-    assert(p.errors.length === 0, p.errors.join(','));
-  } finally { await p.context().close(); }
+// Phones keep the film available without creating a player or requesting it until the visitor chooses Play.
+await check('phone heroes: still first, keyboard Play loads the approved film, Pause works and no player duplicates', async () => {
+  for (const route of ['/', '/real-estate', '/agent-content']) {
+    const p = await newPage({ width: 390, height: 844 });
+    const films = []; p.on('request', (r) => { if (/\/v\/.*-loop\.mp4/.test(r.url())) films.push(new URL(r.url()).pathname); });
+    try {
+      await p.goto(base + route, { waitUntil: 'load' });
+      await p.waitForTimeout(700);
+      const media = p.locator('[data-ambient-template]').first();
+      const approved = await media.evaluate((s) => JSON.parse(s.textContent).match(/src="([^"]+)"/)[1]);
+      assert(await p.locator('.hero__video').count() === 0 && !films.includes(approved), route + ': phone creates no hero video or request before Play');
+      assert(await p.locator('.hero-still img').evaluate((im) => im.complete && im.naturalWidth > 0), route + ': real still is visible');
+      const button = p.locator('.hero [data-motion-toggle], .page-hero [data-motion-toggle]').first();
+      assert(await button.getAttribute('aria-pressed') === 'true' && await button.textContent().then((t) => /Play video/.test(t)), route + ': accessible Play state');
+      assert(await button.locator('.motion-toggle__label').evaluate((e) => e.getBoundingClientRect().width > 20), 'phone Play label is visible');
+      await button.focus(); await p.keyboard.press('Enter');
+      await p.waitForFunction(() => { const v = document.querySelector('.hero__video'); return v && !v.paused && v.currentTime > .1; });
+      assert(films.includes(approved), route + ': the selected approved film loads after Play');
+      assert(await p.locator('.hero__video').evaluate((v) => v.muted && v.loop && v.playsInline), 'muted inline loop preserved');
+      await button.click();
+      assert(await p.locator('.hero__video').evaluate((v) => v.paused), 'Pause stops the film');
+      await button.click();
+      await p.waitForFunction(() => !document.querySelector('.hero__video').paused);
+      assert(await p.locator('.hero__video').count() === 1, 'repeated Play reuses the player');
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no phone overflow');
+      assert(p.errors.length === 0, p.errors.join(','));
+    } finally { await p.context().close(); }
+  }
+});
+
+await check('hero motion: desktop autoplay and reduced motion stay intact; phones work without observers', async () => {
+  for (const [width, reduced, noObservers] of [[1440, false, false], [1440, true, false], [390, false, true], [700, false, false]]) {
+    const p = await newPage({ width, height: 900 }, { reducedMotion: reduced ? 'reduce' : 'no-preference' });
+    if (noObservers) await p.addInitScript(() => { delete window.IntersectionObserver; delete window.PerformanceObserver; });
+    try {
+      await p.goto(base + '/');
+      const button = p.locator('.hero [data-motion-toggle]');
+      if (width > 700 && !reduced) await p.waitForFunction(() => !document.querySelector('.hero__video').paused);
+      else {
+        await p.waitForTimeout(300);
+        assert(await button.getAttribute('aria-pressed') === 'true', 'motion initially off for phone/reduced motion');
+        if (width <= 700) assert(await p.locator('.hero__video').count() === 0, 'no phone native player before intent');
+        else assert(await p.locator('.hero__video').evaluate((v) => v.paused), 'reduced motion does not autoplay');
+        await button.click();
+        await p.waitForFunction(() => !document.querySelector('.hero__video').paused);
+      }
+      await button.click();
+      assert(await p.locator('.hero__video').evaluate((v) => v.paused), 'Pause works');
+      await p.reload();
+      await p.waitForTimeout(300);
+      assert(await button.getAttribute('aria-pressed') === 'true', 'remembered Pause remains off after reload');
+      assert(p.errors.length === 0, p.errors.join(','));
+    } finally { await p.context().close(); }
+  }
 });
 
 // James, Sep 28 2026 page review.
-await check('James Sep 28: pricing four across, Most Popular, package loops; RE image-led, no tile captions; no counts; Agent split; phone hero waits for load', async () => {
+await check('James Sep 28: pricing four across, Most Popular, package loops; RE image-led, no tile captions; no counts; Agent split; phone hero waits for Play', async () => {
   const p = await newPage({ width: 1280, height: 900 });
   await p.goto(base + '/real-estate/pricing');
   const cards = await p.locator('#panel-packages .pcard').evaluateAll((els) => els.map((e) => ({ id: e.dataset.record, top: Math.round(e.getBoundingClientRect().top), badge: e.querySelector('.pcard__badge')?.textContent, featured: e.classList.contains('pcard--featured'), loop: e.querySelector('.pcard__loop video source')?.getAttribute('src'), label: e.querySelector('.pcard__loop video')?.getAttribute('aria-label'), muted: e.querySelector('.pcard__loop video')?.hasAttribute('muted'), seq: e.querySelectorAll('.pcard__seq img').length })));
@@ -1883,17 +1911,13 @@ await check('James Sep 28: pricing four across, Most Popular, package loops; RE 
   assert(await p.locator('.ac-example .vplayer').count() >= 2 && await p.locator('.ac-why .vplayer').count() === 1 && await p.locator('.ac-split a[href$=".txt"], .ac-split .card__meta').count() === 0, 'inline examples without captions or transcript links beneath');
   assert(/recognize and trust/.test(await p.textContent('main')), 'monthly plans lead-in');
   await p.context().close();
-  // Phones: the Home hero loop does not start (or load) before the page load event; afterwards it plays.
+  // Phones paint the optimized still; only an explicit Play starts the film.
   const ph = await newPage({ width: 390, height: 844 });
-  await ph.addInitScript(() => { window.__heroPlayBeforeLoad = false; const orig = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (document.readyState !== 'complete' && this.classList.contains('hero__video')) window.__heroPlayBeforeLoad = true; if (this.classList.contains('hero__video') && window.__heroPlayAt === undefined) window.__heroPlayAt = performance.now(); return orig.call(this); }; });
   await ph.goto(base + '/', { waitUntil: 'load' });
-  await ph.waitForTimeout(600);
-  const served = (await (await fetch(base + '/')).text()).match(/<video class="ambient hero__video"[^>]*>/)[0];
-  const hero = await ph.evaluate(() => { const v = document.querySelector('.hero__video'); const im = document.querySelector('.hero-still img'); return [window.__heroPlayBeforeLoad, v.preload, im.currentSrc.endsWith('/images/hero/waterfront-residence-cinematic-film-phone.webp')]; });
-  assert(/preload="none"/.test(served) && hero[0] === false && hero[1] === 'auto' && hero[2], 'phone hero deferred until load, then started: ' + hero + ' ' + served);
-  // Dec 2 2026 experiment: the phone loop also waits for the first contentful paint.
-  const heroOrder = await ph.evaluate(() => ({ fcp: performance.getEntriesByType('paint').find((e) => e.name === 'first-contentful-paint')?.startTime, play: window.__heroPlayAt }));
-  assert(heroOrder.fcp !== undefined && heroOrder.play !== undefined && heroOrder.play >= heroOrder.fcp, 'phone hero starts only after first contentful paint: ' + JSON.stringify(heroOrder));
+  assert(await ph.locator('.hero__video').count() === 0, 'no native phone hero before Play');
+  assert(await ph.locator('.hero-still img').evaluate((im) => im.currentSrc.endsWith('/images/hero/waterfront-residence-cinematic-film-phone.webp')), 'phone hero uses its optimized still');
+  await ph.locator('.hero [data-motion-toggle]').click();
+  await ph.waitForFunction(() => !document.querySelector('.hero__video').paused);
   await ph.context().close();
 });
 

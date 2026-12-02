@@ -97,3 +97,19 @@ test('film cards: every published film with a /v poster has a small card poster 
     assert.ok(Math.max(size.width, size.height) <= 640 && buf.length <= 80 * 1024, `${m.id}: ${size.width}x${size.height}, ${buf.length} bytes`);
   }
 });
+
+test('hero player markup is inert, safely serialized, and preserves the selected film', async () => {
+  const { createContext } = await import('../src/lib/html.js');
+  const ctx = createContext({ site: { media: { base: '/' } }, reviewMode: false, onVercel: false });
+  const hero = ctx.ambient('example-film', { eager: true, cls: 'hero__video', label: '</script><img src=x onerror=alert(1)>' });
+  const config = hero.match(/<script type="application\/json" data-ambient-template>([\s\S]*?)<\/script>/);
+  assert.ok(config, 'hero configuration exists');
+  assert.ok(hero.includes('<picture class="hero-still">'), 'poster remains ordinary renderable HTML');
+  assert.ok(!hero.includes('<video'), 'HTML parsing does not create a native hero player');
+  assert.equal((hero.match(/<script\b/g) || []).length, 1, 'a label cannot close the data script');
+  const film = JSON.parse(config[1]);
+  assert.match(film, /src="\/v\/example-film-loop\.mp4"/);
+  assert.match(film, /muted loop playsinline preload="none"/);
+  assert.match(film, /aria-label="&lt;\/script&gt;&lt;img src=x onerror=alert\(1\)&gt;"/);
+  assert.ok(ctx.ambient('example-film').includes('<video'), 'other ambient players keep their existing markup');
+});
