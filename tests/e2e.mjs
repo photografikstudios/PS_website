@@ -1831,12 +1831,15 @@ await check('James Sep 28: pricing four across, Most Popular, package loops; RE 
   await p.context().close();
   // Phones: the Home hero loop does not start (or load) before the page load event; afterwards it plays.
   const ph = await newPage({ width: 390, height: 844 });
-  await ph.addInitScript(() => { window.__heroPlayBeforeLoad = false; const orig = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (document.readyState !== 'complete' && this.classList.contains('hero__video')) window.__heroPlayBeforeLoad = true; return orig.call(this); }; });
+  await ph.addInitScript(() => { window.__heroPlayBeforeLoad = false; const orig = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (document.readyState !== 'complete' && this.classList.contains('hero__video')) window.__heroPlayBeforeLoad = true; if (this.classList.contains('hero__video') && window.__heroPlayAt === undefined) window.__heroPlayAt = performance.now(); return orig.call(this); }; });
   await ph.goto(base + '/', { waitUntil: 'load' });
   await ph.waitForTimeout(600);
   const served = (await (await fetch(base + '/')).text()).match(/<video class="ambient hero__video"[^>]*>/)[0];
   const hero = await ph.evaluate(() => { const v = document.querySelector('.hero__video'); const im = document.querySelector('.hero-still img'); return [window.__heroPlayBeforeLoad, v.preload, im.currentSrc.endsWith('/images/hero/waterfront-residence-cinematic-film-phone.webp')]; });
   assert(/preload="none"/.test(served) && hero[0] === false && hero[1] === 'auto' && hero[2], 'phone hero deferred until load, then started: ' + hero + ' ' + served);
+  // Dec 2 2026 experiment: the phone loop also waits for the first contentful paint.
+  const heroOrder = await ph.evaluate(() => ({ fcp: performance.getEntriesByType('paint').find((e) => e.name === 'first-contentful-paint')?.startTime, play: window.__heroPlayAt }));
+  assert(heroOrder.fcp !== undefined && heroOrder.play !== undefined && heroOrder.play >= heroOrder.fcp, 'phone hero starts only after first contentful paint: ' + JSON.stringify(heroOrder));
   await ph.context().close();
 });
 
