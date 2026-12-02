@@ -95,6 +95,8 @@ ${guidanceView(ctx, route)}
 <script type="module" src="/assets/site.js?v=${ctx.version}"></script>
 <script type="module" src="/assets/guidance.js?v=${ctx.version}"></script>
 ${join(scripts, (s) => `<script type="module" src="/assets/${s}?v=${ctx.version}"></script>`)}
+${reviewMode ? '' : `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>`}
 </body>
 </html>`;
 }

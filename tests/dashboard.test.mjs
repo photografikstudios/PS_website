@@ -403,6 +403,20 @@ test('GA4: existing stream in production; review previews only on ?ga_debug=1 as
 });
 
 
+test('Vercel Web Analytics: public production pages track once; review previews stay silent', async () => {
+  const { layout } = await import('../src/layout.js');
+  const ctx = { site, version: 'analytics-test', pricing: { packages: [], services: [], fixed: [] }, mediaUrl: () => '/test.webp' };
+  for (const route of ['/', '/real-estate/pricing', '/contact']) {
+    const page = { route, body: '<h1>Analytics integration check</h1>', seo: { title: 'Test', description: 'Test' } };
+    const production = layout({ ...ctx, reviewMode: false }, page);
+    assert.equal((production.match(/src="\/_vercel\/insights\/script\.js"/g) || []).length, 1, `${route}: one Vercel loader`);
+    assert.match(production, /<script defer src="\/_vercel\/insights\/script\.js"><\/script>/, 'analytics does not block parsing');
+    assert.match(production, /gtag\('config','G-BT3BZQBFS5'\)/, 'existing Google Analytics remains configured');
+    const review = layout({ ...ctx, reviewMode: true }, page);
+    assert.ok(!review.includes('/_vercel/insights/script.js') && !review.includes('window.va='), `${route}: no preview pageview collection`);
+  }
+});
+
 test('usability: flat fields retain data keys, Film essentials come first, sections and controlled editors', () => {
   const { config } = cmsConfig({ site, fieldNotes, work, branch: 'redesign/2027-preview', repo: 'photografikstudios/PS_website', testimonials });
   const col = (n) => config.collections.find((c) => c.name === n);
