@@ -1833,6 +1833,7 @@ await check('phone heroes: still first, keyboard Play loads the approved film, P
       const button = p.locator('.hero [data-motion-toggle], .page-hero [data-motion-toggle]').first();
       assert(await button.getAttribute('aria-pressed') === 'true' && await button.textContent().then((t) => /Play video/.test(t)), route + ': accessible Play state');
       assert(await button.locator('.motion-toggle__label').evaluate((e) => e.getBoundingClientRect().width > 20), 'phone Play label is visible');
+      assert(await p.locator('.hero-still img').evaluate((e) => getComputedStyle(e).animationName === 'none'), 'phone hero appears without the long entrance fade');
       await button.focus(); await p.keyboard.press('Enter');
       await p.waitForFunction(() => { const v = document.querySelector('.hero__video'); return v && !v.paused && v.currentTime > .1; });
       assert(films.includes(approved), route + ': the selected approved film loads after Play');
