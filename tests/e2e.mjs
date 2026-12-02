@@ -1806,6 +1806,13 @@ await check('Home defers distant sections and restores them for scrolling and ke
       const link = section.locator('a[href="/real-estate/pricing"]');
       await link.focus();
       assert(await link.evaluate((el) => el === document.activeElement), `${width}px: pricing link receives keyboard focus`);
+      // A keyboard focus jump must also reveal content that has not been scrolled into view yet.
+      await p.goto(base + '/');
+      await p.locator('.home-pkgs a[href="/real-estate/pricing"]').focus();
+      await p.waitForFunction(() => {
+        const el = document.activeElement, r = el.getBoundingClientRect();
+        return el.matches('.home-pkgs a') && el.checkVisibility({ contentVisibilityAuto: true }) && r.top < innerHeight && r.bottom > 0;
+      });
       assert(p.errors.length === 0, p.errors.join(','));
     } finally { await p.context().close(); }
   }
