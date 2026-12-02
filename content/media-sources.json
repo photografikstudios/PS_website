@@ -1,0 +1,1334 @@
+{
+  "_readme": "Source videos from James's '2026 Website Refresh' Google Drive folder (shared by link). scripts/media.mjs downloads each, transcodes to web H.264 + poster, and writes /media/<id>.mp4. 'loop' also makes a short muted background clip for hero and tiles.",
+  "items": [
+    {
+      "id": "home-listings-twilight",
+      "drive": "1snhH4YwhUYSC4npZrLfJfrwX1OFMlm6F",
+      "image": true,
+      "_note": "Owner-selected (James, Sep 24) for the Home quick tile For your listings: Westhampton luxury home virtual twilight. Build encodes 2000/900 px WebP from the original; static/v/ holds Codex 1600 px fallback."
+    },
+    {
+      "id": "home-brand-conversation",
+      "drive": "1vAmoQT-In2UKA_MD6KJPuAJAs8VtoX0-",
+      "image": true,
+      "_note": "Owner-selected (James, Sep 24) for the Home quick tile For your brand: Noah Knows Podcast Episode 10 action shot 19 (29 MB original). Location not verified; never label it as the studio. static/v/ holds Codex 1600 px fallback."
+    },
+    {
+      "id": "re-hampton-luxury-home",
+      "drive": "1lLiXcO-L60Jx7NlHQPGEZHlmSXs7ntsa",
+      "file": "hampton-luxury-home-cinematic-real-estate-video-photografik-studios.mp4",
+      "posterAt": 8,
+      "loop": [
+        0,
+        25
+      ],
+      "_loopNote": "James, Sep 28 2026 page review: Luxury Media package-card loop (aerial, exterior, interiors), cut from the committed 720p film."
+    },
+    {
+      "id": "re-hamptons-aesthetic",
+      "drive": "1leY0zwvbVN1Dd-OLSS2ato_TItCKc3-_",
+      "file": "hamptons-aesthetic-luxury-home-cinematic-real-estate-video-photografik-studios.mp4",
+      "posterAt": 8
+    },
+    {
+      "id": "re-hamptons-beachfront",
+      "drive": "1KgW1DWFTxfH9zGmN_iTZnItvbKdK4715",
+      "file": "hamptons-luxury-beachfront-home-cinematic-video-photografik-studios.mp4",
+      "loop": [
+        4,
+        14
+      ],
+      "loopHeight": 1080,
+      "posterAt": 6
+    },
+    {
+      "id": "re-hamptons-home-aesthetic",
+      "drive": "1NoneUP8jJm0_Nqh969gen6oejm2CO25v",
+      "file": "hamptons-luxury-home-aesthetic-cinematic-video-photografik-studios.mp4",
+      "posterAt": 8
+    },
+    {
+      "id": "re-hamptons-calm",
+      "drive": "1bxwcZ1zQdYA_9yPc2Ge-mqpLRaFebrj-",
+      "file": "hamptons-luxury-home-calm-cinematic-video-photografik-studios.mp4",
+      "loop": [
+        10,
+        10
+      ],
+      "posterAt": 12,
+      "loopHeight": 720
+    },
+    {
+      "id": "re-hamptons-standout",
+      "drive": "1NC8VfCI9yafwdcdy-OwEZ84xXq6fZb9E",
+      "file": "hamptons-luxury-home-cinematic-video-standout-listing-photografik-studios.mp4",
+      "posterAt": 6
+    },
+    {
+      "id": "re-hamptons-upbeat",
+      "drive": "1OEHdsBPtJQk5ReWbk7aBtk_wyAogAxud",
+      "file": "hamptons-luxury-home-upbeat-cinematic-video-photografik-studios.mp4",
+      "posterAt": 6,
+      "loop": [
+        8,
+        26
+      ],
+      "_loopNote": "James, Sep 28 2026 page review: Signature package-card loop: day exterior to twilight exterior and dusk aerial (matches twilight and day-to-night inclusions), cut from the committed 720p film."
+    },
+    {
+      "id": "re-hamptons-cinematic",
+      "drive": "1Y8RTo33pl9em63KglS7rHgXZFuZNbxRX",
+      "file": "hamptons-real-estate-cinematic-video-photografik-studios.mp4",
+      "posterAt": 8
+    },
+    {
+      "id": "re-east-end-listing-reel",
+      "drive": "1nHCJYPwfb0Is-sAXfG6KIErvWloCM8s7",
+      "file": "V4_9 Penniman Ln.mp4",
+      "posterAt": 4,
+      "loop": [
+        4,
+        25
+      ],
+      "_loopNote": "James, Sep 28 2026 page review: Social Media package-card loop (vertical reel), cut from the committed 720p film."
+    },
+    {
+      "id": "arch-yankee-barn-film",
+      "drive": "1O-vETA5YW88RHSVgW7mFIacslP8viZOZ",
+      "file": "Copy of 99 Hedges Ln, Amagansett - Horizontal.mp4",
+      "loop": [
+        12,
+        10
+      ],
+      "posterAt": 14,
+      "loopHeight": 720
+    },
+    {
+      "id": "biz-bpe-ironworks",
+      "drive": "1IMHxLNE_GVzfvSbHamu7_pXnUF1ym016",
+      "file": "bpe-ironworks-structural-steel-full-project-process-video-photografik-studios.mp4",
+      "posterAt": 10
+    },
+    {
+      "id": "biz-eestairs-gramercy",
+      "drive": "1GagtGp-3h4kPQvOwDgbUL6tz8zs9LI-0",
+      "file": "eestairs-gramercy-staircase-design-video-photografik-studios.mp4",
+      "posterAt": 6
+    },
+    {
+      "id": "biz-rachel-lynch-pools",
+      "drive": "1n7WHj-OulBFm6tMRfqQEawS-HEJ82OLD",
+      "file": "rachel-lynch-pools-luxury-hamptons-showcase-video-photografik-studios.mp4",
+      "posterAt": 8,
+      "loop": [
+        8,
+        10
+      ],
+      "loopHeight": 720
+    },
+    {
+      "id": "biz-revivaluxe-tour",
+      "drive": "1RAJ90pEpXiIOJIgsQykfOE1fbzc59agR",
+      "file": "revivaluxe-luxury-aesthetic-clinic-tour-video-photografik-studios.mp4",
+      "loop": [
+        6,
+        10
+      ],
+      "posterAt": 8,
+      "loopHeight": 720
+    },
+    {
+      "id": "biz-torella-pools",
+      "drive": "1ssuEZHAF5_UJslck8W04vT6F9CWgUxd0",
+      "file": "torella-pools-luxury-pool-showcase-video-photografik-studios.mp4",
+      "posterAt": 6
+    },
+    {
+      "id": "cs-jm2-architecture",
+      "drive": "1CMpQIj9YaK5nBD5vY4K6OzZbt9ibbGYP",
+      "file": "li-creator-studios-long-island-ny-jm2-architecture-podcast-business-clip.mp4",
+      "loop": [
+        3,
+        25
+      ],
+      "posterAt": 4,
+      "_loopNote": "James, Sep 28 2026 page review: 25 s muted vertical loop (one of three Creator opening loops), re-cut from the committed 720p film."
+    },
+    {
+      "id": "cs-noah-knows-short",
+      "drive": "1DWbEDY6f3GHm3bz413pZZT4AFNTHc0jD",
+      "file": "li-creator-studios-long-island-ny-noah-knows-podcast-short-form-video.mp4",
+      "posterAt": 4,
+      "loop": [
+        2,
+        25
+      ],
+      "_loopNote": "James, Sep 28 2026 page review: 25 s muted vertical loop (Creator opening), cut from the committed 720p film."
+    },
+    {
+      "id": "cs-tick",
+      "drive": "1wZ3LfUWv4HdRilxlFDdxkRESp3I1Rp3T",
+      "file": "li-creator-studios-long-island-ny-tick-podcast-social-media-clip.mp4",
+      "posterAt": 4
+    },
+    {
+      "id": "ph-oceanfront-twilight-pool",
+      "drive": "1T16y-6oCY3f4BCX41X0IXhoibpqqB5Ff",
+      "image": true
+    },
+    {
+      "id": "ph-hamptons-residence-twilight",
+      "drive": "1Q2TvkCn4LVS3beMVZaoNydkd1XBOKZX2",
+      "image": true
+    },
+    {
+      "id": "ph-hampton-aerial-pool-beach",
+      "drive": "1IesNiqk9EOUpYAdonjXd-x8aWR_R-vLI",
+      "image": true
+    },
+    {
+      "id": "ph-hamptons-infinity-pool",
+      "drive": "1bMoKi3Dzy9cKol8wex7HXDxj9-UV0nyE",
+      "image": true
+    },
+    {
+      "id": "ph-hamptons-kitchen",
+      "drive": "1ku3OVYqvY_hx4a_NjG7P3Imfcz_v3EzX",
+      "image": true
+    },
+    {
+      "id": "ph-hamptons-bedroom-beach",
+      "drive": "1y8eTPvjhxTqL1eiKGJgzYG_YU1yPwKOW",
+      "image": true
+    },
+    {
+      "id": "ph-hamptons-pool-fireplace",
+      "drive": "1frlN8eijal1lBxh85Vpe9-UoEzqrm4Xr",
+      "image": true
+    },
+    {
+      "id": "ph-hamptons-bathroom",
+      "drive": "1SVoJwWdrRtOLgKMz7Gs8O9ZD4woDYLMF",
+      "image": true
+    },
+    {
+      "id": "ph-hampton-exterior",
+      "drive": "1H4MNmAblrRG0aDjQEjzg4rMYO75UumIy",
+      "image": true
+    },
+    {
+      "id": "ph-yankee-barn-great-room",
+      "drive": "1rjAD3eJTJAcU0s_VOuP_3gZZpPHs8Slk",
+      "image": true
+    },
+    {
+      "id": "ph-yankee-barn-exterior",
+      "drive": "1VGWWNmlIe1mdCaQPEDP3vd7BNE_4s0zs",
+      "image": true
+    },
+    {
+      "id": "ph-peterson-game-room",
+      "drive": "1jaUzi7AhS0J5Vp-f4oJ0K-Mvldmh6muH",
+      "image": true
+    },
+    {
+      "id": "ph-peterson-dining",
+      "drive": "114N3pJr5s-MFY_lcwpjedDjVf2_aRcp6",
+      "image": true
+    },
+    {
+      "id": "ph-kerry-delrose-pool",
+      "drive": "147kA4lynEQs-HoxVE4s4RlRlXKTTsPAa",
+      "image": true
+    },
+    {
+      "id": "ph-barba-waterfront",
+      "drive": "1J8q2QZqi5b2f5jLGeMAoVdptImDz-HMO",
+      "image": true
+    },
+    {
+      "id": "ph-rachel-lynch-infinity",
+      "drive": "1V5J3mnqj4stY1kYbFYZGXOTAEyIUqxwh",
+      "image": true
+    },
+    {
+      "id": "ph-torella-aerial",
+      "drive": "1xrVLi7WMeaEtWwm4esjpPVhgDdujOcKO",
+      "image": true
+    },
+    {
+      "id": "ph-revivaluxe-treatment",
+      "drive": "1z3nh6Z9mB0fThHbh_qBREXVC1Dj8Ztwr",
+      "image": true
+    },
+    {
+      "id": "ph-revivaluxe-portrait",
+      "drive": "14FNsxuMkfu1pS7R4YbKT2vh3FQdnHdNV",
+      "image": true
+    },
+    {
+      "id": "ph-bpe-steel",
+      "drive": "1nMbqdRJX2j4unIcMuvw5AVCVrQ2mzjzV",
+      "image": true
+    },
+    {
+      "id": "ph-clos-lighting",
+      "drive": "18lYBcedvlwSQgVxr1KbwV24hwBwYXtp1",
+      "image": true
+    },
+    {
+      "id": "ph-noah-knows",
+      "drive": "1EyyE7QWxQBwpSPNiX9x90huno_1aygBv",
+      "image": true
+    },
+    {
+      "id": "ph-network-effect",
+      "drive": "1g5g2VYqGaZB8BxL32Hu8KzOB_NbWEjnj",
+      "image": true
+    },
+    {
+      "id": "ph-dan-dan",
+      "drive": "1Bdkb67EleO-Jr6jUaFJ9H9CCz2EVFOSa",
+      "image": true
+    },
+    {
+      "id": "cs-ph-cc-onsite",
+      "drive": "13lnqnt_b-IVDqoqbv5-1ZVatddbndxnF",
+      "image": true,
+      "_file": "CC - EP 19 - On Site - BTS-11.jpg"
+    },
+    {
+      "id": "cs-ph-cc-ep20",
+      "drive": "1xsdIjT3eCWLPp0KNihehBfS9rMcTL1BY",
+      "image": true,
+      "_file": "CC - Episode 20-8.jpg"
+    },
+    {
+      "id": "cs-ph-hedgestone-switch",
+      "drive": "1Rue6rwAxSyQ4lAVmYt4EDNfpzmg-vj2B",
+      "image": true,
+      "_file": "Hedgestone - 8.25 BTS-10.jpg"
+    },
+    {
+      "id": "cs-ph-island-federal",
+      "drive": "1Le1tUKmZuyDX8OQ4T2eSxr7P1ykOQRI9",
+      "image": true,
+      "_file": "Island Federal BTS-6.jpg"
+    },
+    {
+      "id": "cs-ph-determined-society",
+      "drive": "1N7faNqPLlZe9giIr945aUIqkKqRLxyF0",
+      "image": true,
+      "_file": "Shawn French - Trevor Bauer BTS-36.jpg"
+    },
+    {
+      "id": "cs-ph-solo-couch",
+      "drive": "1JJmDstagwRYLWS84mXIYP33iaBd7ZMuE",
+      "image": true,
+      "_file": "Amanda - White Couch Solo-4.jpg"
+    },
+    {
+      "id": "cs-ph-solo-bts",
+      "drive": "12pNNsMd6DZTEXVf9_FPdDYMzTwuUgHnU",
+      "image": true,
+      "_file": "Kenny Miller - BTS photos-7.jpg"
+    },
+    {
+      "id": "cs-ph-dan-dan-conversation",
+      "drive": "1LcQj29Ox-e86P6UhxfTMrVMhS4-wbRsd",
+      "image": true,
+      "_file": "Dan Dan July Podcast Action Shots-75.jpg"
+    },
+    {
+      "id": "cs-demo-reel",
+      "drive": "1UW5pjat8WPqe0LyihxsdFMGIKQMS6eDg",
+      "file": "4K Horizontal V2.mp4",
+      "loop": [
+        4,
+        12
+      ],
+      "loopHeight": 1080,
+      "posterAt": 6,
+      "_note": "James, Sep 25 2026: Creator Studios horizontal opener. ~327 MB 4K original stays in Drive; the build makes a 720p film, a 1080p muted hero loop and a WebP poster."
+    },
+    {
+      "id": "cs-ifcu-clip",
+      "drive": "1XS7j9BHT_j9nXCDzac-TxH1tMlJLph_x",
+      "file": "Copy of IFCU Clip 7.mp4",
+      "loopOnly": true,
+      "_note": "James, Sep 28 2026 page review: Island Federal podcast short (vertical 1080x1920, HEVC, 33.4 s, 32,961,936 bytes, SHA-256 f9716a2cfd7527166e91ac6824255e06a908018b72d799b001a78a3eef39b039), staged unchanged by Codex. Muted 25 s excerpt from 3 s (540x960, libx264 CRF 28) and a WebP poster at 6 s, encoded on the Cowork VM. The clip has word-by-word captions burned in; it plays muted only, so no caption track is offered."
+    },
+    {
+      "id": "agent-expertise-hero",
+      "source": "/media/photografik-2027/jb-andreassi.mp4",
+      "loopOnly": true,
+      "_note": "James, Sep 28 2026 page review: Agent Content hero: the committed on-camera expertise clip (vertical 720x1280), 25 s muted excerpt from 3 s, centred over a blurred fill of itself in a 1280x720 frame. Muted and decorative; the playable clip with its burned-in captions stays in the examples."
+    },
+    {
+      "id": "cs-demo-reel-silent",
+      "source": "/v/cs-demo-reel.mp4",
+      "loopOnly": true,
+      "_note": "James, Sep 28 2026 page review: Creator Studios Space section: the approved 36 s horizontal demo reel with the audio track removed (video stream copied, no re-encode), so the in-section player autoplays muted and has no soundtrack to unmute. Poster is the reel poster."
+    },
+    {
+      "id": "revivaluxe-silent",
+      "source": "git 189b3bd:static/media/photografik-2027/commercial-revivaluxe.mp4",
+      "loopOnly": true,
+      "_note": "James, Sep 28 2026: silent visual use of the 33 s RevivaLuxe brand film approved for Commercial. Exact source: the previously published commercial-revivaluxe.mp4 (git blob f5736cec5970aabfe7a86858264252cea2466698, 5,149,376 bytes, SHA-256 b56a8e09fce6c99ace2c586deecc061a3e516d0fded2426ddce188ab80b2be60; vertical 720x1280 h264, 33.43 s, with an AAC music track and a data stream). The unlicensed soundtrack is physically removed: video stream only (-map 0:v:0 -an -dn -sn, metadata stripped), re-encoded 540x960 libx264 CRF 28 faststart; ffprobe reports one stream. WebP poster at 8 s (treatment). The audio-bearing film and the separate 75 s tour stay withheld."
+    },
+    {
+      "id": "testimonial-jack-richardson",
+      "source": "brief folder assets/james-testimonial-photo-drone-floor-plans-video-photografik-studios.mp4",
+      "_note": "James, Sep 28 2026: Jack Richardson video testimonial for About, added by James to the brief folder (3840x2160 h264 30 fps + AAC stereo, 46.93 s, 470,157,272 B, SHA-256 b5dc445dd8ae5053fab3f22e968fb7954ec0248bf2f5abfb3105e263ae62f11b). James confirmed the background music is licensed for the website and the credit is Jack Richardson. Encoded on the Cowork VM: 1280x720 libx264 CRF 23 (maxrate 3000k) + AAC 128k, metadata stripped, faststart; WebP poster at 4 s. Captions are burned in; no separate CC track yet."
+    },
+    {
+      "id": "re-southampton-front",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/002-PS_00206.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-southampton-approach",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/001-PS_00201.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-southampton-kitchen",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/012-PS_00263.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-southampton-living",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/022-PS_00323.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-southampton-bar",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/028-PS_00373.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-southampton-bath",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/038-PS_00443.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-southampton-bedroom",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/043-PS_00483.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-southampton-red-bath",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/061-PS_00023.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-southampton-pool",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/078-PS_00116.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-southampton-rear",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/079-PS_00121.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-southampton-outdoor-kitchen",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/087-PS_00166.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-southampton-aerial",
+      "image": true,
+      "drive": "1HjZsJrwGSEH8fghXPvbvpjD5gQfODsIa",
+      "source": "southampton/098-DJI_20251017124352_0041_D.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-quiogue-aerial-pool",
+      "image": true,
+      "drive": "1gV7hwlI5PpxXemwFSfjso2W-aU8sFlHq",
+      "source": "quiogue/009-DJI_20260724095652_0042_D.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-quiogue-aerial",
+      "image": true,
+      "drive": "1gV7hwlI5PpxXemwFSfjso2W-aU8sFlHq",
+      "source": "quiogue/010-DJI_20260724095724_0047_D.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-quiogue-kitchen",
+      "image": true,
+      "drive": "1gV7hwlI5PpxXemwFSfjso2W-aU8sFlHq",
+      "source": "quiogue/059-PS_00229.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-quiogue-great-room",
+      "image": true,
+      "drive": "1gV7hwlI5PpxXemwFSfjso2W-aU8sFlHq",
+      "source": "quiogue/066-PS_00264.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-quiogue-living",
+      "image": true,
+      "drive": "1gV7hwlI5PpxXemwFSfjso2W-aU8sFlHq",
+      "source": "quiogue/070-PS_00284.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-quiogue-exterior",
+      "image": true,
+      "drive": "1gV7hwlI5PpxXemwFSfjso2W-aU8sFlHq",
+      "source": "quiogue/080-PS_00331.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-quiogue-pool",
+      "image": true,
+      "drive": "1gV7hwlI5PpxXemwFSfjso2W-aU8sFlHq",
+      "source": "quiogue/089-PS_00377.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-quiogue-firepit",
+      "image": true,
+      "drive": "1gV7hwlI5PpxXemwFSfjso2W-aU8sFlHq",
+      "source": "quiogue/091-PS_00387.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-quiogue-office",
+      "image": true,
+      "drive": "1gV7hwlI5PpxXemwFSfjso2W-aU8sFlHq",
+      "source": "quiogue/015-PS_00009.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-terrace",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/217-PS_00713_1.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-exterior",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/211-PS_00723_1.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-aerial",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/215-DJI_20260313154212_0161_D_2.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-kitchen",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/218-PS_00303_1.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-dining",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/196-PS_00322_edit.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-living",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/206-PS_00483_1.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-stair",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/144-PS_00614.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-stair-detail",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/091-PS_00463.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-bath",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/104-PS_00494.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-sauna",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/074-PS_00419.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-wine",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/066-PS_00399.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-suite",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/193-PS_00568_edit.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-bridgehampton-facade",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/227-PS_00723_2.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-lloyd-harbor-front",
+      "image": true,
+      "drive": "1nOSBAUycW5vgSDm24t9IMHmoLKvKWKBM",
+      "source": "lloyd-harbor/108-PS_00454.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-lloyd-harbor-entry",
+      "image": true,
+      "drive": "1nOSBAUycW5vgSDm24t9IMHmoLKvKWKBM",
+      "source": "lloyd-harbor/101-PS_00419.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-lloyd-harbor-lawn",
+      "image": true,
+      "drive": "1nOSBAUycW5vgSDm24t9IMHmoLKvKWKBM",
+      "source": "lloyd-harbor/124-PS_00349_grass_21548873_reedit_4773edf4.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-lloyd-harbor-living",
+      "image": true,
+      "drive": "1nOSBAUycW5vgSDm24t9IMHmoLKvKWKBM",
+      "source": "lloyd-harbor/022-PS_00019.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-lloyd-harbor-foyer",
+      "image": true,
+      "drive": "1nOSBAUycW5vgSDm24t9IMHmoLKvKWKBM",
+      "source": "lloyd-harbor/030-PS_00059.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-lloyd-harbor-stair",
+      "image": true,
+      "drive": "1nOSBAUycW5vgSDm24t9IMHmoLKvKWKBM",
+      "source": "lloyd-harbor/084-PS_00334.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-lloyd-harbor-kitchen",
+      "image": true,
+      "drive": "1nOSBAUycW5vgSDm24t9IMHmoLKvKWKBM",
+      "source": "lloyd-harbor/047-PS_00149.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-lloyd-harbor-tub",
+      "image": true,
+      "drive": "1nOSBAUycW5vgSDm24t9IMHmoLKvKWKBM",
+      "source": "lloyd-harbor/077-PS_00299.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-lloyd-harbor-portico",
+      "image": true,
+      "drive": "1nOSBAUycW5vgSDm24t9IMHmoLKvKWKBM",
+      "source": "lloyd-harbor/102-PS_00424.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-lloyd-harbor-aerial",
+      "image": true,
+      "drive": "1nOSBAUycW5vgSDm24t9IMHmoLKvKWKBM",
+      "source": "lloyd-harbor/015-DJI_20260415063051_0484_D.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-sag-harbor-pool",
+      "image": true,
+      "drive": "151rCgcrnFHPRo2P8JUigyaZyAB5yJvzs",
+      "source": "sag-harbor/55-PS_00731.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-sag-harbor-rear",
+      "image": true,
+      "drive": "151rCgcrnFHPRo2P8JUigyaZyAB5yJvzs",
+      "source": "sag-harbor/58-PS_00751.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-sag-harbor-kitchen",
+      "image": true,
+      "drive": "151rCgcrnFHPRo2P8JUigyaZyAB5yJvzs",
+      "source": "sag-harbor/14-PS_00521.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-sag-harbor-bath",
+      "image": true,
+      "drive": "151rCgcrnFHPRo2P8JUigyaZyAB5yJvzs",
+      "source": "sag-harbor/47-PS_00686.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-sag-harbor-deck",
+      "image": true,
+      "drive": "151rCgcrnFHPRo2P8JUigyaZyAB5yJvzs",
+      "source": "sag-harbor/41-PS_00656.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-sag-harbor-living",
+      "image": true,
+      "drive": "151rCgcrnFHPRo2P8JUigyaZyAB5yJvzs",
+      "source": "sag-harbor/06-PS_00481.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-water-mill-pool",
+      "image": true,
+      "drive": "1VWHgn64WA5-kSc3V1QmwG0f9JCUdG9li",
+      "source": "water-mill/67-PS_00339.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-water-mill-front",
+      "image": true,
+      "drive": "1VWHgn64WA5-kSc3V1QmwG0f9JCUdG9li",
+      "source": "water-mill/58-PS_00294.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-water-mill-living",
+      "image": true,
+      "drive": "1VWHgn64WA5-kSc3V1QmwG0f9JCUdG9li",
+      "source": "water-mill/05-PS_00024.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-water-mill-foyer",
+      "image": true,
+      "drive": "1VWHgn64WA5-kSc3V1QmwG0f9JCUdG9li",
+      "source": "water-mill/13-PS_00069.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-water-mill-kitchen",
+      "image": true,
+      "drive": "1VWHgn64WA5-kSc3V1QmwG0f9JCUdG9li",
+      "source": "water-mill/26-PS_00134.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-water-mill-porch",
+      "image": true,
+      "drive": "1VWHgn64WA5-kSc3V1QmwG0f9JCUdG9li",
+      "source": "water-mill/71-PS_00359.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-water-mill-bath",
+      "image": true,
+      "drive": "1VWHgn64WA5-kSc3V1QmwG0f9JCUdG9li",
+      "source": "water-mill/38-PS_00194.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-east-hampton-kitchen",
+      "image": true,
+      "drive": "171jB5givILQnI5OtE9p3f6DnvbSdsJ77",
+      "source": "east-hampton/2-43 Old Orchard Ln, East Hampton-29.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-east-hampton-lounge",
+      "image": true,
+      "drive": "171jB5givILQnI5OtE9p3f6DnvbSdsJ77",
+      "source": "east-hampton/3-43 Old Orchard Ln, East Hampton-3.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-east-hampton-bath",
+      "image": true,
+      "drive": "171jB5givILQnI5OtE9p3f6DnvbSdsJ77",
+      "source": "east-hampton/4-43 Old Orchard Ln, East Hampton-50.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-east-hampton-tub",
+      "image": true,
+      "drive": "171jB5givILQnI5OtE9p3f6DnvbSdsJ77",
+      "source": "east-hampton/5-43 Old Orchard Ln, East Hampton-52.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers."
+    },
+    {
+      "id": "re-floorplan",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/floorplan/001-All Floors.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers. Floor plan cropped to remove the street address, brokerage logo and disclaimer band."
+    },
+    {
+      "id": "re-floorplan-with-photo",
+      "image": true,
+      "drive": "1DTpHR_ZIXFG_D87U1YkVA1rFeJBODM7Y",
+      "source": "bridgehampton/218-PS_00303_1.jpg + floorplan/001-All Floors.jpg",
+      "_note": "James, Sep 28-29 2026: Real Estate stills from all seven property folders (staged by Codex, 726 files). Selected from contact sheets, encoded on the Cowork VM (sRGB, metadata stripped, 2000 px WebP q80 + 900 px -sm q76); visible label is the town only; checked for legible house numbers. Floor plan cropped to remove the street address, brokerage logo and disclaimer band."
+    },
+    {
+      "id": "ph-bpe-torch-cut",
+      "image": true,
+      "drive": "1IMHxLNE_GVzfvSbHamu7_pXnUF1ym016",
+      "source": "frame at 61 s of the approved BPE Ironworks film (biz-bpe-ironworks web encode, 1280x720)",
+      "_note": "James, Sep 29 2026 (Vercel comment on /commercial): use a better action shot of BPE Ironworks. Frame chosen from a 3 s contact sheet of the film; torch cutting a beam with sparks. WebP q82 + 900 px -sm q76."
+    },
+    {
+      "id": "re26-shingle-pool-aerial",
+      "image": true,
+      "source": "hdph:3468716",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3468716, original DJI_20261007121706_0412_D.jpg, 6000x3375, SHA-256 76fd3ea01e20ab853e79b9420d41dda339a4f83c6c4db0bcf0ffb639a149ebda (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-double-height-entry",
+      "image": true,
+      "source": "hdph:3468716",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3468716, original PS_00260.jpg, 6000x3999, SHA-256 56c5cbfb42affe9a5c702d11ca1dc5c868ac49af6758077cdf0805b7a71f3c33 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-white-kitchen-marble",
+      "image": true,
+      "source": "hdph:3468716",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3468716, original PS_00325.jpg, 6000x4000, SHA-256 47cab937ec6c6526eabd9435b0729c3b71ff3c7de172a7a483eafd7336ff0b00 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-double-height-living",
+      "image": true,
+      "source": "hdph:3468716",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3468716, original PS_00410.jpg, 6000x4000, SHA-256 c7b9486e210dfa7a9ee05127396231c4039e75a41c9d67f5edc73917f2395ae8 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-oceanfront-aerial",
+      "image": true,
+      "source": "hdph:3461445",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3461445, original DJI_20261006150609_0693_D.jpg, 5999x3375, SHA-256 6557a661d2d7a875c8563cf4ad807e79e8b85c2db4b2a0007b4f677f792eb6ce (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-oceanfront-twilight",
+      "image": true,
+      "source": "hdph:3461445",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3461445, original DJI_20261006182641_0837_D-Edit.jpg, 7941x4467, SHA-256 4d9a21765e6b8bf3600d3a5ba5676328b5346e2d1e1f9426d456c51106af8df4 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-curved-sunroom",
+      "image": true,
+      "source": "hdph:3461445",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3461445, original PS_00384.jpg, 5995x3996, SHA-256 e4d904ea71ed1fc607861c3745fe2c56ed98f4b70b3c970c245a5fee676b64f4 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-shoreline-aerial",
+      "image": true,
+      "source": "hdph:3311429",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3311429, original DJI_20260819111014_0019_D.jpg, 6000x3374, SHA-256 a76c8c13c303bddd117b3e62ba9ca03828e47569aea85ca07fc2c8d767ce0216 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-pool-overhead",
+      "image": true,
+      "source": "hdph:3311995",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3311995, original DJI_20260824233023_0875_D.jpg, 8191x6143, SHA-256 56f1cc10e8811048c60881144e4b2b48538eefc03b3bfe8c4e92c96dda0a7a56 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-pool-oblique-aerial",
+      "image": true,
+      "source": "hdph:3311995",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3311995, original DJI_20260824232230_0815_D.jpg, 8188x6141, SHA-256 12d1a39a4745a56a677cbe2288e1a48d0b3ea04a6213281d50ee5675c4553948 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-driveway-twilight",
+      "image": true,
+      "source": "hdph:3236185",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3236185, original (owner twilight edit; file name withheld because it names the street), 9504x6336, SHA-256 d1267fa1f75831ba5315d2d7e0edc9c04a713c93faacc322d0ba3fff671dda43 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-dock-aerial",
+      "image": true,
+      "source": "hdph:3236185",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3236185, original DJI_20260724150318_0111_D.jpg, 6000x3374, SHA-256 ec51179d2e482e2c33f6502baa4fcc6107442b9a3187d056bef4fbef511f58be (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-waterfront-terrace-aerial",
+      "image": true,
+      "source": "hdph:3445820",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3445820, original DJI_20260930112824_0232_D.jpg, 5999x3374, SHA-256 608d8c4ce7194532a010503960e7adbf5fa7f252f883ae65bd43ccd915e105ab (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-waterview-living",
+      "image": true,
+      "source": "hdph:3445820",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3445820, original PS_00089.jpg, 6000x4000, SHA-256 98c08b93307de5cf66f8ffc1a39552bbb550318bc285e7477ef1a73349324530 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "re26-white-kitchen-range-hood",
+      "image": true,
+      "source": "hdph:3426607",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3426607, original PS_00319.jpg, 6000x4000, SHA-256 1c52e034fe1fd0b16142c9af9538eaa1242138be66a1dc1f0d99afb43e005bbc (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "ad26-open-staircase",
+      "image": true,
+      "source": "hdph:3445820",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3445820, original PS_00059.jpg, 6000x4000, SHA-256 62bd40ef9c14c9c89c3835c1df9cda99e57e8ce208a0056346090e89b67fdf94 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "ad26-wood-kitchen",
+      "image": true,
+      "source": "hdph:3445820",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3445820, original PS_00004.jpg, 5999x4000, SHA-256 b0ad39bb66893bc81306b9465e178efc8481deec24f5a17a8130f63ac350d104 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "ad26-powder-room",
+      "image": true,
+      "source": "hdph:3441330",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3441330, original PS_00309.jpg, 6000x4000, SHA-256 d8b1ad02e6de2af8da9991bb3ab0648b2030a11bf54c1ebf06e854e3162e22fa (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "ad26-wood-stair-glass",
+      "image": true,
+      "source": "hdph:3441330",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3441330, original PS_00404.jpg, 6000x4000, SHA-256 025c91a51a998dbbfd4b6b7a39225222dcf849f41096d36011eacf7ac181f8a6 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "ad26-window-seat",
+      "image": true,
+      "source": "hdph:3441330",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3441330, original PS_00549.jpg, 5999x3999, SHA-256 0c6102455266e46b180cf2bf2f047b4fcdfa770cc4de35f2802841258c55cbfb (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "ad26-glass-house-pool",
+      "image": true,
+      "source": "hdph:3134520",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3134520, original DJI_20260613082728_0537_D.jpg, 6000x3375, SHA-256 92a4fc89b4898740d26e6b9d5040885ac82df3a6165e5eaaf99299aa4f561d50 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "ad26-glass-house-dusk",
+      "image": true,
+      "source": "hdph:3134520",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3134520, original DJI_20260613142249_0648_D.jpg, 6000x3375, SHA-256 6659fc1c01a780c383ad648618a62421bb23d05208057cc90a2de11567615c7b (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "ad26-minimal-kitchen",
+      "image": true,
+      "source": "hdph:3134520",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3134520, original PS_00062.jpg, 5997x3998, SHA-256 5bfe715d1abeef06231f685ec01136802ade3616ad5e0bd7c846d2326fafa668 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "ad26-firehouse-front",
+      "image": true,
+      "source": "hdph:3212349",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3212349, original LIBS_Firehouse-3.jpg, 9494x6329, SHA-256 2091de531b9ffb13d2d5544a8c804e6cd8702c8d27ab21e56c3a3fac7dbf563e (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "ad26-firehouse-bay",
+      "image": true,
+      "source": "hdph:3212349",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3212349, original LIBS_Firehouse_interior-1.jpg, 9486x6324, SHA-256 f02135108d9a629bd93f4a183436befb014dbcb93607196b365453774fbd5347 (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "ad26-construction-progress",
+      "image": true,
+      "source": "hdph:3290223",
+      "_note": "Owner media pack Oct 11 2026. HDPH source site 3290223, original DJI_20260804165509_0146_D.jpg, 8064x4536, SHA-256 7777ac024884064f22653247c2602f3760ae86a58a361193f6d6517c367da37d (matches PHOTO_FILE_VERIFICATION.json). Web files encoded Oct 12 from that original: 2000 px WebP q80 + 900 px q76, EXIF orientation applied, ICC converted to sRGB, metadata stripped. Not from the owner-excluded property. Street-level mapping stays in the private brief folder."
+    },
+    {
+      "id": "cs-podcast-ep23-short",
+      "drive": "1EbGdv-zpesjU69VLtemNIcRZyryzueF4",
+      "posterAt": 12,
+      "loop": [
+        0,
+        23
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-13. The original stays in Drive."
+    },
+    {
+      "id": "oct15-1750-hobart-rd-vertical-v3",
+      "drive": "1mcAiO7k5qH_sRCTNx0GPN5xAgDDCKGb8",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-1775-point-pleassant-v2-final",
+      "drive": "1dH9SNJgJzj0s7TC9RsTiTEcKqd0IcNDu",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-26-georgian-la-1",
+      "drive": "17qoC9gZXQmMHmdcGThRY_5VgX5QxVU2F",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-26-sunset-ave-v3",
+      "drive": "1q-ZaCb3c6z_blobvhHDt6a8ezpBEjcIV",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-354-rose-hill-before-and-after-video",
+      "drive": "1j-qFHbUasrIIeiKAq62-8ilUzTuApIXL",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-354-rose-hill-video-2-v3",
+      "drive": "18rhmknaptc6Y3To_46uWo5VZuW1yd8eO",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-listing-reel-westhampton",
+      "drive": "17QTQ63wlFKOWkW7qHmuoadu7hf3sjyrD",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-listing-reel-centerport",
+      "drive": "1glYlFvapXwqMjgi3O2F8F_HwB7YoPbtY",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-cl-podcast-ep-16-shorts-2-1",
+      "drive": "1SBJbueQNwl9TcD3YJGLFqoiA9biVBqB8",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-horizontal-41-niamogue-ln",
+      "drive": "1uKNl7VmhTy8HPOn2GnBuz3tZqiYML3t8",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-horizontal-464-montauk-hwy",
+      "drive": "1uLtqLcsfNPZVyCtSZ_VV7pdN-hJss6cf",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-ifcu-ep2-clip6-1",
+      "drive": "1PmHbxP0pBMu-rjPhHvpWUPlVWOwDvfb9",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-in-house-v2",
+      "drive": "1SMGfG0XjzdwySBPG3pSj10R2lSSHkePn",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-short-3-1",
+      "drive": "1qZXkfHFynIipPJY_-YfIqiGbtSh2SDlb",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-short-4-1",
+      "drive": "19LhdVDiZOOFuqjWy1GSHMkhG3uJwtkJj",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-short-cc-ep-20-clip-7",
+      "drive": "1-vVdMcaCja5bYQ_Is6S7t1M0ZFcuAfmJ",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-stair-install-horizontal-60s",
+      "drive": "1QWznKsa3I28hVaPQuVThYTsqO1-sV4Aw",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-stair-install-reel-2-30s",
+      "drive": "1b7mr3BTjgyFC8VtQMXHJOQxqpG9ogLDK",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "waterfront-residence-cinematic-film",
+      "drive": "1GCBlKWVJRuiVfekHL4QPbb1b_wthR75W",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "oct15-vertical-51-school-ln-v3",
+      "drive": "1_GYwnWt_Fv5JroBbpjOP3cgGO8IzS7dn",
+      "posterAt": 3,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-15. The original stays in Drive."
+    },
+    {
+      "id": "agent-on-camera-hero",
+      "source": "/media/photografik-2027/jb-andreassi.mp4",
+      "loopOnly": true,
+      "_note": "October 17 targeted front-end polish: 20–29 seconds of the already rights-approved Agent Engine on-camera expertise clip. Silent 1280x720 H.264 excerpt, portrait at right over blurred fill of the same footage. Existing burned captions retained; the complete playable original is unchanged. Poster at excerpt 1 second; phone crop from x=640."
+    },
+    {
+      "id": "bpe-ironworks-structural-steel-reel",
+      "drive": "1luQnSwI2IKX-F25NkZNw2yAuY2hGOODa",
+      "posterAt": 28.5,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-19. The original stays in Drive."
+    },
+    {
+      "id": "evolution-unlimited-backyard-construction-reel",
+      "drive": "1TMEMEflhVdiK9OAFgqmLv7nrdUW33-4t",
+      "posterAt": 10,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-19. The original stays in Drive."
+    },
+    {
+      "id": "evolution-unlimited-landscape-maintenance-reel",
+      "drive": "1PrWUWrSsiY7wuTWmkgmWaCpZFUZIXevW",
+      "posterAt": 8,
+      "loop": [
+        0,
+        20
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-19. The original stays in Drive."
+    },
+    {
+      "id": "evolution-unlimited-landscape-project-overview",
+      "drive": "1WviIRA6Rh9QVzMVrr8LKV7GUoG1XFzZg",
+      "posterAt": 4,
+      "loop": [
+        0,
+        20
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-19. The original stays in Drive."
+    },
+    {
+      "id": "evolution-unlimited-landscape-walkthrough",
+      "drive": "1jzBsOaVAWHnxZk9CPkc3Cv9efd66nlzO",
+      "posterAt": 17,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-19. The original stays in Drive."
+    },
+    {
+      "id": "evolution-unlimited-lawn-aeration-film",
+      "drive": "1sSNfqZ7p81sG-by5YUQ5M1hIgwJczMYB",
+      "posterAt": 10,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-19. The original stays in Drive."
+    },
+    {
+      "id": "evolution-unlimited-site-preparation-reel",
+      "drive": "1hry-hHTrjsph6WbP7VvN5tlCUSgMXPJs",
+      "posterAt": 12,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-19. The original stays in Drive."
+    },
+    {
+      "id": "nitelite-landscapes-landscape-lighting-film",
+      "drive": "1w_lIMlb4BFzdUQybk-AkiL78jVyTFaVp",
+      "posterAt": 61,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-19. The original stays in Drive."
+    },
+    {
+      "id": "nitelite-landscapes-lighting-reel",
+      "drive": "1VxqzpZn55Ysly9Yv_q7tsbxLh1L4WFVV",
+      "posterAt": 48,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-19. The original stays in Drive."
+    },
+    {
+      "id": "goldin-luxury-residence-film",
+      "drive": "1G6xjiz6VzkLTy2D67Lm2PFGnYUY33ghm",
+      "posterAt": 12,
+      "loop": [
+        0,
+        25
+      ],
+      "_note": "Added from the dashboard (Add film from Google Drive), 2026-10-19. The original stays in Drive."
+    }
+  ],
+  "docs": [
+    {
+      "id": "re-horizontal",
+      "drive": "1MjmExTJ0B5QrHHuADDqkBtYbtFppunDq"
+    },
+    {
+      "id": "biz-horizontal",
+      "drive": "1_QfLKj1AMMbcGLpTYAbNiGqMydYVk899"
+    },
+    {
+      "id": "arch-horizontal",
+      "drive": "12Debb4Y7ssUzlDIuwJ8waHvlzIba6DrT"
+    },
+    {
+      "id": "podcast-clips",
+      "drive": "1iBBLwdoNYVujVCWjMhssctpzIaYmba7x"
+    },
+    {
+      "id": "website-instructions",
+      "drive": "1cUG-GElpoJbE1u6S56zrB3hHsyo4umPl"
+    }
+  ],
+  "_notOnSiteYet": [
+    "arch-amagansett-reel (identical file to 99 Hedges)",
+    "biz-eestairs-installation",
+    "biz-evolution-gc (lawn aeration, off-positioning)",
+    "cs-noah-knows-clip",
+    "cs-sean"
+  ]
+}

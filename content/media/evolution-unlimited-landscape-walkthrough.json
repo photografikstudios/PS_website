@@ -1,0 +1,55 @@
+{
+  "id": "evolution-unlimited-landscape-walkthrough",
+  "type": "video",
+  "title": "Evolution Unlimited: landscape walkthrough",
+  "project": "evolution-unlimited",
+  "client": "Evolution Unlimited",
+  "category": "commercial",
+  "service": [
+    "video"
+  ],
+  "drive": "https://drive.google.com/file/d/1jzBsOaVAWHnxZk9CPkc3Cv9efd66nlzO/view",
+  "orientation": "vertical",
+  "rights": "approved",
+  "published": true,
+  "featured": false,
+  "dialogue": true,
+  "captions": "/captions/evolution-unlimited-landscape-walkthrough.vtt",
+  "captionsStatus": "approved",
+  "packageIds": [],
+  "capturedYear": null,
+  "sortPriority": 0,
+  "order": 2408,
+  "libraryFolder": "Evolution Unlimited",
+  "tags": [
+    "film",
+    "landscape",
+    "on camera",
+    "reel"
+  ],
+  "posterTime": 17,
+  "import": {
+    "state": "ready",
+    "at": "2026-10-19T13:33:31.224Z",
+    "message": "Imported from Google Drive (1080×1920, 42 s). The original stays in Drive."
+  },
+  "_rights": "Owner supplied and approved for site use. Original stays in the client folder in Google Drive. Caption review evidence is recorded separately in captionReview.",
+  "src": "/v/evolution-unlimited-landscape-walkthrough.mp4",
+  "poster": "/v/evolution-unlimited-landscape-walkthrough.webp",
+  "duration": 42,
+  "source": "drive",
+  "transcript": "Here's a good example of an install that we're wrapping up today. You can see that we selected specific plants for specific locations. And why that's so important is, in five years from now, we don't want you to drive by your home and go, why are those bushes covering my windows when we are trying to avoid that? So we make specific selections to avoid doing that. Basically you have like, for example, green velvet boxwoods. These will grow into about 30 to 36 inches at max, and they're very easy to trim and maintain at that space. This particular crape myrtle is a Muskogee, and this one will fill in this space above these two windows really well, as well as provide a big plethora of color in the summer. It's a very good full sun, full heat area. So this plant will thrive in this area.",
+  "captionReview": {
+    "reviewedBy": "Codex",
+    "checkedAt": "2026-11-10",
+    "basis": "Compared small.en and medium.en local transcriptions and word timestamps; corrected source spellings; split long cues for phone reading. Machine-assisted editorial review, not independent human listening.",
+    "ownerConfirmation": null,
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/cornus-kousa/",
+      "https://sampson.ces.ncsu.edu/news/crape-myrtles/"
+    ],
+    "approvalConfirmedBy": "James Calandrino",
+    "approvalConfirmedAt": "2026-11-14",
+    "approvalBasis": "James confirmed these video captions were previously viewed and approved by QC. This records that approval; no new caption wording or independent listening is claimed."
+  }
+}

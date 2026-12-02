@@ -1,0 +1,34 @@
+{
+  "type": "video",
+  "title": "Residence: cinematic property tour",
+  "published": false,
+  "drive": "https://drive.google.com/file/d/17qoC9gZXQmMHmdcGThRY_5VgX5QxVU2F/view?usp=drivesdk",
+  "import": {
+    "state": "ready",
+    "at": "2026-10-15T13:32:41.604Z",
+    "message": "Imported from Google Drive (1920×1080, 78 s). The original stays in Drive."
+  },
+  "posterTime": 3,
+  "alt": "",
+  "project": null,
+  "category": "real-estate",
+  "service": [
+    "video"
+  ],
+  "location": null,
+  "client": null,
+  "dialogue": true,
+  "captions": null,
+  "captionsStatus": "machine-draft",
+  "featured": false,
+  "rights": "approved",
+  "source": "drive",
+  "packageIds": [],
+  "capturedYear": null,
+  "sortPriority": 0,
+  "order": 3070,
+  "src": "/v/oct15-26-georgian-la-1.mp4",
+  "poster": "/v/oct15-26-georgian-la-1.webp",
+  "orientation": "horizontal",
+  "duration": 78
+}

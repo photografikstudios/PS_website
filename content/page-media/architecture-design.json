@@ -1,0 +1,180 @@
+{
+  "detailPhoto": {
+    "media": "peterson-ramlowtan-staircase-and-dining-room-37"
+  },
+  "introPhoto": {
+    "media": "laura-grollmus-interiors-waterfront-living-room-with-curved-seating-01"
+  },
+  "_clients": [
+    {
+      "name": "Barba Architectural Design",
+      "logo": "/images/clients/barba-architectural.webp",
+      "style": "barba",
+      "width": 1500,
+      "height": 443
+    },
+    {
+      "name": "Bellard Brothers",
+      "logo": "/images/clients/bellard-brothers.png",
+      "style": "light-mark",
+      "width": 701,
+      "height": 562
+    },
+    {
+      "name": "Goldin Luxury",
+      "wordmark": "Goldin Luxury",
+      "style": "goldin"
+    },
+    {
+      "name": "Delrose Design Group",
+      "logo": "/images/clients/delrose-design-group.png",
+      "style": "delrose",
+      "width": 190,
+      "height": 72
+    },
+    {
+      "name": "Laura Grollmus Design",
+      "logo": "/images/clients/laura-grollmus-design.jpg",
+      "style": "laura",
+      "width": 2560,
+      "height": 2000
+    },
+    {
+      "name": "Long Island Building Systems",
+      "logo": "/images/clients/long-island-building-systems.png",
+      "style": "libs",
+      "width": 488,
+      "height": 140
+    },
+    {
+      "name": "Nite-Lite Landscape Lighting",
+      "logo": "/images/clients/nite-lite-landscape-lighting.webp",
+      "style": "light-mark",
+      "width": 1401,
+      "height": 349
+    },
+    {
+      "name": "Peterson & Ramlowtan",
+      "wordmark": "P&R Builders",
+      "style": "pr"
+    }
+  ],
+  "selectedWork": {
+    "mode": "custom",
+    "items": [
+      {
+        "media": "arch-yankee-barn-film"
+      },
+      {
+        "media": "yankee-lead"
+      },
+      {
+        "media": "peterson-lead"
+      },
+      {
+        "media": "ph-kerry-delrose-pool"
+      },
+      {
+        "media": "ph-barba-waterfront"
+      },
+      {
+        "media": "bellard-brothers-white-farmhouse-front-elevation-01"
+      },
+      {
+        "media": "goldin-luxury-residence-film"
+      },
+      {
+        "media": "goldin-luxury-ceiling-beams-and-stairwell-lighting-03"
+      },
+      {
+        "media": "laura-grollmus-interiors-open-living-space-and-colorful-artwork-02"
+      },
+      {
+        "media": "ad26-firehouse-front"
+      },
+      {
+        "media": "nitelite-landscapes-landscape-lighting-film"
+      },
+      {
+        "media": "nitelite-landscapes-illuminated-shingle-residence-at-night-01"
+      },
+      {
+        "media": "oct15-stair-install-reel-2-30s"
+      },
+      {
+        "media": "oct15-stair-install-horizontal-60s"
+      },
+      {
+        "media": "ad26-glass-house-pool"
+      },
+      {
+        "media": "ad26-open-staircase"
+      },
+      {
+        "media": "ad26-powder-room"
+      },
+      {
+        "media": "ad26-wood-kitchen"
+      },
+      {
+        "media": "ad26-wood-stair-glass"
+      },
+      {
+        "media": "ad26-window-seat"
+      },
+      {
+        "media": "ad26-glass-house-dusk"
+      },
+      {
+        "media": "ad26-minimal-kitchen"
+      },
+      {
+        "media": "ad26-firehouse-bay"
+      },
+      {
+        "media": "ad26-construction-progress"
+      }
+    ]
+  },
+  "_about": "Chosen in the dashboard under Page Media. Each section takes a library photo or film by its id, or a photo file with its description. The build checks every choice; see src/lib/page-media-core.js.",
+  "designDetail": [
+    {
+      "media": "bellard-brothers-white-cabinet-and-brass-handle-detail-19"
+    },
+    {
+      "media": "goldin-luxury-stair-landing-and-pendant-lights-07"
+    },
+    {
+      "media": "kerry-delrose-interiors-powder-room-vanity-and-oval-mirror-05"
+    },
+    {
+      "media": "bellard-brothers-kitchen-range-and-hood-22"
+    }
+  ],
+  "storyBrand": {
+    "media": "ph-peterson-dining"
+  },
+  "stepProduce": {
+    "media": "nitelite-landscapes-illuminated-shingle-residence-at-night-01"
+  },
+  "stepPlan": {
+    "media": "long-island-building-systems-fire-station-angled-facade-02"
+  },
+  "closing": {
+    "size": "default",
+    "fit": "default",
+    "media": "re-southampton-bedroom"
+  },
+  "hero": {
+    "media": "arch-yankee-barn-film"
+  },
+  "stepTell": {
+    "media": "barba-architectural-front-elevation-beside-the-bay-06"
+  },
+  "storyPhoto": {
+    "media": "kerry-delrose-interiors-double-height-living-room-and-fireplace-13"
+  },
+  "_seo": {
+    "image": "/v/ph-peterson-dining.webp"
+  }
+}

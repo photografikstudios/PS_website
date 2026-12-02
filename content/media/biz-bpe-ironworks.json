@@ -1,0 +1,37 @@
+{
+  "id": "biz-bpe-ironworks",
+  "type": "video",
+  "project": "bpe-ironworks",
+  "title": "BPE Ironworks: structural steel, start to finish",
+  "service": [
+    "video"
+  ],
+  "category": "commercial",
+  "orientation": "horizontal",
+  "src": "/v/biz-bpe-ironworks.mp4",
+  "poster": "/v/biz-bpe-ironworks.webp",
+  "duration": 94,
+  "dialogue": false,
+  "captions": null,
+  "transcript": null,
+  "featured": false,
+  "rights": "approved",
+  "alt": null,
+  "location": null,
+  "client": "BPE Ironworks",
+  "source": "drive",
+  "published": true,
+  "packageIds": [],
+  "capturedYear": null,
+  "sortPriority": 0,
+  "clientId": "bpe-ironworks",
+  "order": 210,
+  "libraryFolder": "BPE Ironworks",
+  "tags": [
+    "construction",
+    "steel",
+    "team",
+    "film"
+  ],
+  "_librarySourceDrive": "1-oO1sglwoFz8sAj0M0zZyS7YYg-C4Ab8"
+}

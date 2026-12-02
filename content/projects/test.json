@@ -1,0 +1,46 @@
+{
+  "segments": [
+    "architect"
+  ],
+  "photos": [
+    {
+      "focal": "center",
+      "orientation": "auto",
+      "image": "/images/projects/test-cec9ddbd88.jpg",
+      "alt": "test test"
+    },
+    {
+      "image": "/images/projects/test-d1e5bd95f6.jpg",
+      "alt": "kitchen test",
+      "focal": "center",
+      "orientation": "auto"
+    },
+    {
+      "image": "/images/projects/test-c5e6d58a24.jpg",
+      "alt": "bathroom test",
+      "focal": "center",
+      "orientation": "auto"
+    }
+  ],
+  "sortPriority": 0,
+  "reviewOnly": true,
+  "summary": "This is a test",
+  "heroFocal": "center",
+  "client": "Test Test",
+  "published": false,
+  "heroAlt": "This is a test of a test",
+  "blurbApproved": false,
+  "goal": "The goal of this project is to test the site",
+  "story": "A story test, this is a test of the test",
+  "location": "Southampton",
+  "heroOrientation": "auto",
+  "rights": "approved",
+  "title": "Test",
+  "hero": "/images/projects/test-fc560c9d51.jpg",
+  "shortTitle": "This is a test for the upload",
+  "services": [
+    "photography",
+    "video"
+  ],
+  "category": "architecture-design"
+}

@@ -1,0 +1,208 @@
+{
+  "_readme": "640px film card posters (Oct 13 2026), derived from each film's pinned /v/<id>.webp poster (Pillow LANCZOS, WebP q74). Cards use these; players and lightboxes keep the full poster. Checked by scripts/media-check.mjs.",
+  "count": 19,
+  "totalBytes": 1399294,
+  "aggregate": "70a9bef5d597727c63eea86e3860b99156072ca77861e3ce29e6c4d5561b4c97",
+  "files": {
+    "/images/posters-sm/arch-yankee-barn-film.webp": {
+      "bytes": 44742,
+      "sha256": "40362be855441478469926326d1dd1aa77c3d56b7d8fb8dff29f3b71cf01b307"
+    },
+    "/images/posters-sm/biz-bpe-ironworks.webp": {
+      "bytes": 11392,
+      "sha256": "f9dde9822840fdc03f8daaef29f6e4db5adee528e0fa963848173f9cced9423d"
+    },
+    "/images/posters-sm/biz-eestairs-gramercy.webp": {
+      "bytes": 50444,
+      "sha256": "a9d7edb3e60115e3ed1b4b6a4554a08fda14e3bb071618d6aabf2679c368ab5c"
+    },
+    "/images/posters-sm/biz-rachel-lynch-pools.webp": {
+      "bytes": 8528,
+      "sha256": "71d3b03e390514456878739623376e9321a75f80542ffc10000878348259155c"
+    },
+    "/images/posters-sm/biz-torella-pools.webp": {
+      "bytes": 48742,
+      "sha256": "61d681a600a8f76d86887b7efb02ba7247564c8bcc094608ab3efe1ab95a7d72"
+    },
+    "/images/posters-sm/cs-demo-reel.webp": {
+      "bytes": 28828,
+      "sha256": "8bc11a8e3fea3e6462d5a0c913a74df8e710aa5d3f746f1943631aebaf76f2dc"
+    },
+    "/images/posters-sm/cs-jm2-architecture.webp": {
+      "bytes": 18744,
+      "sha256": "ee94e614175914795d89414e4c31a208ab5d42c908f4631bd41b051b02278221"
+    },
+    "/images/posters-sm/cs-noah-knows-short.webp": {
+      "bytes": 13376,
+      "sha256": "3f3ca0269cb5c966860988863469c8cceee52a9eb217765a8dda5ce9bbfa768e"
+    },
+    "/images/posters-sm/cs-tick.webp": {
+      "bytes": 27388,
+      "sha256": "09d342c8544d46ca804971c238b88461654f2ee1738cc6f24bf1b4c49a7b68c5"
+    },
+    "/images/posters-sm/re-east-end-listing-reel.webp": {
+      "bytes": 22414,
+      "sha256": "324c6fe864e688fcd35f7bb5be513099a6a6d639ee6ecbd304d76d0de64a2dd1"
+    },
+    "/images/posters-sm/re-hampton-luxury-home.webp": {
+      "bytes": 44404,
+      "sha256": "451278362e0f7cd3239d41be310a5866141599a84151aa7e407f7cba4a34d22b"
+    },
+    "/images/posters-sm/re-hamptons-aesthetic.webp": {
+      "bytes": 54624,
+      "sha256": "b6d4d5972511dffdf17fb2196639a2dd1e2e0a50284b0243d30d426773843afa"
+    },
+    "/images/posters-sm/re-hamptons-beachfront.webp": {
+      "bytes": 29762,
+      "sha256": "f155eb904fc1f2bbb6c59535a8fb17c57967df2b724b791b58cd9f29b289a536"
+    },
+    "/images/posters-sm/re-hamptons-calm.webp": {
+      "bytes": 40218,
+      "sha256": "bdcdcbaf15c0e00e363d3069a0af71793d9d3e4b95548455662d8f5368973010"
+    },
+    "/images/posters-sm/re-hamptons-cinematic.webp": {
+      "bytes": 46528,
+      "sha256": "b5384f6c515ba26de516f261b5bfb59e473b97e55fd3f91abd7ec32ce07e2b2a"
+    },
+    "/images/posters-sm/re-hamptons-home-aesthetic.webp": {
+      "bytes": 16860,
+      "sha256": "22a5c0d25039d485c9e89e57fb2c294e4fb49b29eb807d33406470eb4a671346"
+    },
+    "/images/posters-sm/re-hamptons-standout.webp": {
+      "bytes": 42078,
+      "sha256": "e28c602c1cfd75054326da67e4e9a04b85ed8c3ecaf59b5489bf7ca2ad5d0088"
+    },
+    "/images/posters-sm/re-hamptons-upbeat.webp": {
+      "bytes": 25178,
+      "sha256": "b337dc2b26a72b4d8b9b9c1924574ec07107cf08f3caa4ffb1fb1efab8ca7698"
+    },
+    "/images/posters-sm/testimonial-jack-richardson.webp": {
+      "bytes": 26306,
+      "sha256": "2cb085a6bb8ba3c7949c917a575a77e83179882c827ad52ef19d2352a841b55a"
+    },
+    "/images/posters-sm/cs-podcast-ep23-short.webp": {
+      "bytes": 11806,
+      "sha256": "602fcfd994b4843d698995d189de95fedc97c69e0e3b1d5770d7672a7550c5fb"
+    },
+    "/images/posters-sm/oct15-1750-hobart-rd-vertical-v3.webp": {
+      "bytes": 51674,
+      "sha256": "44fffa60deff24fbb2b7f67e1fc9d181cdfd6bf14dc41b035c78cf67fe3ad830"
+    },
+    "/images/posters-sm/oct15-1775-point-pleassant-v2-final.webp": {
+      "bytes": 45192,
+      "sha256": "eaf85bb07079b39d114fe5194462ebcebe86ea44361e748ff5c1e13d7d546908"
+    },
+    "/images/posters-sm/oct15-26-georgian-la-1.webp": {
+      "bytes": 29536,
+      "sha256": "38cf409000f3485984b0f505df95c1853746a02103f5b57a0c257661b23c2a85"
+    },
+    "/images/posters-sm/oct15-26-sunset-ave-v3.webp": {
+      "bytes": 39352,
+      "sha256": "aa95ec31fdeca2f7437339a4fda20aa4801fbc43f133336e2a882c973e3f30a0"
+    },
+    "/images/posters-sm/oct15-354-rose-hill-before-and-after-video.webp": {
+      "bytes": 15664,
+      "sha256": "4e94a83a2f6b70f95e87e35d04ec8eceab7315ca0f3ef244139436163b72cf3d"
+    },
+    "/images/posters-sm/oct15-354-rose-hill-video-2-v3.webp": {
+      "bytes": 7346,
+      "sha256": "f70813dd96e2a8c1890593532cf63a2f230108e72cc12985c437f38e91a41bcf"
+    },
+    "/images/posters-sm/oct15-listing-reel-westhampton.webp": {
+      "bytes": 30126,
+      "sha256": "29fd1e983089a1f0596e2d85fd605d814120fb9023f17bfe576133dacb6fd028"
+    },
+    "/images/posters-sm/oct15-listing-reel-centerport.webp": {
+      "bytes": 17238,
+      "sha256": "7c613dcce6a90bd4c330508a3c06cca28f3d2defb2718a7e5b4ad66b8716f004"
+    },
+    "/images/posters-sm/oct15-cl-podcast-ep-16-shorts-2-1.webp": {
+      "bytes": 24882,
+      "sha256": "8cd7a1c68456bfd278c7adeb7f4e0a67768ce0ddefd1c4705d978bb988d43e1b"
+    },
+    "/images/posters-sm/oct15-horizontal-41-niamogue-ln.webp": {
+      "bytes": 45204,
+      "sha256": "d4a1549ece81f922c96c9f831488e0e3edafd619a6514fc5791769c6137c7847"
+    },
+    "/images/posters-sm/oct15-horizontal-464-montauk-hwy.webp": {
+      "bytes": 18614,
+      "sha256": "83a27c14a40f36a2b285e94423833c78b996a073958dbe1ddda99cd2a8ebbbf6"
+    },
+    "/images/posters-sm/oct15-ifcu-ep2-clip6-1.webp": {
+      "bytes": 21752,
+      "sha256": "06cccfb3ff700b002427a72c4f796b970f4073a11ed6f35b816917021af8d713"
+    },
+    "/images/posters-sm/oct15-in-house-v2.webp": {
+      "bytes": 9494,
+      "sha256": "f93467ce8d425f5598aaff3a04d4d1e1d742eec57c2858af873e73e672cec357"
+    },
+    "/images/posters-sm/oct15-short-3-1.webp": {
+      "bytes": 11368,
+      "sha256": "627a9ed8bcf3332fd9853ac1149ff34145a4c0828dbc473c93c40c1d1849dacd"
+    },
+    "/images/posters-sm/oct15-short-4-1.webp": {
+      "bytes": 14658,
+      "sha256": "beef407ef13f24127643a902edda8df7c4716fb58ece2754dc4f1b2b1c444e51"
+    },
+    "/images/posters-sm/oct15-short-cc-ep-20-clip-7.webp": {
+      "bytes": 12930,
+      "sha256": "7cd746de72e554ae3b58c426f57d11cb6a935dd7815f4f27c2a26a3158706f39"
+    },
+    "/images/posters-sm/oct15-stair-install-horizontal-60s.webp": {
+      "bytes": 26514,
+      "sha256": "6d3a065d4832bda0ed4f34544974ffd4b53a9c6261abf1d4d1040f71e3923a90"
+    },
+    "/images/posters-sm/oct15-stair-install-reel-2-30s.webp": {
+      "bytes": 12808,
+      "sha256": "d269bdf0da63c75d6f0eff4d2735fde75b9b619a19abc83e5e9faaae7ae097b3"
+    },
+    "/images/posters-sm/waterfront-residence-cinematic-film.webp": {
+      "bytes": 26510,
+      "sha256": "3117ee1a144e7b8be6628ebe5c36dcdf0eaddcf4e8bde406d0218154be9efa2f"
+    },
+    "/images/posters-sm/oct15-vertical-51-school-ln-v3.webp": {
+      "bytes": 11190,
+      "sha256": "5b01f94b3f2a8cadf0a071b6f658002234565029eb9f2af9950bddfd7eec0cd4"
+    },
+    "/images/posters-sm/bpe-ironworks-structural-steel-reel.webp": {
+      "bytes": 44236,
+      "sha256": "91a204e69e4ffb8e36a3b9865eefab0017c47fd8bd6b73f08b33e686ce92c6d2"
+    },
+    "/images/posters-sm/evolution-unlimited-backyard-construction-reel.webp": {
+      "bytes": 17764,
+      "sha256": "f0d20b94ee1dace80972c0fc3e9717f2a71a8236697d8e28655c823a70a90057"
+    },
+    "/images/posters-sm/evolution-unlimited-landscape-maintenance-reel.webp": {
+      "bytes": 22894,
+      "sha256": "15fde7c752561c9cc3bfd17d56577e0d6970b6f3c475d7340adcbf79d657fb86"
+    },
+    "/images/posters-sm/evolution-unlimited-landscape-project-overview.webp": {
+      "bytes": 43290,
+      "sha256": "fb06e187c6cbfcc13185e5e5b8f5ab994e769fb7b883f6658f20baf23f126717"
+    },
+    "/images/posters-sm/evolution-unlimited-landscape-walkthrough.webp": {
+      "bytes": 30124,
+      "sha256": "f8307871e7daf94654d4f8567bdff925391647cc6bddde69e6cff2a1213833a5"
+    },
+    "/images/posters-sm/evolution-unlimited-lawn-aeration-film.webp": {
+      "bytes": 25700,
+      "sha256": "4ecb695310e4144dce6969fdd30f2625042e20159ac4ad8675237c7cef340a84"
+    },
+    "/images/posters-sm/evolution-unlimited-site-preparation-reel.webp": {
+      "bytes": 38604,
+      "sha256": "59dfde13abac17e4f2c22f4df683c505570d0cf8078539bdf2938a9f8ccfaef5"
+    },
+    "/images/posters-sm/nitelite-landscapes-landscape-lighting-film.webp": {
+      "bytes": 24038,
+      "sha256": "baac2ebdc8177d8b42459123e87a6281ee5dbbe3df9a4a710701564c1b4d6919"
+    },
+    "/images/posters-sm/nitelite-landscapes-lighting-reel.webp": {
+      "bytes": 26094,
+      "sha256": "273515c69a4af1144db06d12397b36b632221122b07e135583766ae0d300f61b"
+    },
+    "/images/posters-sm/goldin-luxury-residence-film.webp": {
+      "bytes": 42136,
+      "sha256": "7f5f7ebb354f95e8fd197f9ff8f37d0c164c74ccd7eff8c41aee05dee1138571"
+    }
+  }
+}

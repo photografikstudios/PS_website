@@ -1,0 +1,1610 @@
+{
+  "_readme": "Web-ready media committed under static/v/ (encoded from the Drive originals by scripts/media.mjs). The build reuses these instead of downloading from Drive and re-encoding. Check with npm run check:media.",
+  "recordedFrom": "static/v (Session 59: 252 existing pins verified unchanged; 52 Sunday-pack WebP files and manifest.json added)",
+  "recordedAt": "2026-10-12",
+  "count": 400,
+  "totalBytes": 678908824,
+  "aggregate": "6ff9152e5f80f878493ac9046df84f1bc532bc3be556c3d520b1faed9212ae6a",
+  "files": {
+    "/v/home-listings-twilight.webp": {
+      "bytes": 653488,
+      "sha256": "f50b33df0f929233c039c8aa7c62a67c405b58a6698a6cb7b4f254596b957002"
+    },
+    "/v/home-listings-twilight-sm.webp": {
+      "bytes": 108238,
+      "sha256": "98e2c321420b28b668676984f0643bd61fc8c55f020ba877eae4c300a9071e90"
+    },
+    "/v/home-brand-conversation.webp": {
+      "bytes": 141928,
+      "sha256": "436a1e7b03b5ec7399f228b2adf6a14f54403795ca2bafc7aab61c7b0e04daf0"
+    },
+    "/v/home-brand-conversation-sm.webp": {
+      "bytes": 42332,
+      "sha256": "1a529c0e27c868df2b573ef69cd21d0886fa0226fe94487357c9b5bd5ec00cbb"
+    },
+    "/v/re-hampton-luxury-home.mp4": {
+      "bytes": 19643349,
+      "sha256": "8f385b5683cb4aa44b9f777d2db2875f3342f810f3e1fea6e8f4f54530909819"
+    },
+    "/v/re-hampton-luxury-home.webp": {
+      "bytes": 153372,
+      "sha256": "b86c994837074dcbfff12a37931505aa07d35cde28067a0753c7d5d61234b85e"
+    },
+    "/v/re-hampton-luxury-home-loop.mp4": {
+      "bytes": 2903397,
+      "sha256": "4ef71c1d20dc36e8c1532624253cb8cdad0190b74814845963e3efdb517f5381"
+    },
+    "/v/re-hamptons-aesthetic.mp4": {
+      "bytes": 19706844,
+      "sha256": "7793bbeae8a3970767d5249d239153fdf21286a4a44bae0dbf641dae1377e571"
+    },
+    "/v/re-hamptons-aesthetic.webp": {
+      "bytes": 193144,
+      "sha256": "192ae1fe0e8281d843db81dca1fc542cd14218e3a4c75d2f892300c1d6bca336"
+    },
+    "/v/re-hamptons-beachfront.mp4": {
+      "bytes": 9169066,
+      "sha256": "31ff866dd8633b2dc78b68076b2ff123dd0d75859343948bf2548f030931a827"
+    },
+    "/v/re-hamptons-beachfront.webp": {
+      "bytes": 111950,
+      "sha256": "9c4d2d22007dccfba61acaddef266f335a36f827f3f0d01922f004900b406904"
+    },
+    "/v/re-hamptons-beachfront-loop.mp4": {
+      "bytes": 4228156,
+      "sha256": "797c4321142b4c1293989e3d387016d9c2dc3c8af86c5f830cf6deef4f24cf51"
+    },
+    "/v/re-hamptons-home-aesthetic.mp4": {
+      "bytes": 15574109,
+      "sha256": "f8763f60cddce330ccbcc7fed2cca1d05baf931529e509eba9d84c9dc4924d14"
+    },
+    "/v/re-hamptons-home-aesthetic.webp": {
+      "bytes": 45440,
+      "sha256": "f955f862826bbb8c75cb6d391063bcd18b793494203fe37e196de79a42cf410a"
+    },
+    "/v/re-hamptons-calm.mp4": {
+      "bytes": 20692858,
+      "sha256": "faef027399c7a064121eadfed80605803c9fe5927b3642369f75aaf25de7229d"
+    },
+    "/v/re-hamptons-calm.webp": {
+      "bytes": 139468,
+      "sha256": "2ccc79ff5ff42b121d7c04a3750a5fc1ba2043a3bee9d23cca2082e0b90392b2"
+    },
+    "/v/re-hamptons-calm-loop.mp4": {
+      "bytes": 2010182,
+      "sha256": "d90d17c179d6db97b48e47af469b4ae48a433288cfbd9f7ca5ab2f031be86571"
+    },
+    "/v/re-hamptons-standout.mp4": {
+      "bytes": 19296530,
+      "sha256": "5deb5929b5903d0d2232b3710ded751d0dc9f57033eb53a0b09830480e3c7298"
+    },
+    "/v/re-hamptons-standout.webp": {
+      "bytes": 133256,
+      "sha256": "de53951f281765e7d3340e72b8e261c1ef2f25a168335e86ac7ec40cade854ab"
+    },
+    "/v/re-hamptons-upbeat.mp4": {
+      "bytes": 17352482,
+      "sha256": "4fc0ec8fcb8624a933bffbe5dc8461a98bb483ae90237316cb63143f499c0598"
+    },
+    "/v/re-hamptons-upbeat.webp": {
+      "bytes": 89040,
+      "sha256": "c77b90ef34e2667714e67a1d7ce36e4c5b0a776b19c5a7f4205f71dd968fc577"
+    },
+    "/v/re-hamptons-upbeat-loop.mp4": {
+      "bytes": 3584966,
+      "sha256": "5dbf6d0fc13dc55824e148dbf3814d68dd2ab2f73a32a8933da31eaf330ef73c"
+    },
+    "/v/re-hamptons-cinematic.mp4": {
+      "bytes": 18986715,
+      "sha256": "265c37b3072b3daf92d9b9dccc6667ac23e5f143925ff7edcdb303517bd93fbd"
+    },
+    "/v/re-hamptons-cinematic.webp": {
+      "bytes": 143856,
+      "sha256": "64e8f664c336eacfc049a0e7499ad5a9084b6dd375c23ca067799b51fcb7cb62"
+    },
+    "/v/re-east-end-listing-reel.mp4": {
+      "bytes": 14209620,
+      "sha256": "80cee8d4670186388ed86fd91378f7b59d3e484f0cac542794ebebb774acf0f2"
+    },
+    "/v/re-east-end-listing-reel.webp": {
+      "bytes": 63300,
+      "sha256": "39f3ce971631817cf292f07616434ef0ad5a551c920f297f5dd911c0858d2ebc"
+    },
+    "/v/re-east-end-listing-reel-loop.mp4": {
+      "bytes": 3342348,
+      "sha256": "dd3c8886b5c5b64eea12d3dd4e9636b3620740bad484755b0ddd52647c8f075e"
+    },
+    "/v/arch-yankee-barn-film.mp4": {
+      "bytes": 19442069,
+      "sha256": "90773a0d72163db71ebbd87fa86ce110669f744c68b0f62ac5d3e7beca4ea861"
+    },
+    "/v/arch-yankee-barn-film.webp": {
+      "bytes": 159434,
+      "sha256": "4147162a0916813044bbaa515741e96f65241a5ed3e79c7f3b8c615f72d771fc"
+    },
+    "/v/arch-yankee-barn-film-loop.mp4": {
+      "bytes": 2459065,
+      "sha256": "47502afd60eda64c769861ba08902c99ad51f30e1d277b46ee1e93b11a780200"
+    },
+    "/v/biz-bpe-ironworks.mp4": {
+      "bytes": 23600131,
+      "sha256": "12f623c845127871ef09a8f9a9e23b7ce50fb272405ca8502876ae0246d6839c"
+    },
+    "/v/biz-bpe-ironworks.webp": {
+      "bytes": 28812,
+      "sha256": "6186b6890c7194f6ec04e25b7740e8d471019cf608c26cf7ce665e8cf4bd2672"
+    },
+    "/v/biz-eestairs-gramercy.mp4": {
+      "bytes": 12392951,
+      "sha256": "a01b00ff98138dc4f6456ef587c9d43fd61ea1cc221836c8fafc75ab6f120121"
+    },
+    "/v/biz-eestairs-gramercy.webp": {
+      "bytes": 175158,
+      "sha256": "6c99dec12e118e05e90dc986b51e1d48aa606492aa36328cd6bdc8800f5ee69f"
+    },
+    "/v/biz-rachel-lynch-pools.mp4": {
+      "bytes": 8872769,
+      "sha256": "81ef0db95f0ff100270f09271a1b2f6a2ff0e631b29383d5849a8c040aa5faf3"
+    },
+    "/v/biz-rachel-lynch-pools.webp": {
+      "bytes": 23936,
+      "sha256": "4094c922a8ba581a0a4bea2375f78b2206dd29bf99b939a581c174ae03a5c775"
+    },
+    "/v/biz-rachel-lynch-pools-loop.mp4": {
+      "bytes": 423883,
+      "sha256": "d0bb8db519180c8227f2e31231c92695d478285c373a7b9b7179161442bf06df"
+    },
+    "/v/biz-torella-pools.mp4": {
+      "bytes": 11631450,
+      "sha256": "08ca9413fe7cbf1a862cb2c8ab7dd4faf8ba69a8d746f2e9d01c21fc2e441d77"
+    },
+    "/v/biz-torella-pools.webp": {
+      "bytes": 160956,
+      "sha256": "c57d348156cda4bc6ab5efecbcfe3a612fe133fbe5522dbadae719c7fd3ae3c2"
+    },
+    "/v/cs-jm2-architecture.mp4": {
+      "bytes": 5041914,
+      "sha256": "517c1173823c9091f3723594fe886cba4019ed7b0f56d4e71adec8e0ebcb4bbb"
+    },
+    "/v/cs-jm2-architecture.webp": {
+      "bytes": 49740,
+      "sha256": "b7ce580a22b06323dc1dea3d734261033a5780f092008943c36ac09e419b6b84"
+    },
+    "/v/cs-jm2-architecture-loop.mp4": {
+      "bytes": 860221,
+      "sha256": "50963d306280fd752a3c2c0a05619bfff36fe5d6891e12e1e385c88075ac6974"
+    },
+    "/v/cs-noah-knows-short.mp4": {
+      "bytes": 8025386,
+      "sha256": "0c619cfd870527850032f8b9f6de3a73a9c7385363781a60ffa72d89d668c2b5"
+    },
+    "/v/cs-noah-knows-short.webp": {
+      "bytes": 35498,
+      "sha256": "1c4db106eedc4e94e027cd0da4b31fc83456ab9e6e5dd8bd21eb3e5cf668cd63"
+    },
+    "/v/cs-noah-knows-short-loop.mp4": {
+      "bytes": 1542395,
+      "sha256": "5fe6751d27e5431359c68b99b93a37fc49df901ddd66e9a09375a281f9917725"
+    },
+    "/v/cs-tick.mp4": {
+      "bytes": 4061113,
+      "sha256": "53a1a8d8a9723422927ad06cc30e78a160a0c2bf9ce63b8f5112e28db8d0a02b"
+    },
+    "/v/cs-tick.webp": {
+      "bytes": 73686,
+      "sha256": "12cdb3af23980dfadb4a72668e2a41e5fcd143fb55c38b4c8a9b5afe2e685f88"
+    },
+    "/v/ph-oceanfront-twilight-pool.webp": {
+      "bytes": 223890,
+      "sha256": "f9951008f50433dcbcb781480be26c68c87c671489b6ad90744240656a21e077"
+    },
+    "/v/ph-oceanfront-twilight-pool-sm.webp": {
+      "bytes": 47738,
+      "sha256": "697540513dc2721c1372e33ba81187d767ce1b28a3d52de43bcd6d42b7a39305"
+    },
+    "/v/ph-hamptons-residence-twilight.webp": {
+      "bytes": 521010,
+      "sha256": "7c583245dacb212630b484a08d5199aa3bd140ffd55cdecbb916c2c28b64079d"
+    },
+    "/v/ph-hamptons-residence-twilight-sm.webp": {
+      "bytes": 90128,
+      "sha256": "5b77d3db51a198bfe5b7347da03c079b68bc4be3279ddd9681e37be3f35b169c"
+    },
+    "/v/ph-hampton-aerial-pool-beach.webp": {
+      "bytes": 542626,
+      "sha256": "9e508ef8ce3a103f20a24d15813aba78e646eb98d7820edcfae36ad502a3c2bb"
+    },
+    "/v/ph-hampton-aerial-pool-beach-sm.webp": {
+      "bytes": 120020,
+      "sha256": "edac40ed611e8413e98f56612c8b165034626fdbbdf9b09e49c4a813cc6753a7"
+    },
+    "/v/ph-hamptons-infinity-pool.webp": {
+      "bytes": 420062,
+      "sha256": "9190fd86ac756c1e9c26be5ca0883f274370128656b1235978c5e53f6798b031"
+    },
+    "/v/ph-hamptons-infinity-pool-sm.webp": {
+      "bytes": 77074,
+      "sha256": "30d11c098e07df0c3e7addae88918e0b26a5358586ed4ad5cfad64006d46d943"
+    },
+    "/v/ph-hamptons-kitchen.webp": {
+      "bytes": 155896,
+      "sha256": "38fbf116e90ac63f2782b6848e6b54541a89e7a3945baba19ba33e7c78ca4467"
+    },
+    "/v/ph-hamptons-kitchen-sm.webp": {
+      "bytes": 41212,
+      "sha256": "dbbd9e44b443fa48b3f4b630931e3e791e504482b2b774b435ed825c8c43390f"
+    },
+    "/v/ph-hamptons-bedroom-beach.webp": {
+      "bytes": 310022,
+      "sha256": "48792ee30cf75536564e081f149ed350958c41a3448d22033d9dd867536a2aee"
+    },
+    "/v/ph-hamptons-bedroom-beach-sm.webp": {
+      "bytes": 59310,
+      "sha256": "92fb3505353adab0e04cfe861db916132e88d60211e6dbc6d5b6fc2a27a68fb0"
+    },
+    "/v/ph-hamptons-pool-fireplace.webp": {
+      "bytes": 562218,
+      "sha256": "19d1412c658f4d70c7c0f37fc7a843a474a9be671ffb077937b79efbbfe04a14"
+    },
+    "/v/ph-hamptons-pool-fireplace-sm.webp": {
+      "bytes": 110076,
+      "sha256": "3177338f0e0a080618e78fb18bedcf7b7d7732d356a9634c70ca5611319e55bd"
+    },
+    "/v/ph-hamptons-bathroom.webp": {
+      "bytes": 196812,
+      "sha256": "fb27f85cf6c8029a0f30a93a962cb8d44d9012e51a4a8423e38bf780d2a5874e"
+    },
+    "/v/ph-hamptons-bathroom-sm.webp": {
+      "bytes": 35982,
+      "sha256": "dfc9898a3284454868742ed9f5e6ff021debdd513f84d238ee91b3fda206562f"
+    },
+    "/v/ph-hampton-exterior.webp": {
+      "bytes": 548486,
+      "sha256": "4faa613cf24b43dd684b79a23931a5ffdc4f72709c3fb4b37e96854a57761060"
+    },
+    "/v/ph-hampton-exterior-sm.webp": {
+      "bytes": 96922,
+      "sha256": "7c3f2c1145f89325bbe2529157467cd35b1af62137b0b4c222765abc2ac5bc2d"
+    },
+    "/v/ph-yankee-barn-great-room.webp": {
+      "bytes": 680554,
+      "sha256": "3df6f80f7246c8b5f841152bbdf2f6b79a8ae935e7f3cde7c7ee69f19d62e432"
+    },
+    "/v/ph-yankee-barn-great-room-sm.webp": {
+      "bytes": 132018,
+      "sha256": "0b3d8013cbd791f02def167bb92d4e63e13acd7a41f06dc4086415e129a54f88"
+    },
+    "/v/ph-yankee-barn-exterior.webp": {
+      "bytes": 989164,
+      "sha256": "76a207ee22b5a4602f39c1feff9446b95d5ec0886bf738d25c2f07cf06a9fc43"
+    },
+    "/v/ph-yankee-barn-exterior-sm.webp": {
+      "bytes": 173080,
+      "sha256": "0afd3dc0705b2c6d4915e6559089463f5fc10ce547472f566756229c92216c60"
+    },
+    "/v/ph-peterson-game-room.webp": {
+      "bytes": 93988,
+      "sha256": "e8402963eb3cbc2221974d28559d6e0ece97715387d8085f0770f65a3b207e54"
+    },
+    "/v/ph-peterson-game-room-sm.webp": {
+      "bytes": 24882,
+      "sha256": "bcbf2ed3c9a6120606824478c0fe5077f5ca9246078b27ba87493c669c582550"
+    },
+    "/v/ph-peterson-dining.webp": {
+      "bytes": 187880,
+      "sha256": "ef069a38a675562ce5c600cb536b529cad63dce3c6c023bc304ec8789fc9d7a2"
+    },
+    "/v/ph-peterson-dining-sm.webp": {
+      "bytes": 47048,
+      "sha256": "aadbd2fa8f4849126621699f2de80e34b4a80bace228311008d95c852c33643c"
+    },
+    "/v/ph-kerry-delrose-pool.webp": {
+      "bytes": 242836,
+      "sha256": "4cef1880ea5c3bddfb4956fd5cb18b7507e5bb5c75e1597ba97e7863a08ca774"
+    },
+    "/v/ph-kerry-delrose-pool-sm.webp": {
+      "bytes": 49862,
+      "sha256": "720acf4093b5de8b5182ee6ed050a6f8eafcb5e5dcdacf690511afd7823b7e26"
+    },
+    "/v/ph-barba-waterfront.webp": {
+      "bytes": 420340,
+      "sha256": "9dd9a4aa013c60f2a2e6f27d0aecb922b62ac85461878ed9cd0ed12cbfd48f36"
+    },
+    "/v/ph-barba-waterfront-sm.webp": {
+      "bytes": 77914,
+      "sha256": "c6c26db0d90328e591a6b484f1c0ad804a1c53f706b2f06c12923d7e713aacf6"
+    },
+    "/v/ph-rachel-lynch-infinity.webp": {
+      "bytes": 268108,
+      "sha256": "078caac1c1bfbea1cdc97f1736a78872f4f9d9c72dc1b8ab168c756cc98f27b8"
+    },
+    "/v/ph-rachel-lynch-infinity-sm.webp": {
+      "bytes": 56798,
+      "sha256": "6c272a5dab05374557d9feee779b18990b65f253d970f37406c420e9af2b1f02"
+    },
+    "/v/ph-torella-aerial.webp": {
+      "bytes": 672210,
+      "sha256": "4125c66840bf7c0ce70a64acab1d920e8b44fafff4dc3789eeb4807d95700867"
+    },
+    "/v/ph-torella-aerial-sm.webp": {
+      "bytes": 128556,
+      "sha256": "c8b23fc136c3d9b325787b81faa472c6cbf9c29c17fe1348f293a3e3320f7ac2"
+    },
+    "/v/ph-revivaluxe-treatment.webp": {
+      "bytes": 147340,
+      "sha256": "fb1d9edd9b5a5488cb4d4c5314119821082919bdf8e702a48ea8196a0a008f0e"
+    },
+    "/v/ph-revivaluxe-treatment-sm.webp": {
+      "bytes": 33730,
+      "sha256": "191a94d656d003d37a6cd02d74507b82b61f14598d019e2952f3e57aa5481ae0"
+    },
+    "/v/ph-revivaluxe-portrait.webp": {
+      "bytes": 337930,
+      "sha256": "c16a05cb799c1b740d9507361b5003933b760e33af8a659b9710caf80b96b51e"
+    },
+    "/v/ph-revivaluxe-portrait-sm.webp": {
+      "bytes": 68784,
+      "sha256": "794f03d8e0dfa1b83c98c114c374d61ab277b57a8c1eef484a569ddafb0e7248"
+    },
+    "/v/ph-bpe-steel.webp": {
+      "bytes": 401664,
+      "sha256": "b53d0dffc57aa3a308f6afb24097e8e06ddc33b1d53124a7b142d9763e898555"
+    },
+    "/v/ph-bpe-steel-sm.webp": {
+      "bytes": 85278,
+      "sha256": "0749288f89a6a897a24b461c3be2b05267ca885c5b97ce9a1077d06b3e3dc902"
+    },
+    "/v/ph-clos-lighting.webp": {
+      "bytes": 223096,
+      "sha256": "d02c7f7648cd6d92a2a7cbcfa253f93afaaee73a667d5c179e4c7b2a0b3d0016"
+    },
+    "/v/ph-clos-lighting-sm.webp": {
+      "bytes": 63674,
+      "sha256": "6809a915046012558034340735a543df506e39ad75028f2426a91b8f00123b3c"
+    },
+    "/v/ph-noah-knows.webp": {
+      "bytes": 115730,
+      "sha256": "6070b49b3c03b9ebe9b48775727c9ff3a99815df3c504fa7e23269bb546cdd94"
+    },
+    "/v/ph-noah-knows-sm.webp": {
+      "bytes": 33398,
+      "sha256": "2c920dc1b61746ba180938a100cd48b019387d95845dbeb39dc2d9f5686286c0"
+    },
+    "/v/ph-network-effect.webp": {
+      "bytes": 262974,
+      "sha256": "7507bda1b6808098285af8c7cef1049ce465f4d137b9ec574529a202d03dc682"
+    },
+    "/v/ph-network-effect-sm.webp": {
+      "bytes": 74790,
+      "sha256": "78ebadb794deea742759e2ce7afd33382db8ec2cec5aae68373fc62f1fbecf6d"
+    },
+    "/v/ph-dan-dan.webp": {
+      "bytes": 599964,
+      "sha256": "04389db43e47fed8519d1f4b05d2cf91bfc7a364e9e2098d2502179e01e437d7"
+    },
+    "/v/ph-dan-dan-sm.webp": {
+      "bytes": 83246,
+      "sha256": "8b5c23f641e8299364a026982e6311e1872ed02dbd655fbfc7fd856893b8b285"
+    },
+    "/v/cs-ph-cc-onsite.webp": {
+      "bytes": 414788,
+      "sha256": "33b4fede936dfbc9b0642a828e6040b73ab843bf142ecbe096d9f8adab36b7a5"
+    },
+    "/v/cs-ph-cc-onsite-sm.webp": {
+      "bytes": 96090,
+      "sha256": "4b48e0d779a2cf0ea465b669723b293f8607302a9c35b9581de13a69d3ae2726"
+    },
+    "/v/cs-ph-cc-ep20.webp": {
+      "bytes": 223838,
+      "sha256": "237a9879a6a03835d5c0ede2a34ad998d84c5d0c15baccb18064b16bbdfb1e7c"
+    },
+    "/v/cs-ph-cc-ep20-sm.webp": {
+      "bytes": 56964,
+      "sha256": "6e7771f93c192a46e3ee46656f0caf6a20bf36bcad273de21b9e4e1bfc575482"
+    },
+    "/v/cs-ph-hedgestone-switch.webp": {
+      "bytes": 343190,
+      "sha256": "4c6c4cdfb944d24030d3412ec0332b10c3e6a960eafd9d0fccf4712152d120bc"
+    },
+    "/v/cs-ph-hedgestone-switch-sm.webp": {
+      "bytes": 83068,
+      "sha256": "0cdba63226413fd352b3fb8ecbba063e97e74f3b51e81c3264c9d576b1b99159"
+    },
+    "/v/cs-ph-island-federal.webp": {
+      "bytes": 334056,
+      "sha256": "b91d8cc665a8c80409cab2d7c186119944114f04eb76021fdefe70bf45d825a7"
+    },
+    "/v/cs-ph-island-federal-sm.webp": {
+      "bytes": 86288,
+      "sha256": "270e208fb4db2f9b6351dde241bb5da27fd641d513aca793045eeb3333fc77c6"
+    },
+    "/v/cs-ph-determined-society.webp": {
+      "bytes": 144626,
+      "sha256": "0a990cfc88d4a548fe2397ab8fdc4dfd97af5b4e27381ca5d52e53a0cf986308"
+    },
+    "/v/cs-ph-determined-society-sm.webp": {
+      "bytes": 45580,
+      "sha256": "59dc30dc713bf2523c63a47e608f421f9d37adb53931ee6de65c9d433af97e85"
+    },
+    "/v/cs-ph-solo-couch.webp": {
+      "bytes": 879914,
+      "sha256": "a59e662bfc8bebb78c5dd26b03acea024f22294eb532201cf0430db4ea668aed"
+    },
+    "/v/cs-ph-solo-couch-sm.webp": {
+      "bytes": 56858,
+      "sha256": "b2fa53de9baceeac2b141a0690720d36e33ee8fa3f8db7dc002822482b10281c"
+    },
+    "/v/cs-ph-solo-bts.webp": {
+      "bytes": 464234,
+      "sha256": "788c3637aa266447019acefe18e2cedab5a953055a7b2f41d30f2d8fab539fe5"
+    },
+    "/v/cs-ph-solo-bts-sm.webp": {
+      "bytes": 68464,
+      "sha256": "b0b797fec1f262b7a6db3901a4160795075897c026a7535e1bcc3268ca3404c1"
+    },
+    "/v/cs-ph-dan-dan-conversation.webp": {
+      "bytes": 251264,
+      "sha256": "2ead887cf4a727d074778463adfc3de03837487481a1c383d5bf9d81379cd068"
+    },
+    "/v/cs-ph-dan-dan-conversation-sm.webp": {
+      "bytes": 55408,
+      "sha256": "9b0c53d0cb73afb826f18933a8a8b722f0982e31b6fe5ebc3b0dded152f388a8"
+    },
+    "/v/cs-demo-reel.mp4": {
+      "bytes": 4788192,
+      "sha256": "47265e1dbfabf97a2c4a6052567032b288e26d3ff3821ff834c9270429d126b7"
+    },
+    "/v/cs-demo-reel.webp": {
+      "bytes": 95950,
+      "sha256": "669ea05191773ed6e4db3888573c95606d607c0309f561cba1d99596f4c89ece"
+    },
+    "/v/cs-demo-reel-loop.mp4": {
+      "bytes": 2753101,
+      "sha256": "946c9fd3bc52b7bcc2da3bb0d543ef37884d72c4ff26aaf7cffbb88d652d8624"
+    },
+    "/v/cs-ifcu-clip-loop.mp4": {
+      "bytes": 1932899,
+      "sha256": "0e31f24b4d19bd65df2abcb9ada96a98d7368c6532b7f058506cd642fd125b40"
+    },
+    "/v/cs-ifcu-clip.webp": {
+      "bytes": 86590,
+      "sha256": "3cf00add9da45cdea5b7ce479fb3e0762ea5a3666424e41210b2ed389430f135"
+    },
+    "/v/agent-expertise-hero-loop.mp4": {
+      "bytes": 1199647,
+      "sha256": "dd657e4a7d9be2f52379899ac9d442e7af40d29db349e16038073a1aa0e5399f"
+    },
+    "/v/agent-expertise-hero.webp": {
+      "bytes": 22634,
+      "sha256": "9cce7d10c3470b188194555e36a1c66ead74512b82618281e437c7ccce1a110d"
+    },
+    "/v/cs-demo-reel-silent-loop.mp4": {
+      "bytes": 4329184,
+      "sha256": "587528d292f28b17999c6ce8fbbb3a175e6742b28be2c32a7d3a0f03e4598787"
+    },
+    "/v/cs-demo-reel-silent.webp": {
+      "bytes": 95950,
+      "sha256": "669ea05191773ed6e4db3888573c95606d607c0309f561cba1d99596f4c89ece"
+    },
+    "/v/revivaluxe-silent-loop.mp4": {
+      "bytes": 2487551,
+      "sha256": "cff26d60957657ee13a88e1bf1f37b250da70be79da19403ca6bc6d15fb5415e"
+    },
+    "/v/revivaluxe-silent.webp": {
+      "bytes": 28830,
+      "sha256": "cc31cf2c6bd781c2b6fa17543d231a092ca91b9ff5ea183f4bf102929a46f50a"
+    },
+    "/v/testimonial-jack-richardson.mp4": {
+      "bytes": 8131803,
+      "sha256": "621eff0ee5cfb892fdf6818f97ef34fe9c7f565c8f93c05e827ad5a304d62c37"
+    },
+    "/v/testimonial-jack-richardson.webp": {
+      "bytes": 107952,
+      "sha256": "0f0ec0f3eb917d55a9ccc0004a7361924d66ffa2a9233b0d05c745352b2b1788"
+    },
+    "/v/re-southampton-front.webp": {
+      "bytes": 821814,
+      "sha256": "d61c51c1068ba1c0b657c8785be0b17f61d4a85ece557ffa416e6f8b1b57073d"
+    },
+    "/v/re-southampton-front-sm.webp": {
+      "bytes": 141914,
+      "sha256": "5e072fa8417882e87b940cc49d3cc629abd625bfcd96001e381d84c23ad6d202"
+    },
+    "/v/re-southampton-approach.webp": {
+      "bytes": 705124,
+      "sha256": "a0a7a39bfd7e21aabc8d23b8459ec862f444af77c49812c1afbf1a98123ba93c"
+    },
+    "/v/re-southampton-approach-sm.webp": {
+      "bytes": 127610,
+      "sha256": "6d68729dfa72a958d91ffc00354dd3b0e68b53daff797d0ac57d1e85ec3481ab"
+    },
+    "/v/re-southampton-kitchen.webp": {
+      "bytes": 126660,
+      "sha256": "e8340ecce262a7ad0a5b810eee63f8204dbf62fcd18706cd81dc57ab9413e821"
+    },
+    "/v/re-southampton-kitchen-sm.webp": {
+      "bytes": 30628,
+      "sha256": "63911b0002cfe66e7ef4233b117aa4750e2e747ae801e8a2e42271bc6f8f8d74"
+    },
+    "/v/re-southampton-living.webp": {
+      "bytes": 198524,
+      "sha256": "ba2007f56029d5f57a8e162a846e3040bf58f6adb68b00ff813e4a19e504978f"
+    },
+    "/v/re-southampton-living-sm.webp": {
+      "bytes": 39998,
+      "sha256": "d15c879c4b130bb15100bb445037e064a518a553878f743aa78f7367d2ed6899"
+    },
+    "/v/re-southampton-bar.webp": {
+      "bytes": 227512,
+      "sha256": "49ea15a8d26a51d1631968289983768b2e014fe7951b7c4c967966c9c2285fdf"
+    },
+    "/v/re-southampton-bar-sm.webp": {
+      "bytes": 55672,
+      "sha256": "f42b98d8314d9f9321490c8926d060db5280b654ef7e1904b5cecba4fa2f6c11"
+    },
+    "/v/re-southampton-bath.webp": {
+      "bytes": 197112,
+      "sha256": "fff346a939df5a276fa3d5406450feca4e781a34054d03f96d76f7cbd63aaefd"
+    },
+    "/v/re-southampton-bath-sm.webp": {
+      "bytes": 52476,
+      "sha256": "0ebdf2dfa6c55f3ace0de28df868f74bb099562b39f9aef470cff5864654749f"
+    },
+    "/v/re-southampton-bedroom.webp": {
+      "bytes": 186346,
+      "sha256": "b3f231bf9374713c35d787fd8ffddf5614e1e2f255c206ef4c8dead3c940d006"
+    },
+    "/v/re-southampton-bedroom-sm.webp": {
+      "bytes": 42398,
+      "sha256": "4570e27264d9cf516a71b7385ac11acff2350485cf9972f9d47d5c4d0d55c4f7"
+    },
+    "/v/re-southampton-red-bath.webp": {
+      "bytes": 334744,
+      "sha256": "2186a8a18c774c3de4595a14a163621d8ae1e44fda10b6abfe32d7fe9abe788f"
+    },
+    "/v/re-southampton-red-bath-sm.webp": {
+      "bytes": 80724,
+      "sha256": "c5777ffee8ba02574ec7193fdccf943cfa4925927d8239ae8632af0de12cdbe5"
+    },
+    "/v/re-southampton-pool.webp": {
+      "bytes": 700376,
+      "sha256": "cac469c794a0fc5c1a2edef1794a8878bbf790596e44801ff033990b221586b1"
+    },
+    "/v/re-southampton-pool-sm.webp": {
+      "bytes": 120328,
+      "sha256": "14dad020d7000079dbe2323b232a60bd763ec30f92bb2ed3ee3822863e2dd9bd"
+    },
+    "/v/re-southampton-rear.webp": {
+      "bytes": 742564,
+      "sha256": "21172a7853dabdf1af48461d00cc7c96f6c385abfc5850e940c6a66476cf81ae"
+    },
+    "/v/re-southampton-rear-sm.webp": {
+      "bytes": 118118,
+      "sha256": "e59bc538eaab8737765a8c90d763eeea15cb549e4980e8f96232ce9ab8ec8aef"
+    },
+    "/v/re-southampton-outdoor-kitchen.webp": {
+      "bytes": 481976,
+      "sha256": "5c5e7dcd6def2eb61807e7048b968f7d08d6196c7ed2e99c9e6d091cab7b5303"
+    },
+    "/v/re-southampton-outdoor-kitchen-sm.webp": {
+      "bytes": 90978,
+      "sha256": "aa95023f50a1208079b45d6b3d35d5f6b97251714a6df56f790fbd800205590e"
+    },
+    "/v/re-southampton-aerial.webp": {
+      "bytes": 545052,
+      "sha256": "6e719538f35d9bdafd6cb1d01e88a0b88c15fe36f62a820271dcafe37f495944"
+    },
+    "/v/re-southampton-aerial-sm.webp": {
+      "bytes": 97748,
+      "sha256": "20d29a0106d3cd252113071eecfb84c039918edf3d491b6e096a0efceddf0a6f"
+    },
+    "/v/re-quiogue-aerial-pool.webp": {
+      "bytes": 359090,
+      "sha256": "50f3fa4a7af74dc2324397d4ae39ca1f9ac387b763bb7dec9e50e757ba4a7455"
+    },
+    "/v/re-quiogue-aerial-pool-sm.webp": {
+      "bytes": 69788,
+      "sha256": "ff54ab26cdc17731f3053b27cb10510f439fcc707c803c5f7845d7d9c6c11284"
+    },
+    "/v/re-quiogue-aerial.webp": {
+      "bytes": 590940,
+      "sha256": "2439a67857d83876ed626839277c33ec0425672d6419dceeb88692cb009c56ac"
+    },
+    "/v/re-quiogue-aerial-sm.webp": {
+      "bytes": 110822,
+      "sha256": "687e4a40c651b4c88fe5dcca94bda31a7637f242592608ffd8336c72f8ac986c"
+    },
+    "/v/re-quiogue-kitchen.webp": {
+      "bytes": 163354,
+      "sha256": "7b83c85e4d5b528aa3dc7b895e9b0ede4fb75cfe1efda33f70f359ee564fe358"
+    },
+    "/v/re-quiogue-kitchen-sm.webp": {
+      "bytes": 45500,
+      "sha256": "ca74cf4c7c43b9f8e4e641da9771878b68f76e9b9572042d92a6bb8b17945d4b"
+    },
+    "/v/re-quiogue-great-room.webp": {
+      "bytes": 321622,
+      "sha256": "c933fc7afe59fb2e9fb65bfb6285652319e69f7688e6a68f9d16b01766f3fa86"
+    },
+    "/v/re-quiogue-great-room-sm.webp": {
+      "bytes": 70114,
+      "sha256": "8ad556ee2317addb46d689c0e09b43f217e326ad7ec9d56c71802525d6331910"
+    },
+    "/v/re-quiogue-living.webp": {
+      "bytes": 221634,
+      "sha256": "fc4f6eb031d1160ae8edd641bdf8ee5d38b4f18c192d35e3313a628e1636ebd8"
+    },
+    "/v/re-quiogue-living-sm.webp": {
+      "bytes": 50138,
+      "sha256": "0e3b6942cb9ca13589fbdeb3eb578bf402b7c54502367447c5f91d2543478781"
+    },
+    "/v/re-quiogue-exterior.webp": {
+      "bytes": 603088,
+      "sha256": "57e377d78bfaf5ad70ddc3ef5315960ec8b568e4c18d11f1986a5faec85540f7"
+    },
+    "/v/re-quiogue-exterior-sm.webp": {
+      "bytes": 101964,
+      "sha256": "194452b3c1d97d0d4fdf0d088d546bd6800cf681a5b7ac3ad5547377b8efa28e"
+    },
+    "/v/re-quiogue-pool.webp": {
+      "bytes": 320140,
+      "sha256": "4c6e2504d3215b0c5ddb6f7038d2a77b8f30d764639c9a20c150707b5d85197d"
+    },
+    "/v/re-quiogue-pool-sm.webp": {
+      "bytes": 63178,
+      "sha256": "a429fd76fd7280e419223ec939daf7906d0b58baad6d75563bbed462841c59cc"
+    },
+    "/v/re-quiogue-firepit.webp": {
+      "bytes": 500724,
+      "sha256": "7c6a6e2b5335d565a47f143e7243fa85e0c5f0df435d0f6525137057a7608a96"
+    },
+    "/v/re-quiogue-firepit-sm.webp": {
+      "bytes": 99096,
+      "sha256": "b858103995b15a14e02409c510fc7a89994d3b375b432420fad77bcfe4f06087"
+    },
+    "/v/re-quiogue-office.webp": {
+      "bytes": 138324,
+      "sha256": "dd904f9b69e6bc2f9be923fb45e7c5d195f5cf1e8060b59df30c3d44ac7470e3"
+    },
+    "/v/re-quiogue-office-sm.webp": {
+      "bytes": 32394,
+      "sha256": "5f75d0ae5517b0702b8c86031b9183d38c75032fc627dcb3f0d60fa0331f812d"
+    },
+    "/v/re-bridgehampton-terrace.webp": {
+      "bytes": 422636,
+      "sha256": "eb7fc7c91c29b1d9bbf4b26849361b774054fac5826653603c478f8d0ed09b30"
+    },
+    "/v/re-bridgehampton-terrace-sm.webp": {
+      "bytes": 86890,
+      "sha256": "59d15bc3b7353c9d3281037ebc300d003d6cabdded94d5d2d5749ffad0b18b77"
+    },
+    "/v/re-bridgehampton-exterior.webp": {
+      "bytes": 774234,
+      "sha256": "9a4a1c6db7928cbb5424092f5f0dfc786427bdf81e063960f6bb8c3b71d56ad1"
+    },
+    "/v/re-bridgehampton-exterior-sm.webp": {
+      "bytes": 148746,
+      "sha256": "aac6483f777185edad3114d9ab26d8f6f55724b70a9d26021aed68affa7b3183"
+    },
+    "/v/re-bridgehampton-aerial.webp": {
+      "bytes": 916116,
+      "sha256": "d3d6433af1db3b85c203b588b9e9eb583596d3b55b52692e75b99c89cf7c60b1"
+    },
+    "/v/re-bridgehampton-aerial-sm.webp": {
+      "bytes": 163660,
+      "sha256": "27d9e72a64744afccbb7d3eafc6565ef3c5a22fecd766807e9c775fe99dcf79c"
+    },
+    "/v/re-bridgehampton-kitchen.webp": {
+      "bytes": 350102,
+      "sha256": "8075a5080a8cb4de280476bcbae1d20a83d1f36b3c77d5b9afedf0972c60997e"
+    },
+    "/v/re-bridgehampton-kitchen-sm.webp": {
+      "bytes": 75928,
+      "sha256": "3584b38f2661e1ba903a311bb3a223726f2d72d8c3fa64b9c02d6dc6f49f7251"
+    },
+    "/v/re-bridgehampton-dining.webp": {
+      "bytes": 265244,
+      "sha256": "bc58aa4d92158d7bb3058676c09afe4dea95ea2a49f1a85aefa2e8b708920119"
+    },
+    "/v/re-bridgehampton-dining-sm.webp": {
+      "bytes": 50522,
+      "sha256": "100f05f03bc327df714281aaf991d5146beaa9a464cd026ef89e33b170723d7f"
+    },
+    "/v/re-bridgehampton-living.webp": {
+      "bytes": 213566,
+      "sha256": "fd1283a879f7885973c44c9542c9cd664355c2718c464d220aa90604a340cbb0"
+    },
+    "/v/re-bridgehampton-living-sm.webp": {
+      "bytes": 43082,
+      "sha256": "6a851a9cd2b063bc68fe080ab3f0e0016853a56f0b61f14769d42ffd2ddab18e"
+    },
+    "/v/re-bridgehampton-stair.webp": {
+      "bytes": 234894,
+      "sha256": "821e90bcb4d7e7b1be151ac0c88c40e3e41108de645845cb2ae546cef64af61b"
+    },
+    "/v/re-bridgehampton-stair-sm.webp": {
+      "bytes": 47222,
+      "sha256": "8965e6e7f5958347227cbfc5eae0797d7be8c9cebf5a9d74726a9974c6a85ada"
+    },
+    "/v/re-bridgehampton-stair-detail.webp": {
+      "bytes": 196952,
+      "sha256": "0625388fbb2c8c0cd55273927928dd3ad517cf6c50781448304f7724e9d2d968"
+    },
+    "/v/re-bridgehampton-stair-detail-sm.webp": {
+      "bytes": 33692,
+      "sha256": "b56bdf0bb6caedb3d1293ec3d5fed23fb684a42708c9b09dcb9ecb15517afccb"
+    },
+    "/v/re-bridgehampton-bath.webp": {
+      "bytes": 196930,
+      "sha256": "b704def8b443f8c18004f70a9771bc999d030d329b8c741c6b1baef183437e31"
+    },
+    "/v/re-bridgehampton-bath-sm.webp": {
+      "bytes": 39702,
+      "sha256": "7767e81d674863a316c010b7373ef814b87335eb371c25f7e54a462eec548c6c"
+    },
+    "/v/re-bridgehampton-sauna.webp": {
+      "bytes": 214334,
+      "sha256": "b30f86be4ce08f8baf1c44a17eaf0dcc4095f86aee59b28ad50015f19f8d1565"
+    },
+    "/v/re-bridgehampton-sauna-sm.webp": {
+      "bytes": 41804,
+      "sha256": "e0f27fceef4a838b325f01987215203d03fd6158a2700fc6e18c6f8d1aea0a50"
+    },
+    "/v/re-bridgehampton-wine.webp": {
+      "bytes": 547206,
+      "sha256": "4ddc02567e658b7eb135af5b52a0d66da2ac4b5e32562bde94b84dc26264442b"
+    },
+    "/v/re-bridgehampton-wine-sm.webp": {
+      "bytes": 104788,
+      "sha256": "44138717fc87d73dcf1fe2324fab8bc9ac51b3d98553231c768945060c6d72b3"
+    },
+    "/v/re-bridgehampton-suite.webp": {
+      "bytes": 280070,
+      "sha256": "b1d595d5dff8b2307abb9d78471a15ccf5193013584edb9efabe241803f73676"
+    },
+    "/v/re-bridgehampton-suite-sm.webp": {
+      "bytes": 56832,
+      "sha256": "29fb452f8d1fff6b0f58c77d09ef4d400bdcea817f9a2b043defe70487575b32"
+    },
+    "/v/re-bridgehampton-facade.webp": {
+      "bytes": 659588,
+      "sha256": "4c187a60ba149425f7fcb3307f3dca97e67a86bf0be9ee8789847662fdfeb52e"
+    },
+    "/v/re-bridgehampton-facade-sm.webp": {
+      "bytes": 126940,
+      "sha256": "78c90b32e049db33bb90a89cd821795856e449681eba3796fb96e6474bc02ce0"
+    },
+    "/v/re-lloyd-harbor-front.webp": {
+      "bytes": 634982,
+      "sha256": "ddb1df94f51e8095c665285fac6999f0a7aeffafcb4704bddd6ff38fb7cfeba9"
+    },
+    "/v/re-lloyd-harbor-front-sm.webp": {
+      "bytes": 114252,
+      "sha256": "626a627924d2cad3e505dc311f4762a479aca882ba38c3c4f01a27ea3918538b"
+    },
+    "/v/re-lloyd-harbor-entry.webp": {
+      "bytes": 614170,
+      "sha256": "42b5fc84c7057e00302a3388c49a8913e0b0fa866288273391ef0fcb786fcbf6"
+    },
+    "/v/re-lloyd-harbor-entry-sm.webp": {
+      "bytes": 108942,
+      "sha256": "876050c6ce8b3d975b0575b6c248ccc7bab7a8ad67b0791cc88af8333a31b80f"
+    },
+    "/v/re-lloyd-harbor-lawn.webp": {
+      "bytes": 580946,
+      "sha256": "9bbd302842ebb846fdeb798768b11f357cdf8c057ba0b58ee806204cc0c506cf"
+    },
+    "/v/re-lloyd-harbor-lawn-sm.webp": {
+      "bytes": 104384,
+      "sha256": "d1ea340f5e91f08ad72687f13e7a960ab53ab4f2d2cfc50f97e9434f0304147d"
+    },
+    "/v/re-lloyd-harbor-living.webp": {
+      "bytes": 185696,
+      "sha256": "23ea388264727b98ea4ac15d57b2d05ad44d7c16e5044ce26ea84ae349cf3127"
+    },
+    "/v/re-lloyd-harbor-living-sm.webp": {
+      "bytes": 35008,
+      "sha256": "7e1e004ea8878c887b3c37762aac3bebf5da1cc93186bdabcee55de70d13efe1"
+    },
+    "/v/re-lloyd-harbor-foyer.webp": {
+      "bytes": 109420,
+      "sha256": "1830aad61c2da298bee1709fc37e2b1f28bca1ee5afdd40399c1a8454c5a63c6"
+    },
+    "/v/re-lloyd-harbor-foyer-sm.webp": {
+      "bytes": 27124,
+      "sha256": "0c1dd0391cf38649c8fe12424c348389e1c63f5c5de28300656573fb28c4b6ca"
+    },
+    "/v/re-lloyd-harbor-stair.webp": {
+      "bytes": 291052,
+      "sha256": "345c896a94d01cf674103d9c06090ec2e4e52b60f150ac8c92bb29cebf5f448f"
+    },
+    "/v/re-lloyd-harbor-stair-sm.webp": {
+      "bytes": 66564,
+      "sha256": "edc012c0d26917cca648a120446b60c4bad0d748e29a11cc546b9dea920d67f8"
+    },
+    "/v/re-lloyd-harbor-kitchen.webp": {
+      "bytes": 122890,
+      "sha256": "ff6bb255b369f057025eab424022bd224cc7aea61247cc295dd9c4d8ffc00780"
+    },
+    "/v/re-lloyd-harbor-kitchen-sm.webp": {
+      "bytes": 28490,
+      "sha256": "00357758f85578136d8da1cc5bddba7ef4591ea25bee7b78760ed8eb650ebfcf"
+    },
+    "/v/re-lloyd-harbor-tub.webp": {
+      "bytes": 143260,
+      "sha256": "c713427051894f005adb2261bb9a0ed81a76160c3983a94cf05b32c6ab5a5ec3"
+    },
+    "/v/re-lloyd-harbor-tub-sm.webp": {
+      "bytes": 35150,
+      "sha256": "b090eca7ffde10f61efd3a064d484a5854010661ad722a76eb1a5971a3010734"
+    },
+    "/v/re-lloyd-harbor-portico.webp": {
+      "bytes": 252334,
+      "sha256": "de2c48d270974f1c8c647d82217d5472abb00bb1fde96ba4dc43e6fe387be59b"
+    },
+    "/v/re-lloyd-harbor-portico-sm.webp": {
+      "bytes": 58658,
+      "sha256": "5b8e98c5671877ccb8fc98405d8e110098f94a34135d2eba1d81c999b0ebbf9c"
+    },
+    "/v/re-lloyd-harbor-aerial.webp": {
+      "bytes": 458866,
+      "sha256": "c9be687fb8efaae20cab06183faa862369c0925090ee384b9f723d062784a9b8"
+    },
+    "/v/re-lloyd-harbor-aerial-sm.webp": {
+      "bytes": 89978,
+      "sha256": "15ced7325f043fd94309dbd11f3f99f3d377ee99fd475b1551ae51f87c4b0d93"
+    },
+    "/v/re-sag-harbor-pool.webp": {
+      "bytes": 623702,
+      "sha256": "86963db2c55b18bcfc669e27c6df956a07a61c17b5e73292b547fb00ca5729a6"
+    },
+    "/v/re-sag-harbor-pool-sm.webp": {
+      "bytes": 124172,
+      "sha256": "5a8e34ea5daa22df830dcc6fe9706401aba2af2bf0e4074be6bfa6116c48c47e"
+    },
+    "/v/re-sag-harbor-rear.webp": {
+      "bytes": 648348,
+      "sha256": "3d27e0f6b300c344b37402c34a6007b6fbcf372b74aa5e30db19acf99402e6e1"
+    },
+    "/v/re-sag-harbor-rear-sm.webp": {
+      "bytes": 127562,
+      "sha256": "3f4f8c4f966628c3655d60ab1c84858181af9f6b0087321019ccb760d2fe9091"
+    },
+    "/v/re-sag-harbor-kitchen.webp": {
+      "bytes": 226652,
+      "sha256": "e036d7667367cc3686ae2eea35954628f629af54488714b4f6abe68375e435c0"
+    },
+    "/v/re-sag-harbor-kitchen-sm.webp": {
+      "bytes": 46900,
+      "sha256": "dc1a7efe25db8b3c18e6f88ada0a87371e1f9406efc010b020c9ef1f28a0e3e4"
+    },
+    "/v/re-sag-harbor-bath.webp": {
+      "bytes": 136018,
+      "sha256": "0c46d665c50492b81a4f2e4bbd5c9d4b4d81049316073be757f6f1a4a15a5c7e"
+    },
+    "/v/re-sag-harbor-bath-sm.webp": {
+      "bytes": 32440,
+      "sha256": "295466f8f9c17dd810a677eabcfa62678c1e00816859a5a9dd5de95a88ffabe2"
+    },
+    "/v/re-sag-harbor-deck.webp": {
+      "bytes": 459486,
+      "sha256": "916e23f8d03f9d22a4d3b6305c1bd0bd3cb8384b73c4b93eaf488b38aadac6ee"
+    },
+    "/v/re-sag-harbor-deck-sm.webp": {
+      "bytes": 100020,
+      "sha256": "53d9645597681d98af3c788f246c66c09d75094f342a77578e71b18d058dd19b"
+    },
+    "/v/re-sag-harbor-living.webp": {
+      "bytes": 258350,
+      "sha256": "36d2b02ccc7b05b9e9e6d50452fe3a1c997ad659055358101cf663e7f382a6a6"
+    },
+    "/v/re-sag-harbor-living-sm.webp": {
+      "bytes": 52298,
+      "sha256": "a5034eeea2ade526d243233051d496dded6081f05cf55a5d5e71c8272bfe886c"
+    },
+    "/v/re-water-mill-pool.webp": {
+      "bytes": 304866,
+      "sha256": "556b139d180a4ecf2b2c0a22929cf0ad13091cd61648ba80f56de704eeba41a1"
+    },
+    "/v/re-water-mill-pool-sm.webp": {
+      "bytes": 59652,
+      "sha256": "034d10fd2885d3ca9943133d555e012100f75a0a4c2aee3bde3e6cddc2e3a703"
+    },
+    "/v/re-water-mill-front.webp": {
+      "bytes": 743792,
+      "sha256": "3ea93185a0e95a4befd4bb7feabb0dfa0c224432fd8f552f13668078d08c5a06"
+    },
+    "/v/re-water-mill-front-sm.webp": {
+      "bytes": 142142,
+      "sha256": "12c3ad9b0e60245bfdf28a091df7030a5aa9bd99deabb6fdab5e1d51e1a1cf49"
+    },
+    "/v/re-water-mill-living.webp": {
+      "bytes": 218526,
+      "sha256": "228de3f9c30f59f81fba1b7b3715766cc2d3268db24c4950701b0e7530f49df0"
+    },
+    "/v/re-water-mill-living-sm.webp": {
+      "bytes": 37998,
+      "sha256": "73eaa6035c2c28952cb4b2d7aac8edef19a83c7e0eb410ae0c9e7e7d129f990e"
+    },
+    "/v/re-water-mill-foyer.webp": {
+      "bytes": 158516,
+      "sha256": "2e1136865d1439133383aee4e8ffc7dfba3babc0fc11bbbed283b7432552f57e"
+    },
+    "/v/re-water-mill-foyer-sm.webp": {
+      "bytes": 35976,
+      "sha256": "6d6a61fda962f4a45e5ec045d21d573a3579223603b0cca2fce01311275dd6c4"
+    },
+    "/v/re-water-mill-kitchen.webp": {
+      "bytes": 170682,
+      "sha256": "388b847e3c98ccabced343e66ccabeb00ae0249c9ef88ed9d00b99eb8fbb5086"
+    },
+    "/v/re-water-mill-kitchen-sm.webp": {
+      "bytes": 41066,
+      "sha256": "08e8c6b6c093cbfffd5107a1018884cd8b52b91b97c19c84966dde3bc13bc8e6"
+    },
+    "/v/re-water-mill-porch.webp": {
+      "bytes": 427200,
+      "sha256": "a65b687c830262d25d95fafeabc03a42ce1119bf5c5cc45546331330c079e27e"
+    },
+    "/v/re-water-mill-porch-sm.webp": {
+      "bytes": 95870,
+      "sha256": "8fcc9f50f6faaa4f7add1456709ca6070baed1f7a5481511cfaf5e834ff15c21"
+    },
+    "/v/re-water-mill-bath.webp": {
+      "bytes": 137812,
+      "sha256": "28060061c98afb801fdc66dc3495c788674221a85211ef2717f1f144ab3bdbdf"
+    },
+    "/v/re-water-mill-bath-sm.webp": {
+      "bytes": 32950,
+      "sha256": "c8fb63b47f7b60be90d817829c60c15d98e5d9dbae375c7ffe5762354df9a7da"
+    },
+    "/v/re-east-hampton-kitchen.webp": {
+      "bytes": 241882,
+      "sha256": "84f65633441858f44b51346bc826b26b566b8d574a55a23194f0ffc602e9de7c"
+    },
+    "/v/re-east-hampton-kitchen-sm.webp": {
+      "bytes": 58576,
+      "sha256": "591d7fa89cbe6381b5f1ce2730527dc4ae22c44b79439b22a1294bddf3e97eba"
+    },
+    "/v/re-east-hampton-lounge.webp": {
+      "bytes": 251704,
+      "sha256": "5cda776765e30b076555a0e6cacdb439946da1798854093085340c6abdaad719"
+    },
+    "/v/re-east-hampton-lounge-sm.webp": {
+      "bytes": 52470,
+      "sha256": "f6e50c8cdee88359c6bf1b56249cea314ac2b97ece157660bc16d421fca7af5a"
+    },
+    "/v/re-east-hampton-bath.webp": {
+      "bytes": 316998,
+      "sha256": "69926a59c85c52883b5b56e99dbc3b30602fe0fb542eb0b63dcc27cfb8c7c042"
+    },
+    "/v/re-east-hampton-bath-sm.webp": {
+      "bytes": 70604,
+      "sha256": "53b587c4b26eb8fac545e4fd7db46f07081588bcfbf9cbc670afac1013e67d35"
+    },
+    "/v/re-east-hampton-tub.webp": {
+      "bytes": 252424,
+      "sha256": "ad617f16bab8d96f0a552511ef2c534de60722891f9d297c686e248cb82f9e2f"
+    },
+    "/v/re-east-hampton-tub-sm.webp": {
+      "bytes": 53908,
+      "sha256": "c4afa3aff2fd46c1e8b78276d506d691d5090b52730d1131e73d0810057085fc"
+    },
+    "/v/re-floorplan.webp": {
+      "bytes": 78974,
+      "sha256": "f8d703fce648dea740fd2c6fd4037ca5baa8de44ae66055c1fd3801719fa9bd7"
+    },
+    "/v/re-floorplan-sm.webp": {
+      "bytes": 27298,
+      "sha256": "4af235ca653fc3c96cf358efb14c4bf732d9f77bddb52cc6237772a4549d740b"
+    },
+    "/v/re-floorplan-with-photo.webp": {
+      "bytes": 156802,
+      "sha256": "4ea020e08d8d9ca91b131649f675ab949acff3f705a98a9a8d7b0ed390dffc63"
+    },
+    "/v/re-floorplan-with-photo-sm.webp": {
+      "bytes": 60814,
+      "sha256": "129e7aedf76358f0f9c750fc19c0b319efdb5f816510f0d30e9fbf1843d7f989"
+    },
+    "/v/ph-bpe-torch-cut.webp": {
+      "bytes": 84760,
+      "sha256": "d8dad49dd9eafada483380a8f2cac1513fbec59124067950dd22d643070d19a8"
+    },
+    "/v/ph-bpe-torch-cut-sm.webp": {
+      "bytes": 46998,
+      "sha256": "0252deb21fefb3af857fa4577db1e29794ac127a81a98918f491ad00ef6acd45"
+    },
+    "/v/re26-shingle-pool-aerial.webp": {
+      "bytes": 475004,
+      "sha256": "46527a7039cee5dd2670c4b204aae783cda87ca40c71595270ea2b761b1cfdec"
+    },
+    "/v/re26-shingle-pool-aerial-sm.webp": {
+      "bytes": 90708,
+      "sha256": "9366c4753a342ddbb3c11d1cfbc2c45c839eca606029a0667808024fd47c82cd"
+    },
+    "/v/re26-double-height-entry.webp": {
+      "bytes": 137878,
+      "sha256": "0b31a8576c9363baeb8d7694058aa50bffecd1e32a133b212ece411dff17dcc7"
+    },
+    "/v/re26-double-height-entry-sm.webp": {
+      "bytes": 29416,
+      "sha256": "9ecf9f3a95a7133f2a547d768aa417ee6e7f9bbc2cb2be03b286e0c5b9d6152f"
+    },
+    "/v/re26-white-kitchen-marble.webp": {
+      "bytes": 169578,
+      "sha256": "34447396c1bec227a996a036ab3a112ac5da99d3a8cbd77f35a2d79de25d75f9"
+    },
+    "/v/re26-white-kitchen-marble-sm.webp": {
+      "bytes": 38456,
+      "sha256": "e696998f4b8ebbde2023df7a2d13de4d9f33ff77d1cc4ab1ed6c0a86d13733b2"
+    },
+    "/v/re26-double-height-living.webp": {
+      "bytes": 275906,
+      "sha256": "ef21d2124e666fc0ec567241cb22639d121e3a52c9498f3475a28b8dd3d26953"
+    },
+    "/v/re26-double-height-living-sm.webp": {
+      "bytes": 56962,
+      "sha256": "8217884c80eb114ecd2a13786764adfc0d5cf7dc37a34e62bd3dcb3634c69d61"
+    },
+    "/v/re26-oceanfront-aerial.webp": {
+      "bytes": 514506,
+      "sha256": "d4414dd1ea24c812913825ceb91264a60d3afb6414466be77e6f02de7419059b"
+    },
+    "/v/re26-oceanfront-aerial-sm.webp": {
+      "bytes": 95620,
+      "sha256": "0c1e1b35b163be08bfc159f1acfb4cc2939b3f144daea28a01b4ffe20d409e0b"
+    },
+    "/v/re26-oceanfront-twilight.webp": {
+      "bytes": 290784,
+      "sha256": "f27ebb4eadfda1a5fbc3d330930d2355f2aac4958a57c4b3a9bd8173a2506723"
+    },
+    "/v/re26-oceanfront-twilight-sm.webp": {
+      "bytes": 61698,
+      "sha256": "341cd50a15fdf08d230d57b9c65959a4c1eb5f0be896c99cee326adf6c27ef0c"
+    },
+    "/v/re26-curved-sunroom.webp": {
+      "bytes": 209662,
+      "sha256": "5b7aae8fe55cc2af36c2e3311e3b961a615895060a72836b0396c400925dce0b"
+    },
+    "/v/re26-curved-sunroom-sm.webp": {
+      "bytes": 50110,
+      "sha256": "33f59f78d8c12cd811aae1c0875011fea6a2d5c80b66d752421d15ba605f384d"
+    },
+    "/v/re26-shoreline-aerial.webp": {
+      "bytes": 568392,
+      "sha256": "af779a17a44ea79b7150ad302434c77d95a11ca23ca4733bfac67ea96dcab098"
+    },
+    "/v/re26-shoreline-aerial-sm.webp": {
+      "bytes": 109964,
+      "sha256": "bbfed860ef0a4216df10c2fc0f731c29a9ab87a4f71bfc24ea89d158dae9d5fb"
+    },
+    "/v/re26-pool-overhead.webp": {
+      "bytes": 678596,
+      "sha256": "484b528204063fa4b9a02edceb4f2561fcaabc311a420fc16f47310ba1f55bca"
+    },
+    "/v/re26-pool-overhead-sm.webp": {
+      "bytes": 136448,
+      "sha256": "92b51e3fadf359d39976b74905e08240c64828ef718a7cc4484b4e89b476bbf2"
+    },
+    "/v/re26-pool-oblique-aerial.webp": {
+      "bytes": 764032,
+      "sha256": "1ed0b957b677b6529e68e44290414b4d2210afcdf89e72b35a006d952ccb5538"
+    },
+    "/v/re26-pool-oblique-aerial-sm.webp": {
+      "bytes": 155562,
+      "sha256": "2082f1272420435042149e818e94dcc3867e08f032de1631d7de909389cfa358"
+    },
+    "/v/re26-driveway-twilight.webp": {
+      "bytes": 527462,
+      "sha256": "bfc5263e7513d939bb4cf35b9581338e6b7d6d9ca8bcca641e9443073a2d91ab"
+    },
+    "/v/re26-driveway-twilight-sm.webp": {
+      "bytes": 89110,
+      "sha256": "9e5d1258d333d9fd8c11f7f02f0f0ffae203035900e9d30fd280beeb0970fd02"
+    },
+    "/v/re26-dock-aerial.webp": {
+      "bytes": 230598,
+      "sha256": "a0ff83921b1d4ee5351f9915919d1fbe04ef23251a1d477ff69907027d3625cb"
+    },
+    "/v/re26-dock-aerial-sm.webp": {
+      "bytes": 43218,
+      "sha256": "24a4e971764f8e34c6faab6234484f61139cff5d440c53e0d1ec3a93bc1e1ab7"
+    },
+    "/v/re26-waterfront-terrace-aerial.webp": {
+      "bytes": 355372,
+      "sha256": "73a2afdddc57718c7896755809996777066321cb6704f742f200b19ea7d0d6a8"
+    },
+    "/v/re26-waterfront-terrace-aerial-sm.webp": {
+      "bytes": 80940,
+      "sha256": "ca0a13d89ce57736a5434d3a81ea48b26ca5d528b940625c83cda9035938d04d"
+    },
+    "/v/re26-waterview-living.webp": {
+      "bytes": 224316,
+      "sha256": "63adc6681e06a6bd6ee1981ff1437264273cd89cf052d3bedf27de224ebdabf5"
+    },
+    "/v/re26-waterview-living-sm.webp": {
+      "bytes": 39738,
+      "sha256": "2f67d43eef143c93ccfc3322138cacccf5e04c83364665c3d048614b154eec7f"
+    },
+    "/v/re26-white-kitchen-range-hood.webp": {
+      "bytes": 97820,
+      "sha256": "2b3b6aca1f8725e5052f860be58d409c7bb4d3208e5d91e7c20e2e887155f2f9"
+    },
+    "/v/re26-white-kitchen-range-hood-sm.webp": {
+      "bytes": 24830,
+      "sha256": "67a52b51cc41cf8d37c94ad32c4e239ed360a26c16e02cfd6638090243218f6e"
+    },
+    "/v/ad26-open-staircase.webp": {
+      "bytes": 106312,
+      "sha256": "66a29633918415e8aa726c2b599534f53ebade1d539fbc8fe8ca2118f0aa8708"
+    },
+    "/v/ad26-open-staircase-sm.webp": {
+      "bytes": 28016,
+      "sha256": "b79d923121606e394bb4d8ecb12684fd986a54e60e763dce6f1385be7150fc70"
+    },
+    "/v/ad26-wood-kitchen.webp": {
+      "bytes": 131430,
+      "sha256": "b827d5789cc5a731d02923dd1d714e5754d1a4eb98c7a3c82960f50483cf5045"
+    },
+    "/v/ad26-wood-kitchen-sm.webp": {
+      "bytes": 27528,
+      "sha256": "c381c4d7f92b76e47fda0b84b3eab1ec7cdbff5d463fff9e18eec1dad1bb892c"
+    },
+    "/v/ad26-powder-room.webp": {
+      "bytes": 211848,
+      "sha256": "0e0b4eba6316855038f60fef32be76d281b7f1a84a31ac70070589615481ef8d"
+    },
+    "/v/ad26-powder-room-sm.webp": {
+      "bytes": 34602,
+      "sha256": "9ef22e4bc5bb515e508d5bf6882cb34abbc51e3201051a7201b038f4ce482f3c"
+    },
+    "/v/ad26-wood-stair-glass.webp": {
+      "bytes": 249858,
+      "sha256": "bdd2d6eac89d33be877d1aceca8d6b2bbe656fec6e566ec5e7e39a5c4e4d05f7"
+    },
+    "/v/ad26-wood-stair-glass-sm.webp": {
+      "bytes": 59512,
+      "sha256": "bce4fdb147747aef4a18dfb5109572a2f2323263d7baa7b0b8dc457dac9a2c4f"
+    },
+    "/v/ad26-window-seat.webp": {
+      "bytes": 140252,
+      "sha256": "b507f318763c40c99e203483638440482525ea277e491448246a50af67cbd0a1"
+    },
+    "/v/ad26-window-seat-sm.webp": {
+      "bytes": 30184,
+      "sha256": "22aff1b46316d65dfa657133b1e5894125961d4f9e8ac1ff234fcfe3e29e76ca"
+    },
+    "/v/ad26-glass-house-pool.webp": {
+      "bytes": 480294,
+      "sha256": "da27c8115b40d9743dc9b9d6e765e9680042b715e86eeada4e9662545f351a33"
+    },
+    "/v/ad26-glass-house-pool-sm.webp": {
+      "bytes": 103318,
+      "sha256": "9e0352050e2c4dc12ccc359a8d8b6126acedb5f952bce7d37d8d47dca5b568c5"
+    },
+    "/v/ad26-glass-house-dusk.webp": {
+      "bytes": 420848,
+      "sha256": "cddf33c7b8125683ecd800b8724e99cf91333d06511b7fca6278a93ea9fc1b0e"
+    },
+    "/v/ad26-glass-house-dusk-sm.webp": {
+      "bytes": 80558,
+      "sha256": "f1dc927f76f768119b9f031c3b90135b1bdd15017767557ecb89667e028c502b"
+    },
+    "/v/ad26-minimal-kitchen.webp": {
+      "bytes": 239692,
+      "sha256": "1af41fa7076fd67c385e3a0ef28829dc6c5c52bab31afcde498f959944709cb9"
+    },
+    "/v/ad26-minimal-kitchen-sm.webp": {
+      "bytes": 55172,
+      "sha256": "77c8a41db916e3da731741e247078175e035a740dcfa3d6bbbcb0419baf83c46"
+    },
+    "/v/ad26-firehouse-front.webp": {
+      "bytes": 228056,
+      "sha256": "7489384cf291436b94fb74ea355479a5f331d239592986ff89c9c01f3c356f8c"
+    },
+    "/v/ad26-firehouse-front-sm.webp": {
+      "bytes": 42508,
+      "sha256": "1641a62a7391dc7ce3ad645b45f61d0dd76ff28eed78b2eaf57a25412eeb227c"
+    },
+    "/v/ad26-firehouse-bay.webp": {
+      "bytes": 206598,
+      "sha256": "f3984746eeaa32a9e15d05f9b5cc7284fdcee8757f60eca3f9bac164dbc34021"
+    },
+    "/v/ad26-firehouse-bay-sm.webp": {
+      "bytes": 53236,
+      "sha256": "8b67d8336f8c48a0375398c276690e78d7d91819f9ccfcca42e3001ba5d703a0"
+    },
+    "/v/ad26-construction-progress.webp": {
+      "bytes": 502432,
+      "sha256": "e5e0aab7cbca58d4dafe2c98eb210d5b318afea76784d6262e0b9c991f6f125b"
+    },
+    "/v/ad26-construction-progress-sm.webp": {
+      "bytes": 100580,
+      "sha256": "9a8cb2c06a0b3d321755762777a7be7087aa02574ffb639694f1401187b048ac"
+    },
+    "/v/manifest.json": {
+      "bytes": 15343,
+      "sha256": "c73ba3dbb39b6aa1a600c367f27733b9fc233c5a870a0e19869bf8d231e960ca"
+    },
+    "/v/cs-podcast-ep23-short.mp4": {
+      "bytes": 1646300,
+      "sha256": "6b360bfee2dcd6473dca45224f14e6b696da2ffbba456354ce6eb842cbb8304d"
+    },
+    "/v/cs-podcast-ep23-short.webp": {
+      "bytes": 27860,
+      "sha256": "4d4902f794b6b3844f24dacc9cf9cc819fd54f36fb39a5646769e29dcf65e5a7"
+    },
+    "/v/cs-podcast-ep23-short-loop.mp4": {
+      "bytes": 717701,
+      "sha256": "0c07c471bfa7e296663a44e638b77033e30e8a7be67c871a016f64b7a379f572"
+    },
+    "/v/oct15-1750-hobart-rd-vertical-v3.mp4": {
+      "bytes": 10539529,
+      "sha256": "09a1c79859eb5ded7209038411d40f7de9b2493720f09c2dedac3ace7acf0625"
+    },
+    "/v/oct15-1750-hobart-rd-vertical-v3.webp": {
+      "bytes": 158010,
+      "sha256": "2335a373066cf699310c0c0816a33e5fd07102429d54f14a4c7f380419d57afa"
+    },
+    "/v/oct15-1750-hobart-rd-vertical-v3-loop.mp4": {
+      "bytes": 2084237,
+      "sha256": "32639602d988166f21aed6335f97566b51e9a094eb845fb9d9e831b5953aed99"
+    },
+    "/v/oct15-1775-point-pleassant-v2-final.mp4": {
+      "bytes": 13635922,
+      "sha256": "7d2511eef4db9bbf4d41b05fd2c0ebf69c57e28589c81889b9b845417a0b27f8"
+    },
+    "/v/oct15-1775-point-pleassant-v2-final.webp": {
+      "bytes": 129202,
+      "sha256": "4cb2c859f623da9e4a5b979ad00c25d69c72bde4c669809da4b9f80f0867765f"
+    },
+    "/v/oct15-1775-point-pleassant-v2-final-loop.mp4": {
+      "bytes": 2873938,
+      "sha256": "cd9fbfe5fad7992a55c442bb73fff195c4f56a093af9dae6399ca1eb43fc0958"
+    },
+    "/v/oct15-26-georgian-la-1.mp4": {
+      "bytes": 8613341,
+      "sha256": "04952382cafcb18717884a6fa8137fdad8db0a5bab15cc9f63fb66a2944b5d43"
+    },
+    "/v/oct15-26-georgian-la-1.webp": {
+      "bytes": 86874,
+      "sha256": "9a0085dee21c98e0f59036511be529aaf8537fb0f5fbc8f1ca6a45b7efb5d84a"
+    },
+    "/v/oct15-26-georgian-la-1-loop.mp4": {
+      "bytes": 1498260,
+      "sha256": "226a9967215b503fc495b5278141a42fc3ff1f248fa1d623de8cf915b3ac74f6"
+    },
+    "/v/oct15-26-sunset-ave-v3.mp4": {
+      "bytes": 14773853,
+      "sha256": "30b88a5c79d9197c7bd81803e7e39a4c40da0d87bfcdbc89957e609785ba0932"
+    },
+    "/v/oct15-26-sunset-ave-v3.webp": {
+      "bytes": 115736,
+      "sha256": "e2eca2bfdfde9cf85513dbab23b8d22ceddd95a46efe98cc2a150a23c49c16e7"
+    },
+    "/v/oct15-26-sunset-ave-v3-loop.mp4": {
+      "bytes": 2261405,
+      "sha256": "86abcb76ebc95a4ff8fae0d8bab87cd61e8801ea5a98d924f5bed1a2458e3e29"
+    },
+    "/v/oct15-354-rose-hill-before-and-after-video.mp4": {
+      "bytes": 6732012,
+      "sha256": "c223be0837310d8ab8192da15cc03b0f99ad5da74f3c83cc83dab85f8344c19e"
+    },
+    "/v/oct15-354-rose-hill-before-and-after-video.webp": {
+      "bytes": 37816,
+      "sha256": "3378e3e05fc40c0994b2f4a3ca6e5ebf34fb0e472ddcd12048b1357bb8d062bb"
+    },
+    "/v/oct15-354-rose-hill-before-and-after-video-loop.mp4": {
+      "bytes": 1069269,
+      "sha256": "c2b866055ddf690a731c9054ebf2f4ae7e8c7af5da6ae7dd898924094881cc75"
+    },
+    "/v/oct15-354-rose-hill-video-2-v3.mp4": {
+      "bytes": 7682763,
+      "sha256": "b86914dc4244fc7373c1fac65300b0744c0376de10926bb29b75d86fba31e70d"
+    },
+    "/v/oct15-354-rose-hill-video-2-v3.webp": {
+      "bytes": 18508,
+      "sha256": "cc5b2530245dbc403fe2d060b262c808ae0a60d3ba672eb51b1952f487228e5c"
+    },
+    "/v/oct15-354-rose-hill-video-2-v3-loop.mp4": {
+      "bytes": 802692,
+      "sha256": "8e3361e3cea8881c030142cd10ed87b175528b93442337e8d814fea6c1ca2540"
+    },
+    "/v/oct15-listing-reel-westhampton.mp4": {
+      "bytes": 9461779,
+      "sha256": "345abddd3fc8d0bd18a0e9f6b2e52b4686a0182280b257b8988d29428bbfc866"
+    },
+    "/v/oct15-listing-reel-westhampton.webp": {
+      "bytes": 81622,
+      "sha256": "be4383b59e7316ff1ded70d0ea49202311c6404b7a20a1e0f75ce15576255f6e"
+    },
+    "/v/oct15-listing-reel-westhampton-loop.mp4": {
+      "bytes": 2960849,
+      "sha256": "4cb2e5384fcfd44e16061ee9de43f08c8d4c2dfb825d8b523c5a56d0c522c8fd"
+    },
+    "/v/oct15-listing-reel-centerport.mp4": {
+      "bytes": 8937833,
+      "sha256": "052ddbf5606622a5e6559d9ceecebdd28048005497fa8bf86b78f62154a6c5f8"
+    },
+    "/v/oct15-listing-reel-centerport.webp": {
+      "bytes": 40328,
+      "sha256": "d9713b7a16c188e9a6a97db5139be513454049cccecfd693a12af0966f16ffb7"
+    },
+    "/v/oct15-listing-reel-centerport-loop.mp4": {
+      "bytes": 1668645,
+      "sha256": "669b4b029170ac81b8cd8fd8cbbb63c058c2b57131955fb9ac22a125b63cd82c"
+    },
+    "/v/oct15-cl-podcast-ep-16-shorts-2-1.mp4": {
+      "bytes": 3108334,
+      "sha256": "9febb7568fb67ebf82b66e0509b3b1ed860e82381b58b3395ff112af10508db3"
+    },
+    "/v/oct15-cl-podcast-ep-16-shorts-2-1.webp": {
+      "bytes": 61396,
+      "sha256": "4e1138f549025cc0ea547f5d84809a8c35ffd06ef27a11c33dc318596720c94c"
+    },
+    "/v/oct15-cl-podcast-ep-16-shorts-2-1-loop.mp4": {
+      "bytes": 1308155,
+      "sha256": "6775af4a92397a6292420dabe2c75fd3cfec091d5ccb60a70fb05b70408682c4"
+    },
+    "/v/oct15-horizontal-41-niamogue-ln.mp4": {
+      "bytes": 15006088,
+      "sha256": "9e2c28d9ec06ec58ac07173b30b85f9acaa38dd02854487717daa5766a80bdfc"
+    },
+    "/v/oct15-horizontal-41-niamogue-ln.webp": {
+      "bytes": 141442,
+      "sha256": "65ad7153fb93511b745bf8cb651f8fd3486b28c5a958e258a90cc8fd8dcbe188"
+    },
+    "/v/oct15-horizontal-41-niamogue-ln-loop.mp4": {
+      "bytes": 2964870,
+      "sha256": "4f7fa6bf36e1f27f1b2faa8ad8d9c1e1a51506653370447729b1351ef7ecdd75"
+    },
+    "/v/oct15-horizontal-464-montauk-hwy.mp4": {
+      "bytes": 15305216,
+      "sha256": "e234b840e8102bb4de8d260ae44c8705debe82b31577187eda8c43356758a070"
+    },
+    "/v/oct15-horizontal-464-montauk-hwy.webp": {
+      "bytes": 50142,
+      "sha256": "21246a3b526376f75675f6f9ebd25087a1a785813e70e8c02969daa9fc1719b4"
+    },
+    "/v/oct15-horizontal-464-montauk-hwy-loop.mp4": {
+      "bytes": 2303905,
+      "sha256": "d9ea0f7dcc959fbe7d1fc91dde614e6220b382e8ff3122904572cd86a215ddad"
+    },
+    "/v/oct15-ifcu-ep2-clip6-1.mp4": {
+      "bytes": 3141550,
+      "sha256": "bc847d233594941a67dd9edebe8a3484202cf88fb25779e30d0366434453419e"
+    },
+    "/v/oct15-ifcu-ep2-clip6-1.webp": {
+      "bytes": 62056,
+      "sha256": "a54cb0b9dae91180d85b19444f0d56e46451c84dc43f592cb25f57fdcf779abe"
+    },
+    "/v/oct15-ifcu-ep2-clip6-1-loop.mp4": {
+      "bytes": 984925,
+      "sha256": "39b0fdb73d199d851ab94d548a8d327f4352bb489d340e558d7becd8d03a01d3"
+    },
+    "/v/oct15-in-house-v2.mp4": {
+      "bytes": 3041038,
+      "sha256": "79c7b3d919d97a78cda1e2f31681e4da77e040882e835349c700413d4dd6f4b8"
+    },
+    "/v/oct15-in-house-v2.webp": {
+      "bytes": 21418,
+      "sha256": "dbd5aa9e445f6da7cc19529009a7b162c26134650e5ef4448d4b2b49d619ea0a"
+    },
+    "/v/oct15-in-house-v2-loop.mp4": {
+      "bytes": 957921,
+      "sha256": "ae97dbafeea46db07af7a807681c9089e839d40a1eac8510ee8eaecc2ce972d7"
+    },
+    "/v/oct15-short-3-1.mp4": {
+      "bytes": 2690914,
+      "sha256": "9d52b95235f45943d5b6f01645e0c7961b922742d64cb1a1234b7fffbd69036d"
+    },
+    "/v/oct15-short-3-1.webp": {
+      "bytes": 25792,
+      "sha256": "a19d4867fdaa7e042bbd8ed36f240315a433647d5fee89d639136552de2b1450"
+    },
+    "/v/oct15-short-3-1-loop.mp4": {
+      "bytes": 1077701,
+      "sha256": "a8b699ab0a5902993662e2139aa4daf21a749352570e603f05c3b960c104b80f"
+    },
+    "/v/oct15-short-4-1.mp4": {
+      "bytes": 4305056,
+      "sha256": "cb66b4577a353161409f60d30dc00096617561d98c6e75d6a6e8ac0843f06827"
+    },
+    "/v/oct15-short-4-1.webp": {
+      "bytes": 38306,
+      "sha256": "1df41cf79d5c6042fcb6f26bdb37c97eb97670b667f07360048f963b26a9371e"
+    },
+    "/v/oct15-short-4-1-loop.mp4": {
+      "bytes": 1077761,
+      "sha256": "fc17c35c108cdefa33d68274e343e54be9ddcabc637547d91051b24f7a173ac7"
+    },
+    "/v/oct15-short-cc-ep-20-clip-7.mp4": {
+      "bytes": 2232604,
+      "sha256": "dcadd79df20ae70b63b4ddda0620eda5b7351f7ea83f958b6a717cafc08defa8"
+    },
+    "/v/oct15-short-cc-ep-20-clip-7.webp": {
+      "bytes": 31228,
+      "sha256": "862b9e6aaa1079240fb52849fadce1843d1c3d26994bd08d97e8da663ebbd49d"
+    },
+    "/v/oct15-short-cc-ep-20-clip-7-loop.mp4": {
+      "bytes": 954072,
+      "sha256": "3c33b16bee0827fc6a8ea85ce1b44af8cfedfed61f4b5facb6618f25da5e5ef4"
+    },
+    "/v/oct15-stair-install-horizontal-60s.mp4": {
+      "bytes": 9576313,
+      "sha256": "e0a58063be30132f16245ab6446094445345d11ecd8d2c5ea86835bf3f9c8dca"
+    },
+    "/v/oct15-stair-install-horizontal-60s.webp": {
+      "bytes": 62642,
+      "sha256": "5e0b0fee961192600a291aead15bf88b51e8bba4d6efdeec98e0c1325bcd6102"
+    },
+    "/v/oct15-stair-install-horizontal-60s-loop.mp4": {
+      "bytes": 2585954,
+      "sha256": "ed21fec853311b6f6161f0a9545d8e409d5e52fec67a30ed49d73563d2fdf6eb"
+    },
+    "/v/oct15-stair-install-reel-2-30s.mp4": {
+      "bytes": 5093105,
+      "sha256": "7cb00362c8eebe710101220c965c18df9b374dc3cff6e5d46458c34f45380e0a"
+    },
+    "/v/oct15-stair-install-reel-2-30s.webp": {
+      "bytes": 31376,
+      "sha256": "4bef080def3d2b9b03bbf26f2881cf782ddc41014ef7cc8198634048f3290c2a"
+    },
+    "/v/oct15-stair-install-reel-2-30s-loop.mp4": {
+      "bytes": 2110243,
+      "sha256": "ad6a24f1101f5631ed67f9b53370c517bd55f9670b414fa84be17ef8a8ee9503"
+    },
+    "/v/waterfront-residence-cinematic-film.mp4": {
+      "bytes": 15588513,
+      "sha256": "e99a42fa95b066ddd1a4ee468fddf1ad75c5b646a4e0848b4f98e90f6c7aefa8"
+    },
+    "/v/waterfront-residence-cinematic-film.webp": {
+      "bytes": 82870,
+      "sha256": "3e5637bf4094fc2ee50a09b12f116dc5c0f1d3c120bd1cb76e2ff49f6bfc67b6"
+    },
+    "/v/waterfront-residence-cinematic-film-loop.mp4": {
+      "bytes": 1755393,
+      "sha256": "4a65f13ecfb0482c36ca3865e85d6f9d2878aea47e0740f7f6dde88b92d25cea"
+    },
+    "/v/oct15-vertical-51-school-ln-v3.mp4": {
+      "bytes": 10517103,
+      "sha256": "4ae097726b9d519479b4d091c337e88df9fec6836461b752fb6249776c63357f"
+    },
+    "/v/oct15-vertical-51-school-ln-v3.webp": {
+      "bytes": 28522,
+      "sha256": "68994b27c8eb3902162069f045b206b24304876093f5d4483d194cc7cd8a15b5"
+    },
+    "/v/oct15-vertical-51-school-ln-v3-loop.mp4": {
+      "bytes": 2130836,
+      "sha256": "7b67bdaf39e76588a7cb3ea807ece8848a840cfa5258ec5df23e5c50102949ad"
+    },
+    "/v/agent-on-camera-hero-loop.mp4": {
+      "bytes": 735028,
+      "sha256": "7acc3d3610208cb6cc4a6d510e54ec21c265d75e5402b7dbe834773e2d8a1ee8"
+    },
+    "/v/agent-on-camera-hero.webp": {
+      "bytes": 23996,
+      "sha256": "2dda26be26a52a7876770e467d97dae129be0d6d923b094dced8bca7be55c460"
+    },
+    "/v/bpe-ironworks-structural-steel-reel.mp4": {
+      "bytes": 8665028,
+      "sha256": "5023c88902b773b580f839428352614166a78fba739a0b1be18f5b77a80bf0c0"
+    },
+    "/v/bpe-ironworks-structural-steel-reel.webp": {
+      "bytes": 125216,
+      "sha256": "acb4a0d2131915d2bd45a44e941449dd59f96f808e7503c1a674d9fb4d4b1221"
+    },
+    "/v/bpe-ironworks-structural-steel-reel-loop.mp4": {
+      "bytes": 3672500,
+      "sha256": "ca7ffcf5372dbb625f7e20bb0aefcc5b9b3054a0549955e265f35f0ad4939925"
+    },
+    "/v/evolution-unlimited-backyard-construction-reel.mp4": {
+      "bytes": 7154970,
+      "sha256": "cbcac35f486dda84d2dc0be1cb1891df6cf2ff28064cf34caa7f7b189d8b6e1f"
+    },
+    "/v/evolution-unlimited-backyard-construction-reel.webp": {
+      "bytes": 43542,
+      "sha256": "cfa7e61f120643744bb1045419b952fe0565d69d5ee1cc56eae9fb37cc44ee3b"
+    },
+    "/v/evolution-unlimited-backyard-construction-reel-loop.mp4": {
+      "bytes": 3795172,
+      "sha256": "09cc32619936edd5493a88fd57744d65294e1550959dc2f0524e65ba4998e007"
+    },
+    "/v/evolution-unlimited-landscape-maintenance-reel.mp4": {
+      "bytes": 6085125,
+      "sha256": "e063b23336827b5544cbee5d4520955b5de7f3c80b2f01ad598e9973bd9da0f9"
+    },
+    "/v/evolution-unlimited-landscape-maintenance-reel.webp": {
+      "bytes": 54526,
+      "sha256": "d609dcbe5d878ef742428b06079bd70af8c8f0f07d551141a44152b8e29fc2c9"
+    },
+    "/v/evolution-unlimited-landscape-maintenance-reel-loop.mp4": {
+      "bytes": 3258081,
+      "sha256": "1f88ead5190a42f67351e3b3d04760a47f598bad6b098a4317516d3c1e21f6c6"
+    },
+    "/v/evolution-unlimited-landscape-project-overview.mp4": {
+      "bytes": 4901645,
+      "sha256": "6a99e101fc9beb87d6f52ad5aa350c279693f76269fced09060b43702e75b845"
+    },
+    "/v/evolution-unlimited-landscape-project-overview.webp": {
+      "bytes": 134468,
+      "sha256": "7387f4ca12c5252fcb955e19a391d6ca4a2a597d32330b6eeb595ee1424b0f1c"
+    },
+    "/v/evolution-unlimited-landscape-project-overview-loop.mp4": {
+      "bytes": 2705729,
+      "sha256": "8407a40e20c3c5ba3e831106d9b461dc1997d826a999a0b8031dfb4000b2b16a"
+    },
+    "/v/evolution-unlimited-landscape-walkthrough.mp4": {
+      "bytes": 5413485,
+      "sha256": "191f0c5b72d44ea5c5fba818ca7a833b9121ab5cecc836044600026471ceb43e"
+    },
+    "/v/evolution-unlimited-landscape-walkthrough.webp": {
+      "bytes": 84746,
+      "sha256": "d129e8bbd581deae30ed31cba5ccbf9deb6074d263fc8ddc88ae15e4c3fcc0f2"
+    },
+    "/v/evolution-unlimited-landscape-walkthrough-loop.mp4": {
+      "bytes": 1632630,
+      "sha256": "b7f2f3ab2075db347ccb0e7bded2c2423ac9e5a452cc08078e886a5e7c8a648f"
+    },
+    "/v/evolution-unlimited-lawn-aeration-film.mp4": {
+      "bytes": 6908342,
+      "sha256": "dbbc2050420f1ea97cd519a069213090dacb9cb3bfa6c6c150beeb63a3ec5801"
+    },
+    "/v/evolution-unlimited-lawn-aeration-film.webp": {
+      "bytes": 62984,
+      "sha256": "a3750407bfae161cfd1b86355776d4ef631612dfe8e1c4c11d115d42dcd47325"
+    },
+    "/v/evolution-unlimited-lawn-aeration-film-loop.mp4": {
+      "bytes": 4007972,
+      "sha256": "57051395e8e1abc238a3c5dce6f02a985788aca75209920af2f3a47b363832e3"
+    },
+    "/v/evolution-unlimited-site-preparation-reel.mp4": {
+      "bytes": 8395996,
+      "sha256": "f963df44f8cd8994a00d81d3f8c076b9cde08caf5a3e840e27e7e0163d75518b"
+    },
+    "/v/evolution-unlimited-site-preparation-reel.webp": {
+      "bytes": 112216,
+      "sha256": "2b7382c10c4b0e0bff5b9fb4b0dd438ff74d5c2c73ca4c65cacbff603bd444e5"
+    },
+    "/v/evolution-unlimited-site-preparation-reel-loop.mp4": {
+      "bytes": 4016194,
+      "sha256": "090951d1e7f599419fcd55356794ce19f905a1aa658b0bcffe546b84aafcd00c"
+    },
+    "/v/nitelite-landscapes-landscape-lighting-film.mp4": {
+      "bytes": 11799984,
+      "sha256": "b649387e7f2b0be95939cd35b2756d9c2abeb6f168a10657a6643a592a3f3fd2"
+    },
+    "/v/nitelite-landscapes-landscape-lighting-film.webp": {
+      "bytes": 65986,
+      "sha256": "b6de5ea45fe196854db714ecb2c1f64749078f7eaf69ba1ae6465657ea907bdb"
+    },
+    "/v/nitelite-landscapes-landscape-lighting-film-loop.mp4": {
+      "bytes": 1900794,
+      "sha256": "ed9007ff77059ba980ed1e68add030a92ba4470b74668a0d03785715898e617b"
+    },
+    "/v/nitelite-landscapes-lighting-reel.mp4": {
+      "bytes": 8737661,
+      "sha256": "1ccc23495a17a20962d98c2bec8c4751cf314b6994981113aeab08acf41d7869"
+    },
+    "/v/nitelite-landscapes-lighting-reel.webp": {
+      "bytes": 64896,
+      "sha256": "05b828425df91147431d8b75ed09f49fb710871c2cc92cbeeb22685b2cb1284d"
+    },
+    "/v/nitelite-landscapes-lighting-reel-loop.mp4": {
+      "bytes": 1928524,
+      "sha256": "9a288a2e0a53ff3b9788aa28db1bb5d12f359fa0147f190dce127e887da9500f"
+    },
+    "/v/goldin-luxury-residence-film.mp4": {
+      "bytes": 19004667,
+      "sha256": "b9c9bff59afea7eff1003068572de307e8531369a2d088b7c94d196c479df77d"
+    },
+    "/v/goldin-luxury-residence-film.webp": {
+      "bytes": 132890,
+      "sha256": "89d80b06547880fe2b81b43ae8f06f5f805df1f616f364f12ea95ee67a7f13d1"
+    },
+    "/v/goldin-luxury-residence-film-loop.mp4": {
+      "bytes": 3941330,
+      "sha256": "47c703a28768adf20c98ee685168bf3c25cab95f5dff15fb7989563c9084a6ad"
+    }
+  }
+}

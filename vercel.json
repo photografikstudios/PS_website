@@ -1,0 +1,367 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/media-check.mjs && node src/build.mjs && node scripts/media.mjs",
+  "installCommand": "",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "images": {
+    "sizes": [
+      320,
+      480,
+      640,
+      768,
+      1080,
+      1600,
+      2200
+    ],
+    "formats": [
+      "image/avif",
+      "image/webp"
+    ],
+    "minimumCacheTTL": 604800
+  },
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/v/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/book",
+      "destination": "https://photografikstudios.hd.pics/order",
+      "permanent": false
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hamptons-media-services",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hamptons-real-estate-photography",
+      "destination": "/real-estate",
+      "permanent": true
+    },
+    {
+      "source": "/hamptons-real-estate-photography-1",
+      "destination": "/real-estate",
+      "permanent": true
+    },
+    {
+      "source": "/long-island-real-estate-photography",
+      "destination": "/real-estate",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-photography",
+      "destination": "/real-estate",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-media",
+      "destination": "/real-estate",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/real-estate/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/pricing-old",
+      "destination": "/real-estate/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/architecture-photography",
+      "destination": "/architecture-design",
+      "permanent": true
+    },
+    {
+      "source": "/architecture-photography-1",
+      "destination": "/architecture-design",
+      "permanent": true
+    },
+    {
+      "source": "/interior-designer-photography",
+      "destination": "/architecture-design",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-management",
+      "destination": "/agent-content",
+      "permanent": true
+    },
+    {
+      "source": "/podcast",
+      "destination": "/creator-studios",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/#selected-work",
+      "permanent": true
+    },
+    {
+      "source": "/about-photografik-studios",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us-today",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/discovery-session",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/insights",
+      "destination": "/field-notes",
+      "permanent": true
+    },
+    {
+      "source": "/blog-1",
+      "destination": "/field-notes",
+      "permanent": true
+    },
+    {
+      "source": "/articles",
+      "destination": "/field-notes",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2026/2/12/your-listing-isnt-just-a-home-its-an-experience-are-you-showing-it",
+      "destination": "/field-notes/listing-video-horizontal-or-vertical",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2023/11/17/elevate-your-long-island-real-estate-social-media-strategy-in-2024-a-comprehensive-guide",
+      "destination": "/agent-content",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2023/10/24/real-estate-marketing-the-importance-of-drone-video-photography",
+      "destination": "/field-notes/twilight-drone-floor-plans",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2023/10/6/capturing-the-essence-of-the-east-end-why-professional-real-estate-photography-matters",
+      "destination": "/real-estate#photography",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2023/10/5/elevating-suffolk-county-real-estate-photography-with-drone-video",
+      "destination": "/field-notes/twilight-drone-floor-plans",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2023/10/5/unlocking-the-charm-of-long-island-real-estate-meet-your-trusted-real-estate-photographer",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2023/9/28/should-you-use-a-professional-photographer-and-videographer-for-long-island-real-estate",
+      "destination": "/real-estate",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2023/9/28/unlocking-success-long-island-real-estate-video-editing-and-marketing-tips",
+      "destination": "/real-estate#video",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2023/9/25/soaring-to-new-heights-the-popularity-and-importance-of-drone-photography-and-videography-in-real-estate",
+      "destination": "/field-notes/twilight-drone-floor-plans",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2023/9/25/long-islands-premier-real-estate-photography-and-social-media-agency",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2023/9/19/capturing-long-islands-real-estate-the-importance-of-photography-in-a-thriving-market",
+      "destination": "/real-estate#photography",
+      "permanent": true
+    },
+    {
+      "source": "/articles/2023/3/28/why-use-a-photographer-for-your-hamptons-listings",
+      "destination": "/real-estate",
+      "permanent": true
+    },
+    {
+      "source": "/articles/so-now-are-we-doing-the-lights-off",
+      "destination": "/field-notes/how-to-prepare-a-home-for-listing-photos",
+      "permanent": true
+    },
+    {
+      "source": "/articles/why-you-should-get-a-real-estate-video-done",
+      "destination": "/real-estate#video",
+      "permanent": true
+    },
+    {
+      "source": "/articles/how-to-prep-a-home-for-photos",
+      "destination": "/field-notes/how-to-prepare-a-home-for-listing-photos",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/#selected-work",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "query",
+          "key": "category"
+        }
+      ]
+    },
+    {
+      "source": "/work/lauryn-koke-daniel-gale-sothebys",
+      "destination": "/real-estate/lauryn-koke-daniel-gale-sothebys",
+      "permanent": false
+    },
+    {
+      "source": "/work/property-tour-agent-media",
+      "destination": "/agent-content/property-tour-agent-media",
+      "permanent": false
+    },
+    {
+      "source": "/work/yankee-home-builders",
+      "destination": "/architecture-design/yankee-barn-builders",
+      "permanent": false
+    },
+    {
+      "source": "/work/peterson-ramlowtan",
+      "destination": "/architecture-design/peterson-ramlowtan",
+      "permanent": false
+    },
+    {
+      "source": "/work/revivaluxe",
+      "destination": "/commercial/revivaluxe",
+      "permanent": false
+    },
+    {
+      "source": "/work/creator-studios",
+      "destination": "/creator-studios/sessions",
+      "permanent": false
+    },
+    {
+      "source": "/work/:path*",
+      "destination": "/#selected-work",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "query",
+          "key": "category"
+        }
+      ]
+    },
+    {
+      "source": "/architecture-design/yankee-home-builders",
+      "destination": "/architecture-design/yankee-barn-builders",
+      "permanent": true
+    },
+    {
+      "source": "/architecture-design/99-hedges-lane",
+      "destination": "/architecture-design/yankee-barn-builders",
+      "permanent": true
+    },
+    {
+      "source": "/policies",
+      "destination": "/field-notes/how-to-prepare-a-home-for-listing-photos",
+      "permanent": true
+    },
+    {
+      "source": "/terms-conditions",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/things-ive-saved-to-reference-back-to",
+      "destination": "/real-estate",
+      "permanent": true
+    },
+    {
+      "source": "/architecture-photography-1-1",
+      "destination": "/commercial",
+      "permanent": true
+    },
+    {
+      "source": "/monthly-content-packages",
+      "destination": "/creator-studios#sessions",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-gallery",
+      "destination": "/#selected-work",
+      "permanent": true
+    },
+    {
+      "source": "/about-photografik-studios-1",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-1",
+      "destination": "/contact",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/work",
+      "has": [
+        {
+          "type": "query",
+          "key": "category"
+        }
+      ],
+      "destination": "/api/legacy-work"
+    }
+  ]
+}

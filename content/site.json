@@ -1,0 +1,155 @@
+{
+  "_readme": "Global settings: contact details, booking and inquiry destinations, navigation. Destinations marked verified:false need confirmation before launch.",
+  "name": "Photografik Studios",
+  "canonicalOrigin": "https://www.photografikstudios.com",
+  "email": "info@photografikstudios.com",
+  "phone": "631-998-9661",
+  "phoneHref": "tel:+16319989661",
+  "serviceArea": "Long Island, the Hamptons and the North Fork, with selected projects across Suffolk, Nassau and New York City.",
+  "social": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/photografikstudios"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/photografikstudios"
+    }
+  ],
+  "destinations": {
+    "booking": {
+      "href": "https://photografikstudios.hd.pics/order",
+      "verified": true,
+      "note": "HD Photo Hub order form. Loads and shows products; no verified query-string handoff for size or package."
+    },
+    "inquiryEndpoint": {
+      "path": "/api/inquiry",
+      "env": "RESEND_API_KEY",
+      "verified": false,
+      "note": "Preview receipt verified October 30, 2026 (PG-RESEND-20261030-A): Resend Delivered and info inbox receipt, reply-to, full brief and authentication checks passed. Production configuration and post-launch receipt must be checked separately. Missing credentials return an explicit unsent draft.",
+      "previewVerified": true,
+      "verificationEvidence": "EMAIL_DELIVERY_2026-10-30.md in the shared brief"
+    },
+    "creatorBooking": {
+      "href": "https://book.squareup.com/appointments/5wbvt8o7eansfd/location/LPK0R2B9CGFQE/services",
+      "label": "LI Creator Studios booking",
+      "verified": true,
+      "note": "James, Sep 25 2026: Square services page is the studio booking/pricing destination. Some Square listings say 'Price varies'; never claim Square shows $250/$500 or that booking carries over a Photografik Studios selection."
+    },
+    "creatorInquiry": {
+      "href": "/contact?type=creator-studios",
+      "verified": true
+    },
+    "creatorWebsite": {
+      "href": "https://www.licreatorstudios.com/",
+      "verified": true,
+      "note": "Public Creator Studios website checked October 25, 2026. Studio booking remains the separate Square destination."
+    }
+  },
+  "media": {
+    "_readme": "Media paths are served from this deployment. /v/ = Drive originals encoded by scripts/media.mjs; /images/photografik-2027 and /media/photografik-2027 = legacy stills/clips committed under static/ and pinned by size and SHA-256 in content/legacy-assets.json (npm run check:legacy). /captions/ = WebVTT captions and plain-text transcripts. No runtime third-party media host; Replit is not used.",
+    "base": "",
+    "logo": "/images/photografik-2027/brand/photografik-logo.webp",
+    "creatorLogo": "/images/photografik-2027/brand/creator-logo.webp",
+    "hero": "/images/photografik-2027/curated/home-estate-twilight.webp",
+    "heroAlt": "A shingle-style estate at twilight with warm light in every window"
+  },
+  "nav": [
+    {
+      "label": "Real Estate",
+      "href": "/real-estate",
+      "children": [
+        {
+          "label": "Real Estate Media",
+          "href": "/real-estate"
+        },
+        {
+          "label": "Pricing",
+          "href": "/real-estate/pricing"
+        },
+        {
+          "label": "Agent Content",
+          "href": "/agent-content"
+        }
+      ]
+    },
+    {
+      "label": "Architecture & Design",
+      "href": "/architecture-design"
+    },
+    {
+      "label": "Commercial",
+      "href": "/commercial"
+    },
+    {
+      "label": "LI Creator Studios",
+      "href": "/creator-studios"
+    },
+    {
+      "label": "Field Notes",
+      "href": "/field-notes"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    }
+  ],
+  "footerNav": [
+    {
+      "label": "Real Estate Media",
+      "href": "/real-estate"
+    },
+    {
+      "label": "Real Estate Pricing",
+      "href": "/real-estate/pricing"
+    },
+    {
+      "label": "Agent Content",
+      "href": "/agent-content"
+    },
+    {
+      "label": "Architecture & Design",
+      "href": "/architecture-design"
+    },
+    {
+      "label": "Commercial Production",
+      "href": "/commercial"
+    },
+    {
+      "label": "Agency Partnerships",
+      "href": "/agency-partnerships"
+    },
+    {
+      "label": "LI Creator Studios",
+      "href": "/creator-studios"
+    },
+    {
+      "label": "Field Notes",
+      "href": "/field-notes"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Send a Project Brief",
+      "href": "/contact"
+    }
+  ],
+  "galleries": {
+    "_readme": "Gallery settings. Decided Sept 24 (James via Codex): Home Selected Work opens a lightbox; the Real Estate gallery plays inline (realEstate.player 'inline'). 'lightbox' remains available here, and review builds accept /real-estate?player=lightbox for comparison. batch = cards shown before Load More (6 on phones).",
+    "realEstate": {
+      "player": "inline",
+      "batch": 9
+    },
+    "home": {
+      "limit": 10
+    }
+  },
+  "analytics": {
+    "_readme": "Google Analytics 4, existing Photografik Studios web stream (James, Oct 13 2026; stream read by Codex in GA: account 203030935, property 376436984, stream 5220249519 \"photografikstudios.com - GA4\"). Production builds load it for every visitor. Review previews load nothing unless a tester opens a page with ?ga_debug=1 (kept for that browser tab only): those hits carry debug_mode and traffic_type=internal and come from the vercel.app hostname, so they show in DebugView and can be told apart from photografikstudios.com traffic. Events send allow-listed, non-personal properties only.",
+    "ga4MeasurementId": "G-BT3BZQBFS5",
+    "ga4PropertyId": "376436984",
+    "ga4StreamId": "5220249519"
+  }
+}

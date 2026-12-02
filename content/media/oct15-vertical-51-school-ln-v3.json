@@ -1,0 +1,34 @@
+{
+  "type": "video",
+  "title": "Waterfront living: vertical property reel",
+  "published": false,
+  "drive": "https://drive.google.com/file/d/1_GYwnWt_Fv5JroBbpjOP3cgGO8IzS7dn/view?usp=drivesdk",
+  "import": {
+    "state": "ready",
+    "at": "2026-10-15T13:32:41.604Z",
+    "message": "Imported from Google Drive (1080×1920, 77 s). The original stays in Drive."
+  },
+  "posterTime": 3,
+  "alt": "",
+  "project": null,
+  "category": "real-estate",
+  "service": [
+    "video"
+  ],
+  "location": null,
+  "client": null,
+  "dialogue": true,
+  "captions": null,
+  "captionsStatus": "machine-draft",
+  "featured": false,
+  "rights": "approved",
+  "source": "drive",
+  "packageIds": [],
+  "capturedYear": null,
+  "sortPriority": 0,
+  "order": 3180,
+  "src": "/v/oct15-vertical-51-school-ln-v3.mp4",
+  "poster": "/v/oct15-vertical-51-school-ln-v3.webp",
+  "orientation": "vertical",
+  "duration": 77
+}

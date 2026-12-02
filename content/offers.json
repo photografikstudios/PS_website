@@ -1,0 +1,240 @@
+{
+  "_readme": "Non-residential offers. 'contract' prices are 12-month contracts billed monthly (not prepaid). Pending records render only in review builds.",
+  "agentMonthly": [
+    {
+      "id": "agent-video-starter",
+      "name": "Video Starter",
+      "tagline": "A lighter monthly cadence for agents who want to stay visible between listings. Batch a focused set of short-form videos in one planned session.",
+      "monthly": 999,
+      "contract": 899,
+      "scope": [
+        "Up to 3 social videos (30–45 sec) with agent on camera*",
+        "Still photography",
+        "Includes 2 hours of filming + 60 mins of raw footage",
+        "Custom script writing"
+      ],
+      "approval": "approved",
+      "approvedBy": "James, Sep 28 2026 (chat): Monthly Content Packages PDF, approved for the site"
+    },
+    {
+      "id": "agent-video-accelerator",
+      "name": "Video Accelerator",
+      "tagline": "A larger monthly production session for agents who want a deeper bank of educational, market and brand content to publish throughout the month.",
+      "monthly": 1799,
+      "contract": 1699,
+      "scope": [
+        "Up to 5 social videos (30–45 sec) with agent on camera*",
+        "Still photography",
+        "Includes 2 hours on site + 1 hour in studio + 90 mins of raw footage",
+        "Custom script writing",
+        "Dedicated content strategist",
+        "Monthly strategy meetings"
+      ],
+      "approval": "approved",
+      "approvedBy": "James, Sep 28 2026 (chat): Monthly Content Packages PDF, approved for the site"
+    },
+    {
+      "id": "agent-video-pro",
+      "name": "Video Pro",
+      "tagline": "The fullest monthly production for agents who want property showcases, agent introductions and market insight planned and produced by one team.",
+      "monthly": 2099,
+      "contract": 1999,
+      "scope": [
+        "Up to 10 social videos (30–45 sec) with agent on camera*",
+        "Still photography",
+        "Includes 2 hours on site + 2 hours in studio + 120 mins of raw footage",
+        "Custom script writing",
+        "Prioritized content strategist",
+        "Monthly strategy meetings"
+      ],
+      "badge": "Best value",
+      "approval": "approved",
+      "approvedBy": "James, Sep 28 2026 (chat): Monthly Content Packages PDF, approved for the site"
+    }
+  ],
+  "socialManagementFrom": {
+    "amount": 1000,
+    "approval": "approved",
+    "approvedBy": "James, Sep 28 2026 (chat): Monthly Content Packages PDF, approved for the site"
+  },
+  "businessMonthly": [
+    {
+      "id": "b2b-video-starter",
+      "name": "Video Starter",
+      "tagline": "A repeatable monthly production block for businesses that need a steady stream of short-form content without planning a new shoot from scratch every few weeks.",
+      "monthly": 1499,
+      "contract": 1399,
+      "scope": [
+        "Up to 3 social videos (30–45 sec)*",
+        "Still photography",
+        "Includes 2 hours of filming + 60 mins of raw footage",
+        "Custom script writing"
+      ],
+      "approval": "approved",
+      "approvedBy": "James, Sep 28 2026 (chat): Monthly Content Packages PDF, approved for the site"
+    },
+    {
+      "id": "b2b-video-accelerator",
+      "name": "Video Accelerator",
+      "tagline": "A deeper recurring production schedule for businesses that need enough content to support ongoing campaigns, social channels and regular communication throughout the month.",
+      "monthly": 2699,
+      "contract": 2499,
+      "scope": [
+        "Up to 5 social videos (30–45 sec)*",
+        "Still photography",
+        "Includes 2 hours on site + 1 hour in studio + 90 mins of raw footage",
+        "Custom script writing",
+        "Dedicated content strategist",
+        "Monthly strategy meetings"
+      ],
+      "approval": "approved",
+      "approvedBy": "James, Sep 28 2026 (chat): Monthly Content Packages PDF, approved for the site"
+    },
+    {
+      "id": "b2b-video-pro",
+      "name": "Video Pro + Management",
+      "tagline": "Full-service monthly production for businesses that want thought leadership, product showcases and executive messaging planned and produced by one team.",
+      "monthly": 2999,
+      "contract": 2699,
+      "scope": [
+        "Up to 10 social videos (30–45 sec)*",
+        "Still photography",
+        "Includes 2 hours on site + 2 hours in studio + 120 mins of raw footage",
+        "Custom script writing",
+        "Prioritized content strategist",
+        "Monthly strategy meetings"
+      ],
+      "badge": "Best value",
+      "approval": "approved",
+      "approvedBy": "James, Sep 28 2026 (chat): Monthly Content Packages PDF, approved for the site"
+    }
+  ],
+  "commercialProperty": [
+    {
+      "id": "cp-storefront",
+      "name": "Storefront or single tenant",
+      "amount": 550,
+      "plus": false,
+      "approval": "approved",
+      "summary": "Focused coverage for one business, suite or standalone location.",
+      "scope": "One primary interior and exterior, usually under 5,000 sq ft, about 45 to 60 minutes on site. Best for retail, restaurant, medical or small office."
+    },
+    {
+      "id": "cp-small",
+      "name": "Small commercial",
+      "amount": 750,
+      "plus": false,
+      "approval": "approved",
+      "summary": "Comprehensive coverage for a straightforward single-building asset.",
+      "scope": "One building with one to five key spaces, often up to 15,000 to 20,000 sq ft, about 1 to 1.5 hours on site. Small office, mixed use, retail strip or warehouse."
+    },
+    {
+      "id": "cp-mid",
+      "name": "Mid-size commercial",
+      "amount": 950,
+      "plus": false,
+      "approval": "approved",
+      "summary": "Expanded coverage for larger or multi-tenant commercial assets.",
+      "scope": "Multiple tenants or distinct areas, often 15,000 to 50,000 sq ft, up to about 2 hours on site. Shopping center, office, industrial or multi-tenant retail."
+    },
+    {
+      "id": "cp-large",
+      "name": "Large or multi-building",
+      "amount": 1250,
+      "plus": true,
+      "approval": "approved",
+      "summary": "Extended coverage for substantial or complex commercial properties.",
+      "scope": "50,000+ sq ft or multiple buildings, numerous interiors and amenities, often 3+ hours of coverage. Campuses, large centers, industrial complexes or multifamily."
+    }
+  ],
+  "creatorSessions": [
+    {
+      "id": "podcast-session",
+      "name": "Single studio session",
+      "amount": 249,
+      "priceLabel": "$249",
+      "unit": null,
+      "detail": "Up to 90 minutes of recording time.",
+      "includes": [
+        "Live-cut file (raw files), video and audio",
+        "Engineer included",
+        "All set options available"
+      ],
+      "booking": "square",
+      "approval": "approved",
+      "note": "James, Sep 27 2026 (answering Codex S15-16): the single 90-minute session is $249, matching licreatorstudios.com/pricing. The public Square listing shows 'Price Varies'; the site makes no claim that Square checkout shows this figure. Source: Long Island Creator Studios pricing page (licreatorstudios.com/pricing). | James, Sep 30 2026 (Wednesday pass, item 3): first two Creator offers and prices approved as configured."
+    },
+    {
+      "id": "content-session",
+      "name": "General studio content",
+      "amount": 500,
+      "priceLabel": "$500",
+      "unit": "for a 2-hour minimum",
+      "detail": "Film anything you like in the studio: short-form content, educational videos, photoshoots and more.",
+      "includes": [
+        "Full studio access and custom setups",
+        "Professional cameras, lighting and audio",
+        "Camera operator",
+        "Raw file transfer",
+        "Editing available by quote"
+      ],
+      "booking": "square",
+      "approval": "approved",
+      "note": "James, Sep 26 2026. Long Island Creator Studios pricing page (licreatorstudios.com/pricing), pointed to by James on Sep 26 2026 as the source for Creator pricing. | James, Sep 28 2026 page review: display \"Starting at $499 for a 2-hour minimum\"; this supersedes the older $250-per-hour wording. The Square booking destination is not claimed to match (see handoff). | James, Sep 30 2026 (Wednesday pass, item 3): first two Creator offers and prices approved as configured. | James, Oct 12 2026: \"just say 500\" for the 2-hour general studio content, matching Square's 2 Hours $500."
+    },
+    {
+      "id": "monthly-content",
+      "name": "Monthly Content",
+      "question": "Need a repeatable recording or content schedule?",
+      "detail": "Monthly options are available for businesses and creators who want to record consistently. We'll build the cadence around how often you want to film, what you're creating and how much editing belongs in the workflow.",
+      "ctaLabel": "Ask About Monthly Content",
+      "booking": "inquiry",
+      "priced": false,
+      "approval": "approved",
+      "note": "James, Wednesday implementation pass (OWNER_WEDNESDAY_IMPLEMENTATION_2026-09-30.md, item 4): the third Creator option shows no fixed price and no fixed monthly deliverables; it routes to a scoped inquiry. Replaces the former $999/month Recording + editing card."
+    }
+  ],
+  "commercialAddOns": [
+    {
+      "id": "cp-aerial",
+      "name": "Aerial photography",
+      "price": "+$300",
+      "detail": "FAA Part 107 certified pilot; subject to airspace and site restrictions.",
+      "approval": "approved"
+    },
+    {
+      "id": "cp-twilight",
+      "name": "Twilight photography",
+      "price": "+$500",
+      "detail": "Architectural lighting, storefront glow and elevated curb appeal.",
+      "approval": "approved"
+    },
+    {
+      "id": "cp-video",
+      "name": "Property video",
+      "price": "$850+",
+      "detail": "A 60 to 90 second cinematic property film. Scope and complexity may affect pricing.",
+      "approval": "approved"
+    },
+    {
+      "id": "cp-staging",
+      "name": "Virtual staging",
+      "price": "$150+ per image",
+      "detail": "Helps prospects visualize vacant or unfinished commercial spaces.",
+      "approval": "approved"
+    }
+  ],
+  "commercialPortfolio": {
+    "heading": "Multi-property work",
+    "text": "Have multiple locations or properties? Send us the scope and expected schedule. We'll build pricing around the actual production requirements and confirmed volume.",
+    "ctaLabel": "Send Project Brief",
+    "custom": "Large developments, hospitality, construction progress, acquisition documentation and complex multi-property assignments can be tailored to the asset and its marketing objective.",
+    "fine": "Pricing effective 2026. Travel, extensive staging, specialty retouching, permits and third-party licensing may be additional.",
+    "lede": "Professional media built to help owners, operators and brokers market spaces, showcase improvements, support leasing efforts and present commercial assets at their best.",
+    "approval": "approved",
+    "_note": "James, Sep 30 2026 (Wednesday pass, item 6): no public portfolio or volume discounts. Confirmed volume may justify custom pricing after a brief; promised volume does not earn a public discount. The former 1–4 / 5–9 / 10–19 / 20+ discount tiers are removed."
+  },
+  "_commercialSource": "James, Sep 28 2026: Commercial Property Media price sheet (sent in chat), approved for the site. Pricing release for production still follows pricing.json releaseApproved.",
+  "monthlyFootnote": "*Each package includes a guaranteed on site shoot duration. Final deliverables and raw footage output are estimated based on that shoot time and the creative requirements discussed. Additional deliverables or extended footage needs may incur added costs.",
+  "_monthlySource": "James, Sep 28 2026: Monthly Content Packages PDF (page 1 real estate agents, page 2 B2B). Prices, contract prices, descriptions, inclusions, add-on and footnote are his wording; bullets are shown in sentence case, and 'businesses exposure' reads 'business's exposure' (grammar only, flagged to James). Public pricing release still follows pricing.json releaseApproved."
+}

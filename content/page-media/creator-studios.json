@@ -1,0 +1,65 @@
+{
+  "spaceReel": {
+    "media": "cs-demo-reel-silent",
+    "label": "LI Creator Studios demo reel: podcast and on-camera sessions recorded in the studio (no sound)"
+  },
+  "openingExamples": [
+    {
+      "media": "oct15-short-cc-ep-20-clip-7",
+      "label": "Champagne Confidential Podcast"
+    },
+    {
+      "media": "cs-noah-knows-short",
+      "label": "Noah Knows Podcast"
+    },
+    {
+      "media": "cs-ifcu-clip",
+      "label": "Island Federal podcast short"
+    }
+  ],
+  "sessionContent": {
+    "media": "cs-ph-solo-couch"
+  },
+  "formatShort": {
+    "media": "oct15-cl-podcast-ep-16-shorts-2-1"
+  },
+  "formatPodcasts": {
+    "media": "cs-ph-cc-onsite"
+  },
+  "formatMulticam": {
+    "media": "cs-ph-hedgestone-switch"
+  },
+  "formatPlanned": {
+    "media": "creator-still"
+  },
+  "_about": "Chosen in the dashboard under Page Media. Each section takes a library photo or film by its id, or a photo file with its description. The build checks every choice; see src/lib/page-media-core.js.",
+  "sessionPodcast": {
+    "media": "cs-ph-island-federal"
+  },
+  "conversations": [
+    {
+      "media": "cs-ph-dan-dan-conversation"
+    },
+    {
+      "media": "cs-ph-determined-society"
+    },
+    {
+      "media": "ph-network-effect"
+    }
+  ],
+  "formatSolo": {
+    "media": "cs-ph-solo-bts"
+  },
+  "sessionMonthly": {
+    "media": "cs-ph-cc-ep20"
+  },
+  "formatLongform": {
+    "media": "ph-noah-knows"
+  },
+  "sessionOther": {
+    "media": "cs-ph-solo-couch"
+  },
+  "hero": {
+    "media": "cs-demo-reel"
+  }
+}

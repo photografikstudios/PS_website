@@ -1,0 +1,55 @@
+{
+  "id": "evolution-unlimited-landscape-project-overview",
+  "type": "video",
+  "title": "Evolution Unlimited: landscape project overview",
+  "project": "evolution-unlimited",
+  "client": "Evolution Unlimited",
+  "category": "commercial",
+  "service": [
+    "video"
+  ],
+  "drive": "https://drive.google.com/file/d/1WviIRA6Rh9QVzMVrr8LKV7GUoG1XFzZg/view",
+  "orientation": "vertical",
+  "rights": "approved",
+  "published": true,
+  "featured": false,
+  "dialogue": true,
+  "captions": "/captions/evolution-unlimited-landscape-project-overview.vtt",
+  "captionsStatus": "approved",
+  "packageIds": [],
+  "capturedYear": null,
+  "sortPriority": 0,
+  "order": 2407,
+  "libraryFolder": "Evolution Unlimited",
+  "tags": [
+    "film",
+    "landscape",
+    "on camera",
+    "reel"
+  ],
+  "posterTime": 4,
+  "import": {
+    "state": "ready",
+    "at": "2026-10-19T13:33:31.224Z",
+    "message": "Imported from Google Drive (1080×1920, 20 s). The original stays in Drive."
+  },
+  "_rights": "Owner supplied and approved for site use. Original stays in the client folder in Google Drive. Caption review evidence is recorded separately in captionReview.",
+  "src": "/v/evolution-unlimited-landscape-project-overview.mp4",
+  "poster": "/v/evolution-unlimited-landscape-project-overview.webp",
+  "duration": 20,
+  "source": "drive",
+  "transcript": "We're on our Shoreham project today. We've been here for two days. It's a complete rip out and reinstall of this house. We've planted well over 70 different plants here. Anything ranging from Kousa dogwoods for more upright coverage, to boxwoods, to accent planting, such as Japanese forest grasses, hydrangeas, things of that nature.",
+  "captionReview": {
+    "reviewedBy": "Codex",
+    "checkedAt": "2026-11-10",
+    "basis": "Compared small.en and medium.en local transcriptions and word timestamps; corrected source spellings; split long cues for phone reading. Machine-assisted editorial review, not independent human listening.",
+    "ownerConfirmation": "Shoreham confirmed by James on November 10, 2026.",
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/cornus-kousa/",
+      "https://sampson.ces.ncsu.edu/news/crape-myrtles/"
+    ],
+    "approvalConfirmedBy": "James Calandrino",
+    "approvalConfirmedAt": "2026-11-14",
+    "approvalBasis": "James confirmed these video captions were previously viewed and approved by QC. This records that approval; no new caption wording or independent listening is claimed."
+  }
+}

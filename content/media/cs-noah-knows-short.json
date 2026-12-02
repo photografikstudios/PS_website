@@ -1,0 +1,45 @@
+{
+  "id": "cs-noah-knows-short",
+  "type": "video",
+  "project": "creator-studios",
+  "title": "Noah Knows podcast",
+  "service": [
+    "video",
+    "studio"
+  ],
+  "category": "creator-studios",
+  "orientation": "vertical",
+  "src": "/v/cs-noah-knows-short.mp4",
+  "poster": "/v/cs-noah-knows-short.webp",
+  "duration": 86,
+  "dialogue": true,
+  "captions": "burned-in",
+  "transcript": null,
+  "featured": false,
+  "rights": "approved",
+  "alt": null,
+  "location": null,
+  "client": null,
+  "source": "drive",
+  "published": true,
+  "packageIds": [],
+  "capturedYear": null,
+  "sortPriority": 0,
+  "_locationNote": "Frames show the same kitchen-island set as the Episode 10 stills; the Drive notes say LI Creator Studios, but the location is not verified. Label withheld until James confirms.",
+  "captionsStatus": "approved",
+  "openCaptions": true,
+  "_openCaptionsNote": "Animated word-by-word captions are part of the supplied video and remain visible while muted. Use the embedded captions without a duplicate machine-draft WebVTT track.",
+  "order": 200,
+  "replacement": {
+    "status": "retained",
+    "decidedBy": "James, November 10, 2026: \"we can keep it on all of those places\"",
+    "note": "Keep the current clip on Home Selected Work, Creator Studios opening examples, and Studio Sessions. Supersedes the October 13 replacement hold."
+  },
+  "focal": "upper-third",
+  "captionReview": {
+    "basis": "Owner approval of existing visible reel captions on October 13, followed by explicit decision to retain this clip in all three current placements on November 10, 2026.",
+    "approvedBy": "James",
+    "checkedAt": "2026-11-10",
+    "note": "Burned-in words verified in the sampled frame. This is owner approval, not a claim of an independent word-for-word listening audit. The older machine WebVTT stays archived but is not served as an approved alternative track."
+  }
+}
