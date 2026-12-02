@@ -1792,6 +1792,25 @@ await check('Service chooser keeps a reachable close control after scrolling to 
   }
 });
 
+await check('Home defers distant sections and restores them for scrolling and keyboard access', async () => {
+  for (const width of [390, 1440]) {
+    const p = await newPage({ width, height: 844 }, { reducedMotion: 'reduce' });
+    try {
+      await p.goto(base + '/');
+      const section = p.locator('.home-pkgs');
+      const heading = section.locator('h2');
+      assert(await heading.evaluate((el) => !el.checkVisibility({ contentVisibilityAuto: true })), `${width}px: distant package content is not rendered at first`);
+      await heading.scrollIntoViewIfNeeded();
+      await p.waitForFunction(() => document.querySelector('.home-pkgs h2').checkVisibility({ contentVisibilityAuto: true }));
+      assert(await heading.isVisible(), `${width}px: heading renders when approached`);
+      const link = section.locator('a[href="/real-estate/pricing"]');
+      await link.focus();
+      assert(await link.evaluate((el) => el === document.activeElement), `${width}px: pricing link receives keyboard focus`);
+      assert(p.errors.length === 0, p.errors.join(','));
+    } finally { await p.context().close(); }
+  }
+});
+
 // Reproduce the load-before-paint ordering seen in the mobile PageSpeed trace. Hold only the paint signal;
 // media requests still use the usual local fixture and every other observer keeps its native behavior.
 await check('mobile ambient loading waits for first contentful paint even when load fires first', async () => {
