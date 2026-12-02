@@ -1407,3 +1407,9 @@ video[data-media-layout="natural"] { height: auto; }
 .partner-hero__photos:not(:has(.partner-hero__detail)) { grid-template-columns: 1fr; grid-template-rows: 1fr; }
 .partner-hero__photos:has(.partner-hero__detail):not(:has(.partner-hero__detail ~ .partner-hero__detail)) .partner-hero__detail { grid-column: 1 / -1; grid-row: 2; }
 @media (max-width: 599px) { .partner-hero__photos:has(.partner-hero__detail):not(:has(.partner-hero__detail ~ .partner-hero__detail)) .partner-hero__detail { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 10; } }
+
+/* Paint phone hero stills immediately; keep entrance animation on larger screens. */
+@media (max-width: 700px) {
+  .js .hero__media img, .js .page-hero__media img,
+  .js .hero__media .ambient { animation: none; }
+}
