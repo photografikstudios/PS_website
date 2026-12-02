@@ -410,14 +410,15 @@ test('GA4: native tag waits for the rendered hero, loads once, and has failure/e
   const tag = ga4Tag(site, false);
   assert.match(tag, /rel="preload" as="script" fetchpriority="low"/);
   const boot = tag.match(/<script>([\s\S]*?)<\/script>/)[1];
-  const fixture = () => {
+  const fixture = ({ waitPaint = false } = {}) => {
     const appended = [], frames = [], events = {}, timers = new Map();
-    let fontsDone, imageDone;
+    let fontsDone, imageDone, paintCallback;
     const fonts = new Promise((resolve) => { fontsDone = resolve; });
     const image = new Promise((resolve) => { imageDone = resolve; });
     const sandbox = { Promise, Date, document: { readyState: 'loading', fonts: { ready: fonts }, querySelector: () => ({ decode: () => image }), createElement: () => ({}), head: { appendChild: (s) => appended.push(s) }, addEventListener: (n, fn) => { events[n] = fn; } }, addEventListener: (n, fn) => { events[n] = fn; }, requestAnimationFrame: (fn) => frames.push(fn), setTimeout: (fn) => { timers.set(1, fn); return 1; }, clearTimeout: (id) => timers.delete(id) };
+    if (waitPaint) { sandbox.performance = { getEntriesByType: () => [] }; sandbox.PerformanceObserver = class { static supportedEntryTypes = ['paint']; constructor(callback) { paintCallback = callback; } observe() {} disconnect() {} }; }
     sandbox.window = sandbox; runInNewContext(boot, sandbox);
-    return { sandbox, appended, frames, events, timers, fontsDone, imageDone };
+    return { sandbox, appended, frames, events, timers, fontsDone, imageDone, firstPaint: () => paintCallback({ getEntries: () => [{ name: 'first-contentful-paint' }] }) };
   };
   const f = fixture();
   assert.equal(f.sandbox.dataLayer.filter((a) => a[0] === 'config').length, 1, 'one landing configuration, queued immediately');
@@ -431,6 +432,12 @@ test('GA4: native tag waits for the rendered hero, loads once, and has failure/e
   assert.equal(f.appended[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-BT3BZQBFS5');
   f.events.pagehide(); assert.equal(f.appended.length, 1, 'exit cannot duplicate the loader');
   assert.equal(f.timers.size, 0, 'watchdog cleared after normal start');
+  const held = fixture({ waitPaint: true }); held.events.DOMContentLoaded(); held.fontsDone(); held.imageDone();
+  await new Promise(setImmediate);
+  assert.equal(held.frames.length, 0, 'fonts/decoding alone cannot trigger Analytics before actual paint');
+  assert.equal(held.appended.length, 0);
+  held.firstPaint(); held.frames.shift()(); held.frames.shift()();
+  assert.equal(held.appended.length, 1, 'a real paint releases the loader');
   for (const exit of ['pagehide', 'watchdog']) {
     const g = fixture();
     if (exit === 'pagehide') g.events.pagehide(); else g.timers.get(1)();
