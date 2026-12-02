@@ -31,6 +31,16 @@ export function layout(ctx, { route, body, seo, jsonLd, scripts = [], dark = fal
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('js')</script>
+<script>
+performance.mark('render-probe-head-' + document.visibilityState);
+addEventListener('visibilitychange', () => performance.mark('render-probe-visibility-' + document.visibilityState));
+addEventListener('DOMContentLoaded', () => {
+  performance.mark('render-probe-dom-' + document.fonts.status);
+  document.fonts.ready.then(() => performance.mark('render-probe-fonts-ready'));
+});
+addEventListener('load', () => performance.mark('render-probe-load-' + document.visibilityState));
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(seo.title)}</title>
 <meta name="description" content="${esc(seo.description)}">
