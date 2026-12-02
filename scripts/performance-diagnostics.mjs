@@ -11,7 +11,7 @@ if (process.env.VERCEL_ENV === 'production') {
   const afterFrame = home.replace(video, v => '<script type="application/json" data-ambient-template>' + JSON.stringify(v).replaceAll('<', String.fromCharCode(92) + 'u003c') + '</script>').replace(/src="\/assets\/site\.js\?v=[^"]+"/, 'src="/_performance/site-after-frame.js"');
   const gaPair = /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-BT3BZQBFS5"><\/script>\s*<script>[\s\S]*?<\/script>/;
   const boot = readFileSync('static/_performance/partytown/snippet.txt', 'utf8');
-  const workerTag = '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}</script><script>' + boot + '</script><script type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-BT3BZQBFS5"></script><script type="text/partytown">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-BT3BZQBFS5");</script>';
+  const workerTag = '<script>' + boot + '</script><script type="text/partytown">window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag("js",new Date());window.gtag("config","G-BT3BZQBFS5");</script><script type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-BT3BZQBFS5"></script>';
   if (!gaPair.test(home)) throw new Error('Original analytics pair did not match');
   const workerPage = home.replace(gaPair, workerTag);
   const dir = 'dist/_performance'; mkdirSync(dir, { recursive: true });
