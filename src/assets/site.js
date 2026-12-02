@@ -233,13 +233,12 @@ try { if (localStorage.getItem('pgk-motion') === 'off') motionOff = true; } catc
 // ambient video together.
 const toggleBtns = [...document.querySelectorAll('[data-motion-toggle]')];
 const inView = new WeakMap();
-// Phones: ambient loops (the hero included) start after the page has loaded, so the poster frame, text and fonts
-// win the first paint (James/Codex, Sep 28 2026: reversible preview optimization for Home mobile LCP).
+// On phones, give the poster, text and fonts priority over ambient video downloads.
 const phone = matchMedia('(max-width: 700px)');
 let pageLoaded = document.readyState === 'complete';
 addEventListener('load', () => { pageLoaded = true; setTimeout(() => ambients.forEach(syncAmbient), 0); }, { once: true });
-// Phones also wait for the page's first contentful paint, so the poster is on screen before any loop starts loading
-// (Claude, Dec 2 2026: controlled preview experiment; Google's mobile traces paint only after the post-load film start).
+// The load event can precede the first paint. Wait for both before starting a phone loop;
+// otherwise the video download and decoding can compete with the still frame that should appear first.
 let firstPainted = false;
 const afterFirstPaint = () => { if (firstPainted) return; firstPainted = true; setTimeout(() => ambients.forEach(syncAmbient), 0); };
 if (performance.getEntriesByType?.('paint').some((e) => e.name === 'first-contentful-paint')) firstPainted = true;

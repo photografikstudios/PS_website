@@ -1792,6 +1792,34 @@ await check('Service chooser keeps a reachable close control after scrolling to 
   }
 });
 
+// Reproduce the load-before-paint ordering seen in the mobile PageSpeed trace. Hold only the paint signal;
+// media requests still use the usual local fixture and every other observer keeps its native behavior.
+await check('mobile ambient loading waits for first contentful paint even when load fires first', async () => {
+  const p = await newPage({ width: 390, height: 844 });
+  await p.addInitScript(() => {
+    window.__ambientPlays = 0;
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { if (this.matches('[data-ambient]')) window.__ambientPlays++; return play.call(this); };
+    const entries = performance.getEntriesByType.bind(performance);
+    performance.getEntriesByType = (type) => type === 'paint' ? [] : entries(type);
+    const NativeObserver = PerformanceObserver, waiting = new Set();
+    window.PerformanceObserver = class extends NativeObserver {
+      constructor(callback) { super(callback); this.callback = callback; }
+      observe(options) { if (options?.type === 'paint') waiting.add(this); else super.observe(options); }
+      disconnect() { waiting.delete(this); super.disconnect(); }
+    };
+    window.__releaseFirstPaint = () => [...waiting].forEach((o) => o.callback({ getEntries: () => [{ name: 'first-contentful-paint' }] }));
+  });
+  try {
+    await p.goto(base + '/', { waitUntil: 'load' });
+    await p.waitForTimeout(300);
+    assert(await p.evaluate(() => document.readyState === 'complete' && window.__ambientPlays === 0 && document.querySelector('.hero__video').preload === 'none'), 'phone video must not load before the first paint signal');
+    await p.evaluate(() => window.__releaseFirstPaint());
+    await p.waitForFunction(() => window.__ambientPlays > 0 && document.querySelector('.hero__video').preload === 'auto');
+    assert(p.errors.length === 0, p.errors.join(','));
+  } finally { await p.context().close(); }
+});
+
 // James, Sep 28 2026 page review.
 await check('James Sep 28: pricing four across, Most Popular, package loops; RE image-led, no tile captions; no counts; Agent split; phone hero waits for load', async () => {
   const p = await newPage({ width: 1280, height: 900 });
