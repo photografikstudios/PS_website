@@ -13,10 +13,13 @@ if (process.env.VERCEL_ENV === 'production') {
   const boot = readFileSync('static/_performance/partytown/snippet.txt', 'utf8');
   const workerTag = '<script>' + boot + '</script><script type="text/partytown">window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag("js",new Date());window.gtag("config","G-BT3BZQBFS5");</script><script type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-BT3BZQBFS5"></script>';
   if (!gaPair.test(home)) throw new Error('Original analytics pair did not match');
+  const renderFirstTag = readFileSync('static/_performance/render-first-ga.txt','utf8');
+  const renderFirst = home.replace(gaPair,renderFirstTag);
+  const phoneRenderFirst = afterFrame.replace('site-after-frame.js','site-ondemand.js').replace(gaPair,renderFirstTag);
   const workerPage = home.replace(gaPair, workerTag);
   const dir = 'dist/_performance'; mkdirSync(dir, { recursive: true });
-  for (const [name, html] of [['phone-play', afterFrame.replace('site-after-frame.js','site-ondemand.js').replace('</head>','<style>@media(max-width:700px){.hero .motion-toggle__label,.page-hero .motion-toggle__label{position:static;width:auto;height:auto;clip:auto}}</style></head>')], ['after-frame', afterFrame], ['worker-ga', workerPage], ['control', home], ['without-google-library', home.replace(tag, '')], ['poster-layer-only', home.replace(video, '')], ['paint-layer', home.replace('</head>', paintLayer + '</head>')], ['source-late', home.replace(video, v => v.replace(/<source src=/g, '<source data-src=')).replace('</head>', sourceLate + '</head>')], ['template-late', home.replace(video, v => '<template data-ambient-template>' + v + '</template>').replace(/src="\/assets\/site\.js\?v=[^"]+"/, 'src="/_performance/site-template.js"')]]) {
+  for (const [name, html] of [['render-first-ga',renderFirst],['phone-play-render-first-ga',phoneRenderFirst],['phone-play', afterFrame.replace('site-after-frame.js','site-ondemand.js').replace('</head>','<style>@media(max-width:700px){.hero .motion-toggle__label,.page-hero .motion-toggle__label{position:static;width:auto;height:auto;clip:auto}}</style></head>')], ['after-frame', afterFrame], ['worker-ga', workerPage], ['control', home], ['without-google-library', home.replace(tag, '')], ['poster-layer-only', home.replace(video, '')], ['paint-layer', home.replace('</head>', paintLayer + '</head>')], ['source-late', home.replace(video, v => v.replace(/<source src=/g, '<source data-src=')).replace('</head>', sourceLate + '</head>')], ['template-late', home.replace(video, v => '<template data-ambient-template>' + v + '</template>').replace(/src="\/assets\/site\.js\?v=[^"]+"/, 'src="/_performance/site-template.js"')]]) {
     writeFileSync(`${dir}/${name}.html`, html.replace('</head>', '<meta name="robots" content="noindex,nofollow">\n</head>'));
   }
-  console.log('Prepared nine temporary, noindex public-origin diagnostics; root page unchanged.');
+  console.log('Prepared eleven temporary, noindex public-origin diagnostics; root page unchanged.');
 }
