@@ -1407,3 +1407,6 @@ video[data-media-layout="natural"] { height: auto; }
 .partner-hero__photos:not(:has(.partner-hero__detail)) { grid-template-columns: 1fr; grid-template-rows: 1fr; }
 .partner-hero__photos:has(.partner-hero__detail):not(:has(.partner-hero__detail ~ .partner-hero__detail)) .partner-hero__detail { grid-column: 1 / -1; grid-row: 2; }
 @media (max-width: 599px) { .partner-hero__photos:has(.partner-hero__detail):not(:has(.partner-hero__detail ~ .partner-hero__detail)) .partner-hero__detail { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 10; } }
+
+/* Defer work for Home sections far below the viewport; retain their place for scrolling. */
+main > .hero ~ .section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
