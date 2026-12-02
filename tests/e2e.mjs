@@ -1792,6 +1792,60 @@ await check('Service chooser keeps a reachable close control after scrolling to 
   }
 });
 
+await check('Home defers distant sections and restores them for scrolling and keyboard access', async () => {
+  for (const width of [390, 1440]) {
+    const p = await newPage({ width, height: 844 }, { reducedMotion: 'reduce' });
+    try {
+      await p.goto(base + '/');
+      const section = p.locator('.home-pkgs');
+      const heading = section.locator('h2');
+      assert(await heading.evaluate((el) => !el.checkVisibility({ contentVisibilityAuto: true })), `${width}px: distant package content is not rendered at first`);
+      await heading.scrollIntoViewIfNeeded();
+      await p.waitForFunction(() => document.querySelector('.home-pkgs h2').checkVisibility({ contentVisibilityAuto: true }));
+      assert(await heading.isVisible(), `${width}px: heading renders when approached`);
+      const link = section.locator('a[href="/real-estate/pricing"]');
+      await link.focus();
+      assert(await link.evaluate((el) => el === document.activeElement), `${width}px: pricing link receives keyboard focus`);
+      // A keyboard focus jump must also reveal content that has not been scrolled into view yet.
+      await p.goto(base + '/');
+      await p.locator('.home-pkgs a[href="/real-estate/pricing"]').focus();
+      await p.waitForFunction(() => {
+        const el = document.activeElement, r = el.getBoundingClientRect();
+        return el.matches('.home-pkgs a') && el.checkVisibility({ contentVisibilityAuto: true }) && r.top < innerHeight && r.bottom > 0;
+      });
+      assert(p.errors.length === 0, p.errors.join(','));
+    } finally { await p.context().close(); }
+  }
+});
+
+// Reproduce the load-before-paint ordering seen in the mobile PageSpeed trace. Hold only the paint signal;
+// media requests still use the usual local fixture and every other observer keeps its native behavior.
+await check('mobile ambient loading waits for first contentful paint even when load fires first', async () => {
+  const p = await newPage({ width: 390, height: 844 });
+  await p.addInitScript(() => {
+    window.__ambientPlays = 0;
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { if (this.matches('[data-ambient]')) window.__ambientPlays++; return play.call(this); };
+    const entries = performance.getEntriesByType.bind(performance);
+    performance.getEntriesByType = (type) => type === 'paint' ? [] : entries(type);
+    const NativeObserver = PerformanceObserver, waiting = new Set();
+    window.PerformanceObserver = class extends NativeObserver {
+      constructor(callback) { super(callback); this.callback = callback; }
+      observe(options) { if (options?.type === 'paint') waiting.add(this); else super.observe(options); }
+      disconnect() { waiting.delete(this); super.disconnect(); }
+    };
+    window.__releaseFirstPaint = () => [...waiting].forEach((o) => o.callback({ getEntries: () => [{ name: 'first-contentful-paint' }] }));
+  });
+  try {
+    await p.goto(base + '/', { waitUntil: 'load' });
+    await p.waitForTimeout(300);
+    assert(await p.evaluate(() => document.readyState === 'complete' && window.__ambientPlays === 0 && document.querySelector('.hero__video').preload === 'none'), 'phone video must not load before the first paint signal');
+    await p.evaluate(() => window.__releaseFirstPaint());
+    await p.waitForFunction(() => window.__ambientPlays > 0 && document.querySelector('.hero__video').preload === 'auto');
+    assert(p.errors.length === 0, p.errors.join(','));
+  } finally { await p.context().close(); }
+});
+
 // James, Sep 28 2026 page review.
 await check('James Sep 28: pricing four across, Most Popular, package loops; RE image-led, no tile captions; no counts; Agent split; phone hero waits for load', async () => {
   const p = await newPage({ width: 1280, height: 900 });
@@ -1831,12 +1885,15 @@ await check('James Sep 28: pricing four across, Most Popular, package loops; RE 
   await p.context().close();
   // Phones: the Home hero loop does not start (or load) before the page load event; afterwards it plays.
   const ph = await newPage({ width: 390, height: 844 });
-  await ph.addInitScript(() => { window.__heroPlayBeforeLoad = false; const orig = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (document.readyState !== 'complete' && this.classList.contains('hero__video')) window.__heroPlayBeforeLoad = true; return orig.call(this); }; });
+  await ph.addInitScript(() => { window.__heroPlayBeforeLoad = false; const orig = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (document.readyState !== 'complete' && this.classList.contains('hero__video')) window.__heroPlayBeforeLoad = true; if (this.classList.contains('hero__video') && window.__heroPlayAt === undefined) window.__heroPlayAt = performance.now(); return orig.call(this); }; });
   await ph.goto(base + '/', { waitUntil: 'load' });
   await ph.waitForTimeout(600);
   const served = (await (await fetch(base + '/')).text()).match(/<video class="ambient hero__video"[^>]*>/)[0];
   const hero = await ph.evaluate(() => { const v = document.querySelector('.hero__video'); const im = document.querySelector('.hero-still img'); return [window.__heroPlayBeforeLoad, v.preload, im.currentSrc.endsWith('/images/hero/waterfront-residence-cinematic-film-phone.webp')]; });
   assert(/preload="none"/.test(served) && hero[0] === false && hero[1] === 'auto' && hero[2], 'phone hero deferred until load, then started: ' + hero + ' ' + served);
+  // Dec 2 2026 experiment: the phone loop also waits for the first contentful paint.
+  const heroOrder = await ph.evaluate(() => ({ fcp: performance.getEntriesByType('paint').find((e) => e.name === 'first-contentful-paint')?.startTime, play: window.__heroPlayAt }));
+  assert(heroOrder.fcp !== undefined && heroOrder.play !== undefined && heroOrder.play >= heroOrder.fcp, 'phone hero starts only after first contentful paint: ' + JSON.stringify(heroOrder));
   await ph.context().close();
 });
 
