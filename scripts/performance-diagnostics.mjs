@@ -5,9 +5,11 @@ if (process.env.VERCEL_ENV === 'production') {
   const tag = /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-BT3BZQBFS5"><\/script>/;
   const video = /<video class="ambient hero__video"[\s\S]*?<\/video>/;
   if (!tag.test(home) || !video.test(home)) throw new Error('Performance diagnostic source did not match the live layout');
+  const paintLayer = `<style>@media(max-width:700px){.js:not(.has-first-paint) .hero__media video.hero__video,.js:not(.has-first-paint) .page-hero__media video.hero__video{display:none}}</style>
+<script>(function(){function ready(){document.documentElement.classList.add('has-first-paint')}if(performance.getEntriesByType('paint').some(e=>e.name==='first-contentful-paint'))ready();else if(window.PerformanceObserver&&PerformanceObserver.supportedEntryTypes.includes('paint')){const o=new PerformanceObserver(l=>{if(l.getEntries().some(e=>e.name==='first-contentful-paint')){o.disconnect();ready()}});o.observe({type:'paint',buffered:true})}else requestAnimationFrame(()=>requestAnimationFrame(ready))})();</script>`;
   const dir = 'dist/_performance'; mkdirSync(dir, { recursive: true });
-  for (const [name, html] of [['control', home], ['without-google-library', home.replace(tag, '')], ['poster-layer-only', home.replace(video, '')]]) {
+  for (const [name, html] of [['control', home], ['without-google-library', home.replace(tag, '')], ['poster-layer-only', home.replace(video, '')], ['paint-layer', home.replace('</head>', paintLayer + '</head>')]]) {
     writeFileSync(`${dir}/${name}.html`, html.replace('</head>', '<meta name="robots" content="noindex,nofollow">\n</head>'));
   }
-  console.log('Prepared three temporary, noindex public-origin diagnostics; root page unchanged.');
+  console.log('Prepared four temporary, noindex public-origin diagnostics; root page unchanged.');
 }
