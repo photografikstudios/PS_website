@@ -28,5 +28,8 @@
     "test:media-sizing": "node tests/media-sizing.mjs",
     "test:media-focus": "node tests/media-focus.mjs",
     "test:sections": "node tests/sections.mjs"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
   }
 }
