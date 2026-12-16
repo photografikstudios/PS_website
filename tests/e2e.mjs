@@ -402,19 +402,15 @@ await check('podcast-omit variant: pending replacements omitted, retained Noah p
   await p.context().close();
 });
 
-// James, Oct 13 2026: GA4 on the existing stream. Review previews send nothing unless ?ga_debug=1 (then debug_mode +
-// traffic_type internal). No form personal data reaches GA; a failed send is a draft, never inquiry_submit.
-await check('GA4: review preview silent by default; opt-in debug hits carry no personal data and truthful inquiry events', async () => {
-  const quiet = await newPage();
-  const gaReq = []; quiet.on('request', (r) => { if (/google-analytics|googletagmanager/.test(r.url())) gaReq.push(r.url()); });
-  await quiet.goto(base + '/contact');
-  assert(await quiet.evaluate(() => typeof window.gtag) === 'undefined' && gaReq.length === 0, 'no GA on a review preview by default');
-  await quiet.context().close();
+// The preview stays silent even with the former debug flag. A local recorder checks the event payload.
+await check('GA4: preview stays silent and the unsent draft event carries no personal data', async () => {
   const p = await newPage();
-  await p.route(/googletagmanager\.com|google-analytics\.com/, (r) => r.abort()); // never send test hits from CI
+  const gaReq = [];
+  p.on('request', r => { if (/google-analytics|googletagmanager/.test(r.url())) gaReq.push(r.url()); });
+  await p.route(/googletagmanager\.com|google-analytics\.com/, r => r.abort());
   await p.goto(base + '/contact?ga_debug=1');
-  const cfg = await p.evaluate(() => (window.dataLayer || []).filter((a) => a && a[0] === 'config').map((a) => [a[1], a[2]]));
-  assert(cfg.length === 1 && cfg[0][0] === 'G-BT3BZQBFS5' && cfg[0][1].debug_mode === true && cfg[0][1].traffic_type === 'internal', 'debug config ' + JSON.stringify(cfg));
+  assert(await p.evaluate(() => typeof window.gtag) === 'undefined' && gaReq.length === 0, 'no GA even with the former preview debug flag');
+  await p.evaluate(() => { window.gtag = function () { window.dataLayer.push(arguments); }; });
   await p.fill('#i-name', 'Pat Privatename');
   await p.fill('#i-email', 'pat.private@example.com');
   await p.selectOption('#i-type', 'other');
@@ -429,6 +425,26 @@ await check('GA4: review preview silent by default; opt-in debug hits carry no p
   assert(names.includes('inquiry_draft_prepared') && !names.includes('inquiry_submit'), 'draft is not a submission: ' + names.join());
   const blob = JSON.stringify(hits);
   assert(!/Privatename|pat\.private|example\.com|555|Secret brief/.test(blob), 'no personal data in GA hits: ' + blob);
+  await p.context().close();
+});
+
+await check('inquiry attribution: accepted brief records the landing page and source without form content', async () => {
+  const p = await newPage();
+  await p.route('**/api/inquiry', request => request.fulfill({ json: { ok: true } }));
+  await p.goto(base + '/real-estate?utm_source=instagram&utm_medium=social');
+  await p.goto(base + '/contact');
+  await p.evaluate(() => { window.gtag = function () { window.dataLayer.push(arguments); }; });
+  await p.fill('#i-name', 'Private Test Name');
+  await p.fill('#i-email', 'test@example.com');
+  await p.selectOption('#i-type', 'other');
+  await p.click('#inquiry button[type=submit]');
+  await p.waitForSelector('#form-done:not([hidden])');
+  const conversions = await p.evaluate(() => window.dataLayer.filter(entry => entry[0] === 'event' && entry[1] === 'inquiry_submit').map(entry => entry[2]));
+  assert(conversions.length === 1, 'exactly one accepted inquiry event');
+  const [conversion] = conversions;
+  assert(conversion.page === '/contact' && conversion.landing_path === '/real-estate' &&
+    conversion.service_path === '/real-estate' && conversion.visit_source === 'instagram', JSON.stringify(conversion));
+  assert(!/Private Test Name|test@example\.com/.test(JSON.stringify(conversion)), 'form values stay out of analytics');
   await p.context().close();
 });
 
