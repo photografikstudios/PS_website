@@ -386,17 +386,16 @@ test('Oct 11 owner photo pack: 26 records traced to a verified original, pinned,
   assert.equal(hits, '', 'excluded property ids appear in: ' + hits);
 });
 
-test('GA4: existing stream in production; review previews only on ?ga_debug=1 as internal debug traffic', async () => {
+test('GA4: existing stream in production; review previews never send analytics', async () => {
   const { ga4Tag } = await import('../src/layout.js');
   assert.equal(site.analytics.ga4MeasurementId, 'G-BT3BZQBFS5', 'existing Photografik stream (James, Oct 13)');
   assert.equal(ga4Tag({ analytics: { ga4MeasurementId: '' } }, false), '', 'no ID, no tag');
   const prod = ga4Tag(site, false);
-  assert.match(prod, /googletagmanager\.com\/gtag\/js\?id=G-BT3BZQBFS5"/);
+  assert.match(prod, /googletagmanager\.com\/gtag\/js\?id=G-BT3BZQBFS5/);
   assert.match(prod, /gtag\('config','G-BT3BZQBFS5'\)/);
   assert.ok(!/debug_mode|traffic_type/.test(prod), 'production hits are normal traffic');
   const review = ga4Tag(site, true);
-  assert.ok(!/<script async src=/.test(review), 'review never loads GA unconditionally');
-  assert.match(review, /ga_debug=1/); assert.match(review, /debug_mode:true,traffic_type:'internal'/);
+  assert.equal(review, '', 'review never loads the live property');
   assert.throws(() => ga4Tag({ analytics: { ga4MeasurementId: 'UA-1234-1' } }, false), /not a GA4 Measurement ID/);
   const js = readFileSync(join(root, 'src/assets/site.js'), 'utf8');
   assert.match(js, /const params = gaParams\(payload\);/, 'event properties are allow-listed');
@@ -408,19 +407,20 @@ test('GA4: native tag waits for the rendered hero, loads once, and has failure/e
   const { runInNewContext } = await import('node:vm');
   const { ga4Tag } = await import('../src/layout.js');
   const tag = ga4Tag(site, false);
-  assert.match(tag, /rel="preload" as="script" fetchpriority="low"/);
+  assert.match(tag, /preload\.fetchPriority='low'/);
   const boot = tag.match(/<script>([\s\S]*?)<\/script>/)[1];
   const fixture = ({ waitPaint = false } = {}) => {
-    const appended = [], frames = [], events = {}, timers = new Map();
+    const appended = [], preloads = [], frames = [], events = {}, timers = new Map();
     let fontsDone, imageDone, paintCallback;
     const fonts = new Promise((resolve) => { fontsDone = resolve; });
     const image = new Promise((resolve) => { imageDone = resolve; });
-    const sandbox = { Promise, Date, document: { readyState: 'loading', fonts: { ready: fonts }, querySelector: () => ({ decode: () => image }), createElement: () => ({}), head: { appendChild: (s) => appended.push(s) }, addEventListener: (n, fn) => { events[n] = fn; } }, addEventListener: (n, fn) => { events[n] = fn; }, requestAnimationFrame: (fn) => frames.push(fn), setTimeout: (fn) => { timers.set(1, fn); return 1; }, clearTimeout: (id) => timers.delete(id) };
+    const sandbox = { Promise, Date, pgkAnalyticsEnabled: true, document: { readyState: 'loading', fonts: { ready: fonts }, querySelector: () => ({ decode: () => image }), createElement: () => ({}), head: { appendChild: (s) => (s.rel === 'preload' ? preloads : appended).push(s) }, addEventListener: (n, fn) => { events[n] = fn; } }, addEventListener: (n, fn) => { events[n] = fn; }, requestAnimationFrame: (fn) => frames.push(fn), setTimeout: (fn) => { timers.set(1, fn); return 1; }, clearTimeout: (id) => timers.delete(id) };
     if (waitPaint) { sandbox.performance = { getEntriesByType: () => [] }; sandbox.PerformanceObserver = class { static supportedEntryTypes = ['paint']; constructor(callback) { paintCallback = callback; } observe() {} disconnect() {} }; }
     sandbox.window = sandbox; runInNewContext(boot, sandbox);
-    return { sandbox, appended, frames, events, timers, fontsDone, imageDone, firstPaint: () => paintCallback({ getEntries: () => [{ name: 'first-contentful-paint' }] }) };
+    return { sandbox, appended, preloads, frames, events, timers, fontsDone, imageDone, firstPaint: () => paintCallback({ getEntries: () => [{ name: 'first-contentful-paint' }] }) };
   };
   const f = fixture();
+  assert.equal(f.preloads.length, 1);
   assert.equal(f.sandbox.dataLayer.filter((a) => a[0] === 'config').length, 1, 'one landing configuration, queued immediately');
   f.events.DOMContentLoaded();
   assert.equal(f.appended.length, 0, 'no execution while the hero/font work is pending');
@@ -474,18 +474,42 @@ test('booking analytics handoff: fast clicks wait briefly; blocked tags and modi
   }
 });
 
-test('Vercel Web Analytics: public production pages track once; review previews stay silent', async () => {
+test('analytics: test routes, staff, automation, and preview never request production scripts', async () => {
+  const { runInNewContext } = await import('node:vm');
   const { layout } = await import('../src/layout.js');
   const ctx = { site, version: 'analytics-test', pricing: { packages: [], services: [], fixed: [] }, mediaUrl: () => '/test.webp' };
-  for (const route of ['/', '/real-estate/pricing', '/contact']) {
-    const page = { route, body: '<h1>Analytics integration check</h1>', seo: { title: 'Test', description: 'Test' } };
-    const production = layout({ ...ctx, reviewMode: false }, page);
-    assert.equal((production.match(/src="\/_vercel\/insights\/script\.js"/g) || []).length, 1, `${route}: one Vercel loader`);
-    assert.match(production, /<script defer src="\/_vercel\/insights\/script\.js"><\/script>/, 'analytics does not block parsing');
-    assert.match(production, /gtag\('config','G-BT3BZQBFS5'\)/, 'existing Google Analytics remains configured');
-    const review = layout({ ...ctx, reviewMode: true }, page);
-    assert.ok(!review.includes('/_vercel/insights/script.js') && !review.includes('window.va='), `${route}: no preview pageview collection`);
-  }
+  const page = { route: '/contact', body: '<h1>Analytics integration check</h1>', seo: { title: 'Test', description: 'Test' } };
+  const production = layout({ ...ctx, reviewMode: false }, page);
+  const review = layout({ ...ctx, reviewMode: true }, page);
+  const snippets = [...production.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
+  const gate = snippets.find(script => script.includes('function allowAnalytics'));
+  const google = snippets.find(script => script.includes('pgkStartAnalytics'));
+  const vercel = snippets.find(script => script.includes('speed-insights/script.js'));
+  const storage = new Map();
+  const requests = (pathname, search = '', hostname = new URL(site.canonicalOrigin).hostname, webdriver = false) => {
+    const appended = [];
+    const sandbox = {
+      URLSearchParams, location: { hostname, pathname, search }, navigator: { webdriver },
+      localStorage: { setItem: (key, value) => storage.set(key, value), getItem: key => storage.get(key), removeItem: key => storage.delete(key) },
+      addEventListener() {}, setTimeout() {}, document: {
+        readyState: 'loading', addEventListener() {}, createElement: () => ({}),
+        head: { appendChild: node => appended.push(node.src || node.href) },
+      },
+    };
+    sandbox.window = sandbox;
+    for (const script of [gate, google, vercel]) runInNewContext(script, sandbox);
+    return appended;
+  };
+  const expected = ['https://www.googletagmanager.com/gtag/js?id=G-BT3BZQBFS5', '/_vercel/insights/script.js', '/_vercel/speed-insights/script.js'];
+  assert.deepEqual(requests('/contact'), expected);
+  assert.deepEqual(requests('/contact', '', 'staging.photografikstudios.com'), []);
+  assert.deepEqual(requests('/contact', '', undefined, true), []);
+  assert.deepEqual(requests('/_performance/phone-final'), []);
+  assert.deepEqual(requests('/_performance/phone-final', '?analytics_test=1'), []);
+  assert.deepEqual(requests('/contact'), []);
+  assert.deepEqual(requests('/contact', '?analytics_test=0'), expected);
+  assert.deepEqual(requests('/contact', '?ga_debug=1'), []);
+  assert.doesNotMatch(review, /googletagmanager|\/_vercel\/(?:insights|speed-insights)\//);
 });
 
 test('usability: flat fields retain data keys, Film essentials come first, sections and controlled editors', () => {

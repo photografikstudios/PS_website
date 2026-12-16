@@ -17,7 +17,7 @@ export function track(name, props = {}, onSent) {
     window.gtag('event', name, params);
   }
 }
-const GA_KEYS = new Set(['page', 'location', 'package', 'href', 'video', 'tab', 'where', 'filter', 'kind', 'category', 'type', 'pkg', 'seg', 'results', 'shown', 'view', 'options', 'form', 'field', 'item', 'delivery', 'over', 'intent', 'trigger', 'source']);
+const GA_KEYS = new Set(['page', 'location', 'package', 'href', 'video', 'tab', 'where', 'filter', 'kind', 'category', 'type', 'pkg', 'seg', 'results', 'shown', 'view', 'options', 'form', 'field', 'item', 'delivery', 'over', 'intent', 'trigger', 'source', 'landing_path', 'visit_source', 'service_path']);
 export function gaParams(payload, origin = location.origin) {
   const out = {};
   for (const [k, v] of Object.entries(payload)) {

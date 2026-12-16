@@ -1,21 +1,54 @@
 import { esc, attrs, join } from './lib/html.js';
 import { guidanceView } from './lib/guidance-view.js';
 
-// Google Analytics 4 (James, Oct 13 2026; existing stream G-BT3BZQBFS5). Production: loads for every visitor.
-// Review previews: loads only after ?ga_debug=1 in that tab, as debug_mode + traffic_type=internal test traffic.
+// Keep the three vendors behind the same gate, before queuing a page view or requesting a script.
+function allowAnalytics(canonicalHost) {
+  if (location.hostname !== canonicalHost || navigator.webdriver) return false;
+  const query = new URLSearchParams(location.search);
+  const mode = query.get('analytics_test');
+  const test = mode === '1' || query.get('ga_debug') === '1';
+  try {
+    if (test) localStorage.setItem('pgk_analytics_test', '1');
+    else if (mode === '0') localStorage.removeItem('pgk_analytics_test');
+    if (localStorage.getItem('pgk_analytics_test') === '1') return false;
+  } catch {
+    // An explicit test request remains excluded even if browser storage is unavailable.
+  }
+  return !test && !/^\/(?:_performance|admin|dashboard|review|404)(?:[/.]|$)/i.test(location.pathname);
+}
+
+function analyticsGate(site, reviewMode) {
+  if (reviewMode) return '';
+  const host = JSON.stringify(new URL(site.canonicalOrigin).hostname);
+  return `<script>window.pgkAnalyticsEnabled=(${allowAnalytics.toString()})(${host});</script>`;
+}
+
+function vercelAnalyticsTag(reviewMode) {
+  if (reviewMode) return '';
+  return `<script>(function(){
+  if (!window.pgkAnalyticsEnabled) return;
+  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+  window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
+  for (const src of ['/_vercel/insights/script.js','/_vercel/speed-insights/script.js']) {
+    const script=document.createElement('script');
+    script.src=src;
+    document.head.appendChild(script);
+  }
+})();</script>`;
+}
 export const GA4_ID = /^G-[A-Z0-9]{4,16}$/;
 export function ga4Tag(site, reviewMode) {
   const id = site.analytics?.ga4MeasurementId || '';
-  if (!id) return '';
+  if (!id || reviewMode) return '';
   if (!GA4_ID.test(id)) throw new Error(`content/site.json analytics.ga4MeasurementId "${id}" is not a GA4 Measurement ID (G-XXXXXXXXXX)`);
   // Queue the landing immediately, but let the hero still and fonts paint before the tag executes.
-  // Preloading at low priority keeps it available without competing with the high-priority hero image.
-  if (!reviewMode) return `<link rel="preload" as="script" fetchpriority="low" href="https://www.googletagmanager.com/gtag/js?id=${id}">
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${id}');
-(function(){let loaded=false;let watchdog;window.pgkStartAnalytics=function start(){if(loaded)return;loaded=true;clearTimeout(watchdog);const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';s.onload=function(){window.pgkAnalyticsLoaded=true};document.head.appendChild(s)};const start=window.pgkStartAnalytics;function painted(){const frames=()=>requestAnimationFrame(()=>requestAnimationFrame(start));if(typeof performance!=='undefined'&&performance.getEntriesByType('paint').some(e=>e.name==='first-contentful-paint'))frames();else if(window.PerformanceObserver&&PerformanceObserver.supportedEntryTypes?.includes('paint')){const o=new PerformanceObserver(list=>{if(list.getEntries().some(e=>e.name==='first-contentful-paint')){o.disconnect();frames()}});o.observe({type:'paint',buffered:true})}else frames()}function ready(){const im=document.querySelector('.hero-still img');Promise.all([document.fonts?document.fonts.ready:Promise.resolve(),im&&im.decode?im.decode().catch(()=>{}):Promise.resolve()]).then(painted,start)}watchdog=setTimeout(start,4000);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();addEventListener('pointerdown',start,{once:true,capture:true});addEventListener('keydown',start,{once:true,capture:true});addEventListener('pagehide',start,{once:true});})();</script>`;
-  return `<script>(function(){try{if(/[?&]ga_debug=1(&|$)/.test(location.search))sessionStorage.setItem('pgk_ga_debug','1');if(sessionStorage.getItem('pgk_ga_debug')!=='1')return}catch(e){return}
-window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${id}',{debug_mode:true,traffic_type:'internal'});
-var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';document.head.appendChild(s)})();</script>`;
+  return `<script>(function(){
+if (!window.pgkAnalyticsEnabled) return;
+const preload=document.createElement('link');
+preload.rel='preload';preload.as='script';preload.fetchPriority='low';preload.href='https://www.googletagmanager.com/gtag/js?id=${id}';
+document.head.appendChild(preload);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${id}');
+(function(){let loaded=false;let watchdog;window.pgkStartAnalytics=function start(){if(loaded)return;loaded=true;clearTimeout(watchdog);const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';s.onload=function(){window.pgkAnalyticsLoaded=true};document.head.appendChild(s)};const start=window.pgkStartAnalytics;function painted(){const frames=()=>requestAnimationFrame(()=>requestAnimationFrame(start));if(typeof performance!=='undefined'&&performance.getEntriesByType('paint').some(e=>e.name==='first-contentful-paint'))frames();else if(window.PerformanceObserver&&PerformanceObserver.supportedEntryTypes?.includes('paint')){const o=new PerformanceObserver(list=>{if(list.getEntries().some(e=>e.name==='first-contentful-paint')){o.disconnect();frames()}});o.observe({type:'paint',buffered:true})}else frames()}function ready(){const im=document.querySelector('.hero-still img');Promise.all([document.fonts?document.fonts.ready:Promise.resolve(),im&&im.decode?im.decode().catch(()=>{}):Promise.resolve()]).then(painted,start)}watchdog=setTimeout(start,4000);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();addEventListener('pointerdown',start,{once:true,capture:true});addEventListener('keydown',start,{once:true,capture:true});addEventListener('pagehide',start,{once:true});})();})();</script>`;
 }
 
 export function layout(ctx, { route, body, seo, jsonLd, scripts = [], dark = false, overlay = false, ogType = 'website', articleDates = null }) {
@@ -54,6 +87,7 @@ ${(() => { const m = body.match(/<picture class="hero-still"><source media="([^"
 <link rel="preload" href="/assets/fonts/instrument-serif-400-latin-60c06664.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans-latin-aa530716.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=${ctx.version}">
+${analyticsGate(site, reviewMode)}
 ${ga4Tag(site, reviewMode)}
 ${join([].concat(jsonLd || []), (j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`)}
 </head>
@@ -98,8 +132,7 @@ ${guidanceView(ctx, route)}
 <script type="module" src="/assets/site.js?v=${ctx.version}"></script>
 <script type="module" src="/assets/guidance.js?v=${ctx.version}"></script>
 ${join(scripts, (s) => `<script type="module" src="/assets/${s}?v=${ctx.version}"></script>`)}
-${reviewMode ? '' : `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>`}
+${vercelAnalyticsTag(reviewMode)}
 </body>
 </html>`;
 }

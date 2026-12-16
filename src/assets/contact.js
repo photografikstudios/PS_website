@@ -1,6 +1,7 @@
 // Custom inquiry form: validation, server submit, and an email fallback so no inquiry is lost.
 // Shared analytics helper from site.js (not re-imported: a second module instance would double-bind the menu and players).
 import { INQUIRY_LIMITS, inquiryLengthError } from './inquiry-core.js';
+import { cleanVisit } from './guidance-core.js';
 const track = (name, props) => window.pgkTrack?.(name, props);
 
 const form = document.getElementById('inquiry');
@@ -113,7 +114,14 @@ form.addEventListener('submit', async (e) => {
     form.hidden = true;
     const done = document.getElementById('form-done');
     done.hidden = false; done.focus();
-    track('inquiry_submit', { type: data.type, delivery: 'server' });
+    const visit = cleanVisit(data);
+    track('inquiry_submit', {
+      type: data.type,
+      delivery: 'server',
+      landing_path: visit.visitEntry,
+      visit_source: visit.visitSource,
+      service_path: visit.visitContext,
+    });
     return;
   }
   // Fallback: an unsent draft. The visitor chooses to open their email app; nothing is counted as submitted.
