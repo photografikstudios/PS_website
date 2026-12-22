@@ -82,48 +82,14 @@ function summary(data) {
   return lines.join('\n');
 }
 
-const sitekey = form.dataset.turnstileKey;
-const verificationBox = document.getElementById('inquiry-verification');
-let widgetId;
-let token = '';
-let loadingVerification = false;
-
-function loadVerification() {
-  if (!sitekey || widgetId !== undefined || loadingVerification) return;
-  const render = () => {
-    loadingVerification = false;
-    try {
-      widgetId = window.turnstile.render(verificationBox, {
-        sitekey, action: 'inquiry', appearance: 'interaction-only',
-        'response-field': false,
-        callback: value => { token = value; if (errBox.dataset.verification) errBox.hidden = true; },
-        'expired-callback': () => { token = ''; },
-        'error-callback': () => { token = ''; },
-      });
-    } catch { widgetId = undefined; }
-  };
-  if (window.turnstile) { render(); return; }
-  loadingVerification = true;
-  const script = document.createElement('script');
-  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-  script.async = true;
-  script.onload = render;
-  script.onerror = () => { loadingVerification = false; script.remove(); };
-  document.head.append(script);
-}
-
 function showVerificationError(message) {
-  errBox.dataset.verification = 'true';
   errBox.textContent = message;
   errBox.hidden = false;
 }
 
-loadVerification();
-
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   errBox.hidden = true;
-  delete errBox.dataset.verification;
   const invalid = validate();
   if (invalid) {
     errBox.textContent = 'Please fix the highlighted fields.';
@@ -139,12 +105,6 @@ form.addEventListener('submit', async (e) => {
   if (data.website) return; // honeypot
   const btn = form.querySelector('button[type="submit"]');
   if (btn.disabled) return;
-  if (sitekey && !token) {
-    loadVerification();
-    showVerificationError('Please wait for the verification check or complete it if prompted, then send your brief again.');
-    return;
-  }
-  if (sitekey) data.turnstileToken = token;
   btn.disabled = true; btn.textContent = 'Sending…';
   let delivered = false;
   let result;
@@ -159,14 +119,11 @@ form.addEventListener('submit', async (e) => {
   } catch { delivered = false; }
   btn.disabled = false; btn.textContent = 'Send Project Brief';
   if (result?.verification === 'invalid' || result?.verification === 'unavailable') {
-    token = '';
-    if (widgetId !== undefined) window.turnstile.reset(widgetId);
     showVerificationError(result.verification === 'invalid'
-      ? 'Verification expired or could not be confirmed. Complete the check and send again.'
+      ? 'We couldn’t verify this browser. Check that browser protections aren’t blocking the form, then try again.'
       : 'Verification is temporarily unavailable. Your brief is still here. Please try again.');
     return;
   }
-  if (!delivered && widgetId !== undefined) { token = ''; window.turnstile.reset(widgetId); }
   if (delivered) {
     form.hidden = true;
     const done = document.getElementById('form-done');
