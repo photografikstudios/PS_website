@@ -319,9 +319,9 @@ await check('contact: only acknowledged JSON counts as sent; malformed responses
         init.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
       }) : realFetch(url, init);
       const realTimeout = window.setTimeout.bind(window);
-      window.setTimeout = (fn, ms, ...args) => realTimeout(fn, ms === 18000 ? 50 : ms, ...args);
+      window.setTimeout = (fn, ms, ...args) => realTimeout(fn, ms === 19500 ? 50 : ms, ...args);
     });
-    else await p.route('**/api/inquiry', (r) => r.fulfill({ status: 200, contentType: mode === 'html' ? 'text/html' : 'application/json', body: mode === 'html' ? '<html>Sign in</html>' : JSON.stringify({ ok: mode === 'accepted' }) }));
+    else await p.route('**/api/inquiry', (r) => r.fulfill({ status: 200, contentType: mode === 'html' ? 'text/html' : 'application/json', body: mode === 'html' ? '<html>Sign in</html>' : JSON.stringify({ ok: mode === 'accepted', lead: mode === 'accepted' }) }));
     await p.goto(base + '/contact?type=commercial');
     await p.fill('#i-name', 'Test Person'); await p.fill('#i-email', 'test@example.com');
     await p.fill('[name=deliverables]', 'TEST: project brief must survive a failed send');
@@ -430,7 +430,7 @@ await check('GA4: preview stays silent and the unsent draft event carries no per
 
 await check('inquiry attribution: accepted brief records the landing page and source without form content', async () => {
   const p = await newPage();
-  await p.route('**/api/inquiry', request => request.fulfill({ json: { ok: true } }));
+  await p.route('**/api/inquiry', request => request.fulfill({ json: { ok: true, lead: true } }));
   await p.goto(base + '/real-estate?utm_source=instagram&utm_medium=social');
   await p.goto(base + '/contact');
   await p.evaluate(() => { window.gtag = function () { window.dataLayer.push(arguments); }; });
@@ -445,6 +445,50 @@ await check('inquiry attribution: accepted brief records the landing page and so
   assert(conversion.page === '/contact' && conversion.landing_path === '/real-estate' &&
     conversion.service_path === '/real-estate' && conversion.visit_source === 'instagram', JSON.stringify(conversion));
   assert(!/Private Test Name|test@example\.com/.test(JSON.stringify(conversion)), 'form values stay out of analytics');
+  await p.context().close();
+});
+
+await check('inquiry attribution: reviewed sales pitches never send a lead event', async () => {
+  const p = await newPage();
+  await p.route('**/api/inquiry', request => request.fulfill({ status: 202, json: { received: true } }));
+  await p.goto(base + '/contact');
+  await p.evaluate(() => { window.gtag = function () { window.dataLayer.push(arguments); }; });
+  await p.fill('#i-name', 'Example Vendor');
+  await p.fill('#i-email', 'vendor@example.com');
+  await p.selectOption('#i-type', 'other');
+  await p.click('#inquiry button[type=submit]');
+  await p.waitForSelector('#form-done:not([hidden])');
+  assert(await p.evaluate(() => !window.dataLayer?.some(entry => entry[1] === 'inquiry_submit' || entry.event === 'inquiry_submit')), 'reviewed briefs must never become leads');
+  await p.context().close();
+});
+
+await check('contact: verification errors retain the brief and emit no lead', async () => {
+  const p = await newPage();
+  await p.route('**/contact', async route => {
+    const response = await route.fetch();
+    const html = (await response.text()).replace('data-turnstile-key=""', 'data-turnstile-key="fixture"');
+    await route.fulfill({ response, body: html });
+  });
+  await p.route('https://challenges.cloudflare.com/**', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: "window.turnstile={render(el, options){options.callback('fixture-token');return 'fixture';},reset(){}};",
+  }));
+  let payload;
+  await p.route('**/api/inquiry', route => {
+    payload = route.request().postDataJSON();
+    return route.fulfill({ status: 422, json: { ok: false, verification: 'invalid' } });
+  });
+  await p.goto(base + '/contact');
+  await p.fill('#i-name', 'Example Visitor');
+  await p.fill('#i-email', 'visitor@example.com');
+  await p.selectOption('#i-type', 'other');
+  await p.fill('#i-deliverables', 'Please photograph our newly completed remodel.');
+  await p.waitForFunction(() => Boolean(window.turnstile));
+  await p.click('#inquiry button[type=submit]');
+  await p.locator('#form-error').getByText('Verification expired or could not be confirmed.', { exact: false }).waitFor();
+  assert(payload?.turnstileToken === 'fixture-token', 'the widget token reaches server verification');
+  assert(await p.locator('#i-deliverables').inputValue() === 'Please photograph our newly completed remodel.');
+  assert(await p.evaluate(() => !window.dataLayer?.some(entry => entry.event === 'inquiry_submit')));
   await p.context().close();
 });
 

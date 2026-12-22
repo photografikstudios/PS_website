@@ -1634,7 +1634,7 @@ ${splitCta('Let’s talk about <em>who you want to reach.</em>', pmStill(pmv('ab
 </section>
 <section class="section" id="project-inquiry">
   <div class="wrap narrow">${pmExtra(pmv('contact', 'introMedia')) || pmEmpty('contact.introMedia')}
-    <form class="form" id="inquiry" novalidate action="/api/inquiry" method="post">
+    <form class="form" id="inquiry" novalidate action="/api/inquiry" method="post" data-turnstile-key="${esc(process.env.INQUIRY_TURNSTILE_SITE_KEY || '')}">
       <p class="form__req"><span aria-hidden="true">*</span> Required</p>
       <div class="form__grid">
         <div class="field"><label for="i-name">Your name <span aria-hidden="true">*</span></label><input id="i-name" name="name" autocomplete="name" required></div>
@@ -1668,6 +1668,7 @@ ${splitCta('Let’s talk about <em>who you want to reach.</em>', pmStill(pmv('ab
         </details>
         <div class="hp" aria-hidden="true"><label for="i-website">Leave this empty</label><input id="i-website" name="website" tabindex="-1" autocomplete="off"></div>
       </div>
+      <div id="inquiry-verification"></div>
       <p class="form__error" id="form-error" role="alert" hidden></p>
       <button class="btn btn--solid" type="submit">Send Project Brief</button>
       <p class="small muted">A member of the Photografik Studios team will review the brief and follow up about scope, timing and next steps. We use these details only for that. Prefer email? Write to <a href="mailto:${site.email}">${site.email}</a> or call <a href="${site.phoneHref}">${site.phone}</a>.</p>
