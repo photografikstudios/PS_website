@@ -464,29 +464,14 @@ await check('inquiry attribution: reviewed sales pitches never send a lead event
 
 await check('contact: verification errors retain the brief and emit no lead', async () => {
   const p = await newPage();
-  await p.route('**/contact', async route => {
-    const response = await route.fetch();
-    const html = (await response.text()).replace('data-turnstile-key=""', 'data-turnstile-key="fixture"');
-    await route.fulfill({ response, body: html });
-  });
-  await p.route('https://challenges.cloudflare.com/**', route => route.fulfill({
-    contentType: 'application/javascript',
-    body: "window.turnstile={render(el, options){options.callback('fixture-token');return 'fixture';},reset(){}};",
-  }));
-  let payload;
-  await p.route('**/api/inquiry', route => {
-    payload = route.request().postDataJSON();
-    return route.fulfill({ status: 422, json: { ok: false, verification: 'invalid' } });
-  });
+  await p.route('**/api/inquiry', request => request.fulfill({ status: 403, json: { ok: false, verification: 'invalid' } }));
   await p.goto(base + '/contact');
   await p.fill('#i-name', 'Example Visitor');
   await p.fill('#i-email', 'visitor@example.com');
   await p.selectOption('#i-type', 'other');
   await p.fill('#i-deliverables', 'Please photograph our newly completed remodel.');
-  await p.waitForFunction(() => Boolean(window.turnstile));
   await p.click('#inquiry button[type=submit]');
-  await p.locator('#form-error').getByText('Verification expired or could not be confirmed.', { exact: false }).waitFor();
-  assert(payload?.turnstileToken === 'fixture-token', 'the widget token reaches server verification');
+  await p.waitForFunction(() => !document.querySelector('#form-error').hidden);
   assert(await p.locator('#i-deliverables').inputValue() === 'Please photograph our newly completed remodel.');
   assert(await p.evaluate(() => !window.dataLayer?.some(entry => entry.event === 'inquiry_submit')));
   await p.context().close();

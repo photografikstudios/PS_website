@@ -1,3 +1,4 @@
+import { checkBotId } from 'botid/server';
 // Vercel Function: POST /api/inquiry
 // Sends the custom inquiry to info@photografikstudios.com through Resend when RESEND_API_KEY is set.
 // Without a key it returns 503 and the browser falls back to a prepared email, so nothing is lost.
@@ -19,28 +20,6 @@ function requiresReview({ company, deliverables }) {
   const sales = /\b(?:software subscriptions|ai development|custom ai|software development capacity|lead generation services|seo services)\b/i;
   return (financing.test(company + ' ' + deliverables) && outreach.test(deliverables)) ||
     (vendor.test(deliverables) && sales.test(deliverables));
-}
-
-async function verifyTurnstile(token) {
-  const secret = process.env.INQUIRY_TURNSTILE_SECRET;
-  if (!secret && !process.env.INQUIRY_TURNSTILE_SITE_KEY) return 'disabled';
-  if (!secret || !process.env.INQUIRY_TURNSTILE_SITE_KEY) return 'unavailable';
-  if (typeof token !== 'string' || !token || token.length > 2048) return 'invalid';
-  try {
-    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(4500),
-      body: JSON.stringify({ secret, response: token }),
-    });
-    if (!response.ok) return 'unavailable';
-    const verification = await response.json();
-    const host = process.env.INQUIRY_TURNSTILE_HOST || 'www.photografikstudios.com';
-    if (verification['error-codes']?.some(code => ['internal-error', 'invalid-input-secret', 'missing-input-secret'].includes(code))) return 'unavailable';
-    return verification.success === true && verification.action === 'inquiry' && verification.hostname === host ? 'verified' : 'invalid';
-  } catch {
-    return 'unavailable';
-  }
 }
 
 export default async function handler(req, res) {
@@ -66,9 +45,15 @@ export default async function handler(req, res) {
   if (!data.type) errors.push('type');
   if (errors.length) return res.status(400).json({ ok: false, errors });
 
-  const verification = await verifyTurnstile(body.turnstileToken);
-  if (verification === 'invalid' || verification === 'unavailable') {
-    return res.status(verification === 'invalid' ? 422 : 503).json({ ok: false, verification });
+  if (process.env.VERCEL === '1') {
+    try {
+      const verification = await checkBotId({ advancedOptions: { checkLevel: 'basic', headers: req.headers } });
+      if (verification.isBot || !verification.isHuman) {
+        return res.status(403).json({ ok: false, verification: 'invalid' });
+      }
+    } catch {
+      return res.status(503).json({ ok: false, verification: 'unavailable' });
+    }
   }
 
   const key = process.env.RESEND_API_KEY;

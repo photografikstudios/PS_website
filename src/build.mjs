@@ -234,6 +234,16 @@ if (existsSync(join(root, 'static'))) await cp(join(root, 'static'), out, { recu
 
 // Assets
 await cp(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
+if (process.env.VERCEL === '1') {
+  const { build } = await import('esbuild');
+  await build({
+    entryPoints: [join(root, 'src/lib/inquiry-botid-client.js')],
+    outfile: join(out, 'assets/inquiry-botid.js'),
+    bundle: true,
+    format: 'esm',
+    minify: true,
+  });
+}
 await cp(join(root, 'src/lib/pricing-core.js'), join(out, 'assets/pricing-core.js'));
 await cp(join(root, 'src/lib/gallery-core.js'), join(out, 'assets/gallery-core.js'));
 await cp(join(root, 'src/lib/guidance-core.js'), join(out, 'assets/guidance-core.js'));
